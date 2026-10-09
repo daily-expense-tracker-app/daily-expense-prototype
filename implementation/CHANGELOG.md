@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 Docker image tag, and the version shown at the bottom of 6.0 Settings.
 
 ## [1.0.3] - 2026-10-10
+### Added
+- `deploy/bump_version.py` (`npm run bump-version` in `app/`): the version bump, now its own script that `package_and_deploy.py` runs last; run it by hand when a release stopped before the bump (only on main, and only once the current version is tagged).
 
 ## [1.0.2] - 2026-10-10
 ### Added
