@@ -9,23 +9,20 @@ The index of all screens, kept in step with the 2.0 web app (`daily-expense-ui/d
 
 | # | Name | Vietnamese | Type | Anchor |
 |---|---|---|---|---|
-| **1.0.** | Welcome | Chào mừng | Page | `#s1-0` |
-| 1.1. | Your Name | Xin chào! Bạn tên gì? | Page | `#s1-1` |
 | **2.0.** | Home (menu, `#/menu`) | Xin chào, (name) 👋 | Page | `#s2-0` |
 | 2.1. | Edit Name | Đổi tên | Sheet | `#s2-1` |
-| **3.0.** | Overview | Tổng quan | Page | `#s3-0` |
 | **4.0.** | Periods | Ghi chép | Page | `#s4-0` |
 | 4.1. | Create / Edit Period | Tạo kỳ mới / Sửa kỳ | Sheet | `#s4-1`, `#s4-1b` |
 | 4.2. | Delete Period | Xóa kỳ “…”? | Dialog | `#s4-2` |
 | 4.3. | Close Period | Đóng kỳ “…”? | Dialog | `#s4-3` |
-| **5.0.** | Period Detail (the first page) | (period name) | Page, bottom bar | `#s5-0m`, `#s5-0p` |
+| **5.0.** | Period Detail (the first page) | (period name) | Page, bottom bar (Ghi chép · ＋ · Mục tiêu) | `#s5-0m`, `#s5-0p` |
 | 5.1. | Logging | tab Ghi chép | Tab | `#s5-1`, `#s5-1b` |
 | 5.2. | Goals | tab Mục tiêu | Tab | `#s5-2` |
-| 5.3. | Statistics | tab Thống kê | Tab | `#s5-3`, `#s5-3b` |
+| 5.3. | Statistics | Thống kê | Page (opened from the 5.0 summary card) | `#s5-3`, `#s5-3b` |
 | 5.4. | Add / Edit Expense | Thêm / Sửa khoản chi | Sheet | `#s5-4` |
 | 5.5. | Add Untracked Expense | Thêm khoản chi (Không DM) | Variant of 5.4 | `#s5-5` |
-| 5.6. | Add / Edit Goal | Thêm / Sửa mục tiêu | Sheet | `#s5-6`, `#s5-6b` |
-| 5.7. | Delete Goal | Xóa mục tiêu “…”? | Dialog | `#s5-7` |
+| 5.6. | Add / Edit Category | Thêm / Sửa danh mục (switch Đặt làm mục tiêu) | Sheet | `#s5-6`, `#s5-6b`, `#s5-6c`, `#s5-6d` |
+| 5.7. | Delete Category | Xóa danh mục “…”? | Dialog | `#s5-7` |
 | 5.9. | Add / Edit Income | Thêm / Sửa thu nhập | Sheet | `#s5-9` |
 | 5.10. | Savings Transfer | Tiết kiệm (Gửi vào / Rút ra) | Sheet | `#s5-10`, `#s5-10b` |
 | **6.0.** | Settings | Cài đặt | Page | `#s6-0` |
@@ -43,8 +40,21 @@ Not numbered (drawn at the end of `wireframes.html`): the toast (`#toast`), the 
 The navigation tree is in `../ux/information-architecture.md` (1.0 layout: the app now opens on 5.0 and 2.0 sits behind ☰).
 
 ## Retired numbers
+- **1.0. Welcome**: removed in 2.0 (a new account goes from 8.1 straight to 2.0; the first period is created automatically).
+- **1.1. Your Name**: removed in 2.0 (the name defaults to "Bạn", changed on 2.0 via the pencil).
+- **3.0. Overview**: merged into 7.0. Savings in 2.0 (the total wealth, bar and active-period card moved to the top of 7.0).
 - **5.8. Living Expense**: merged into 5.3. Statistics (D43).
 - Before D43, 5.1 was "Spending" and 5.3 was "Income". Both are now part of 5.1. Logging, and 5.3 was reassigned to Statistics in that one-time renumbering.
+
+## Baseline and planned changes (wireframe ahead of the UI)
+**UI baseline:** commit `961199e` of `daily-expense-ui` (29/10/2026), plus its uncommitted `BottomBar.tsx` / `S5_0_PeriodDetail.tsx` change. See what the UI changed since: `git log --oneline 961199e..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
+
+Designed on the wireframe first, not in the UI yet (delete a line when the UI implements it; a sync must not undo these):
+- **1.0 Welcome and 1.1 Your Name removed:** a new account goes 8.1 → 2.0 with the name "Bạn" and the first period created automatically.
+- **3.0 Overview merged into 7.0 Savings:** total wealth, bar and the active period card on top, then the fund and transfers. Home loses the Tổng quan card.
+- **5.0 bottom bar:** only Ghi chép · ＋ (curved notch) · Mục tiêu. The Thống kê tab becomes 5.3 as a page opened from a "Thống kê ›" pill on the summary card; Cài đặt goes into the ⋯ menu; the Tiết kiệm tab is gone (7.0 opens from Home). Past periods: two tabs, no ＋, no notch.
+- **5.6 Add / Edit Category:** the switch "Đặt làm mục tiêu" (off for a new category; a plain category has no planned amount, is not on 5.2, but is on 5.4 and in the 5.3 charts). 5.4 "＋ Danh mục mới", 5.7 "Xóa danh mục".
+- **Two-button dialogs (4.2, 4.3, 5.7, 6.2, sign-out):** Hủy narrower, labels on one line, centred.
 
 ## Specs
 `specs/*.md` describe the 1.0 screens. Where a spec and `wireframes.html` differ, the wireframe (and the app) win. 2.1, 4.2, 4.3, 5.9 (not drawn before), 6.1, 6.2 and 8.x have no spec.

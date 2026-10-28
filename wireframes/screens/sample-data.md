@@ -49,4 +49,16 @@ Fund card: **6.000** · Gửi +7.000 · Rút −2.000 (the base is not in "Gửi
 
 ---
 ## 2.0 wireframe changes (26/10/2026)
-`wireframes.html` now shows the **active period "Tháng 10/2026"** (the app opens on it) with the detailed data above, which was "Tháng 9/2026" before; dates move by one month (e.g. 30/09 → 26/10, 05/09 → 05/10, salary "Lương tháng 9"). Tháng 9/2026 becomes a past, read-only period (Thu +12.000, Chi −10.750, 36 entries, Số dư 1.250 = the carry-over into October). Total wealth on 3.0 = 6.000 + 10.500 = **16.500**; creating "Tháng 11/2026" carries over **+10.500**. The 7.0 transfer of 05/10/2026 belongs to Tháng 10/2026. The user in 2.0 is "Lan", the account "luu.minh" (made up).
+`wireframes.html` now shows the **active period "Tháng 10/2026"** (the app opens on it) with the detailed data above, which was "Tháng 9/2026" before; dates move by one month (e.g. 30/09 → 26/10, 05/09 → 05/10, salary "Lương tháng 9"). Tháng 9/2026 becomes a past, read-only period (Thu +12.000, Chi −10.750, 36 entries, Số dư 1.250 = the carry-over into October). Total wealth on 7.0 = 6.000 + 10.500 = **16.500**; creating "Tháng 11/2026" carries over **+10.500**. The 7.0 transfer of 05/10/2026 belongs to Tháng 10/2026. The user in 2.0 is "Lan", the account "luu.minh" (made up).
+
+## 1.1 removed (29/10/2026)
+A new user is named "Bạn" until they rename themselves on 2.0 (pencil → 2.1). The sample user stays "Lan".
+
+## 3.0 merged into 7.0 (29/10/2026)
+7.0 Tiết kiệm now starts with the total wealth (16.500, bar 36% / 64%) and the active period card (10.500), then the fund (6.000, Gửi +7.000 · Rút −2.000) and the transfers. With no savings the total is the period Số dư alone (no bar).
+
+## 1.0 removed (29/10/2026)
+A new account goes from 8.1 to 2.0 as "Bạn" with the first period "Tháng <month>" created automatically.
+
+## Plain categories (29/10/2026)
+A new category is not a goal by default (Đặt làm mục tiêu off): no planned amount, no card on 5.2, but selectable on 5.4 and counted in the 5.3 charts. All categories drawn in the sample data (Nhà ở, Gia đình, Mua sắm, Đi lại, Sức khỏe) are goals, so no numbers change.
