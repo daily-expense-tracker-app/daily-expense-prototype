@@ -49,12 +49,12 @@ The navigation tree is in `../ux/information-architecture.md` (1.0 layout: the a
 ## Baseline and planned changes (wireframe ahead of the UI)
 **UI baseline:** commit `bc7ceea` of `daily-expense-ui` (29/10/2026). See what the UI changed since: `git log --oneline bc7ceea..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
 
-Designed on the wireframe first, not in the UI yet (delete a line when the UI implements it; a sync must not undo these):
-- **1.0 Welcome and 1.1 Your Name removed:** a new account goes 8.1 → 2.0 with the name "Bạn" and the first period created automatically.
-- **3.0 Overview merged into 7.0 Savings:** total wealth, bar and the active period card on top, then the fund and transfers. Home loses the Tổng quan card.
-- **5.0 bottom bar:** only Ghi chép · ＋ (curved notch) · Mục tiêu. The Thống kê tab becomes 5.3 as a page opened from a "Thống kê ›" pill on the summary card; Cài đặt goes into the ⋯ menu; the Tiết kiệm tab is gone (7.0 opens from Home). Past periods: two tabs, no ＋, no notch.
-- **5.6 Add / Edit Category:** the switch "Đặt làm mục tiêu" (off for a new category; a plain category has no planned amount, is not on 5.2, but is on 5.4 and in the 5.3 charts). 5.4 "＋ Danh mục mới", 5.7 "Xóa danh mục".
-- **Two-button dialogs (4.2, 4.3, 5.7, 6.2, sign-out):** Hủy narrower, labels on one line, centred.
+Designed on the wireframe first, not in the UI yet. The detailed plan is `../ui-change-plan.md` (items P1–P6). Delete a line when the UI implements it; a sync must not undo these:
+- **1.0 Welcome and 1.1 Your Name removed:** a new account goes 8.1 → 2.0 with the name "Bạn" and the first period created automatically. → `../ui-change-plan.md` P1
+- **3.0 Overview merged into 7.0 Savings:** total wealth, bar and the active period card on top, then the fund and transfers. Home loses the Tổng quan card. → P2
+- **5.0 bottom bar:** only Ghi chép · ＋ (curved notch) · Mục tiêu. The Thống kê tab becomes 5.3 as a page opened from a "Thống kê ›" pill on the summary card; Cài đặt goes into the ⋯ menu; the Tiết kiệm tab is gone (7.0 opens from Home). Past periods: two tabs, no ＋, no notch. → P3, P4
+- **5.6 Add / Edit Category:** the switch "Đặt làm mục tiêu" (off for a new category; a plain category has no planned amount, is not on 5.2, but is on 5.4 and in the 5.3 charts). 5.4 "＋ Danh mục mới", 5.7 "Xóa danh mục". → P5
+- **Two-button dialogs (4.2, 4.3, 5.7, 6.2, sign-out):** Hủy narrower, labels on one line, centred. → P6
 
 ## Specs
 `specs/*.md` describe the 1.0 screens. Where a spec and `wireframes.html` differ, the wireframe (and the app) win. 2.1, 4.2, 4.3, 5.9 (not drawn before), 6.1, 6.2 and 8.x have no spec.
