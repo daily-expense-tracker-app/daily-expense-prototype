@@ -47,7 +47,7 @@ The navigation tree is in `../ux/information-architecture.md` (1.0 layout: the a
 - Before D43, 5.1 was "Spending" and 5.3 was "Income". Both are now part of 5.1. Logging, and 5.3 was reassigned to Statistics in that one-time renumbering.
 
 ## Baseline and planned changes (wireframe ahead of the UI)
-**UI baseline:** commit `961199e` of `daily-expense-ui` (29/10/2026), plus its uncommitted `BottomBar.tsx` / `S5_0_PeriodDetail.tsx` change. See what the UI changed since: `git log --oneline 961199e..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
+**UI baseline:** commit `bc7ceea` of `daily-expense-ui` (29/10/2026). See what the UI changed since: `git log --oneline bc7ceea..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
 
 Designed on the wireframe first, not in the UI yet (delete a line when the UI implements it; a sync must not undo these):
 - **1.0 Welcome and 1.1 Your Name removed:** a new account goes 8.1 → 2.0 with the name "Bạn" and the first period created automatically.
