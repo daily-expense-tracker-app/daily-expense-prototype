@@ -12,7 +12,7 @@ Everything about **what** the product is and how it should behave, worked out on
 | `ux/information-architecture.md` | Navigation tree (top section only) |
 | `ux/visual-style.md` | Colors, typography, components |
 | `ux/user-flows-round1.md` | Round-1 flows (*background only*) |
-| `screens/wireframes.html` | **The wireframes**: open in a browser. Section 0 = current design; sections 1–6 = round-1 parking lot |
+| `screens/wireframes.html` | **The wireframes**: open in a browser. One frame per screen of the 2.0 app (the round-1 ideas were removed) |
 | `screens/screen-registry.md` | Index of all screens (number, name, type, status, links) |
 | `screens/specs/` | **One spec per screen**: the source of truth for building it (layout, exact UI text, interactions, states, linked rules) |
 | `screens/sample-data.md` | Fictional sample data used in the wireframes and as the prototype seed |

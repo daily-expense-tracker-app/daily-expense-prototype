@@ -46,3 +46,7 @@ Creating "Tháng 11/2026" (start 01/11/2026) with "Tháng 10/2026" selected carr
 Fund card: **6.000** · Gửi +7.000 · Rút −2.000 (the base is not in "Gửi"). The 5.1 button shows "Quỹ 6.000". On 5.10 (create, Tháng 9, drawn as if on 05/09) the fund shows 3.000, the balance before that deposit; on 5.10 (edit, Du lịch Đà Lạt, today) it shows 8.000, the current balance without that withdrawal (6.000 + 2.000).
 
 *The full list of 40 expenses isn't spelled out. The prototype seed may add filler Sinh hoạt entries so the totals above match.*
+
+---
+## 2.0 wireframe changes (26/10/2026)
+`wireframes.html` now shows the **active period "Tháng 10/2026"** (the app opens on it) with the detailed data above, which was "Tháng 9/2026" before; dates move by one month (e.g. 30/09 → 26/10, 05/09 → 05/10, salary "Lương tháng 9"). Tháng 9/2026 becomes a past, read-only period (Thu +12.000, Chi −10.750, 36 entries, Số dư 1.250 = the carry-over into October). Total wealth on 3.0 = 6.000 + 10.500 = **16.500**; creating "Tháng 11/2026" carries over **+10.500**. The 7.0 transfer of 05/10/2026 belongs to Tháng 10/2026. The user in 2.0 is "Lan", the account "luu.minh" (made up).
