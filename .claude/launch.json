@@ -2,16 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "prototype",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "prototype/app", "run", "dev", "--", "--port", "5173", "--strictPort", "--host"],
-      "port": 5173
-    },
-    {
-      "name": "app",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "implementation/app", "run", "dev", "--", "--port", "5174", "--strictPort", "--host"],
-      "port": 5174
+      "name": "wireframes",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "screens"],
+      "port": 8765
     }
   ]
 }

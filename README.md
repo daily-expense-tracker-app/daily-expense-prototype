@@ -1,15 +1,16 @@
-# Sổ chi tiêu: expense tracker
+# Sổ chi tiêu: wireframes
 
-An installable web app (PWA, Vietnamese UI) that replaces a personal Excel spending workbook. It works offline; data stays only on the user's device; nothing is stored on the server.
+The design source for the Sổ chi tiêu expense tracker (Vietnamese UI, mobile-first PWA). The app itself lives in `daily-expense-ui` (web) and `daily-expense-service` (backend); this repo holds only the wireframe.
 
-| Folder / file | What it holds | Status |
-|---|---|---|
-| `plan.md` | The original project brief | Input |
-| `references/` | The Excel workbook the use cases were derived from (personal data, don't copy from it) | Input |
-| [`wireframes/`](wireframes/README.md) | **Design phase:** use cases, UX docs, wireframes, screen registry, logic rules, decisions, open questions | Frozen (2026-10-06) |
-| [`prototype/`](prototype/README.md) | **Prototype phase:** a lightweight clickable draft that runs locally so the product experience can be tested | Reference (accepted 2026-10-08) |
-| [`implementation/`](implementation/README.md) | **Implementation phase:** planning and building the real product | Built, ready to deploy (2026-10-08) |
-| `CLAUDE.md` | Hand-off notes for Claude Code sessions | — |
-| `.gitignore` | Ignores IDE settings (`.idea/`) and local `.env` files | — |
+| Path | Content |
+|---|---|
+| `screens/wireframes.html` | **The wireframes**: one frame per screen of the app, plus design changes that are not in the app yet |
+| `screens/screen-registry.md` | Index of all screens, the UI baseline commit and the planned changes |
+| `screens/sample-data.md` | Fictional sample data behind the frames |
+| `ui-change-plan.md` | The open work for the UI repo: what the wireframe changes that the app does not have yet |
+| `logic/logic-rules.md` | Hidden behavior rules (periods, goals, entries, calculations, ＋ button, savings) |
+| `decisions.md` | Decision log D1… (newest wins) |
 
-**Flow between phases:** wireframes (design decisions) → prototype (try the experience, give feedback) → implementation (build it properly). Decisions and rules made in `wireframes/` stay the source of truth for the later phases.
+**Preview:** from `screens/`, run `python -m http.server 8765 --bind 127.0.0.1`, then open `http://127.0.0.1:8765/wireframes.html#s5-1` (also configured in `.claude/launch.json`).
+
+**Workflow:** design on the wireframe first, run the `plan-ui-changes` skill to write `ui-change-plan.md`, build it in the UI repo, then `sync-wireframe` records the new UI baseline. No explanatory text inside a frame: only labels, values and actions; explanations go in the captions.
