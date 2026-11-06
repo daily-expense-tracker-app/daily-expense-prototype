@@ -47,9 +47,9 @@ The navigation tree is in `../ux/information-architecture.md` (1.0 layout: the a
 - Before D43, 5.1 was "Spending" and 5.3 was "Income". Both are now part of 5.1. Logging, and 5.3 was reassigned to Statistics in that one-time renumbering.
 
 ## Baseline and planned changes (wireframe ahead of the UI)
-**UI baseline:** commit `ce131e4` of `daily-expense-ui` (05/11/2026). See what the UI changed since: `git log --oneline ce131e4..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
+**UI baseline:** commit `1449882` of `daily-expense-ui` (06/11/2026). See what the UI changed since: `git log --oneline 1449882..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
 
-Planned changes: none. The earlier design changes (1.0 / 1.1 removed, 3.0 merged into 7.0, the two-tab bar with 5.3 as its own page and Cài đặt in the ⋯ menu, the "Đặt làm mục tiêu" switch on 5.6, the narrower Hủy on two-button dialogs) are built in the UI. When a new design change is made on the wireframe first, list it here, one line each, and delete the line when the UI implements it; a sync must not undo these.
+Planned changes: **P7** the teal day-total pill in each day header of 5.1 (`.dsum`; see `ui-change-plan.md`). The earlier design changes (1.0 / 1.1 removed, 3.0 merged into 7.0, the two-tab bar with 5.3 as its own page and Cài đặt in the ⋯ menu, the "Đặt làm mục tiêu" switch on 5.6, the narrower Hủy on two-button dialogs) are built in the UI. When a new design change is made on the wireframe first, list it here, one line each, and delete the line when the UI implements it; a sync must not undo these.
 
 ## Specs
 `specs/*.md` describe the 1.0 screens. Where a spec and `wireframes.html` differ, the wireframe (and the app) win. 2.1, 4.2, 4.3, 5.9 (not drawn before), 6.1, 6.2 and 8.x have no spec.

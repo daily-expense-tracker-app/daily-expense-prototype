@@ -17,6 +17,7 @@ and `npm test`, `docs/screens.md` rows kept in step (retired numbers stay retire
 3. **P1** remove 1.0 / 1.1 (independent; touches e2e helpers every test uses, so do it before writing new e2e).
 4. **P3 + P4 together**: the new bottom bar (P3) removes the Thống kê and Tiết kiệm tabs; P4 gives Thống kê and Cài đặt their new entry points. P3 alone would leave Thống kê unreachable.
 5. **P5** plain categories (schema v2; independent of the others, do it last because of the migration).
+6. **P7** day totals (independent, small; any time).
 
 ## P1. Remove 1.0 Welcome and 1.1 Your Name · status: todo
 - **Wireframe:** frames `#s8-1`, `#s2-0` (captions); no frames for 1.0 / 1.1 any more. Registry: 1.0 and 1.1 are retired numbers.
@@ -104,6 +105,16 @@ and `npm test`, `docs/screens.md` rows kept in step (retired numbers stay retire
 - **Changes:** `src/styles/components.css`: `.dialog .btn-row .btn { display: flex; align-items: center; justify-content: center; white-space: nowrap; padding-left: 10px; padding-right: 10px; }` and `.dialog .btn-row .btn:first-child { flex: 0 0 34%; }` (keeps `.btn-row`'s `gap: 8px`; sheets' `.btn-row` rows such as 5.4's "Lưu & thêm tiếp" / "Lưu" are not inside a `.dialog` and stay as they are).
 - **Remove:** nothing.
 - **Tests and docs:** visual check of 4.2, 4.3, 5.7, 6.2 and the sign-out dialog at 360px; no doc rows change.
+
+## P7. Day total badge in each day header · status: todo
+- **Wireframe:** frames `#s5-1`, `#s5-1b`, `#s5-0p`, `#toast` (the `.dsum` pill in every day box). Spec: `screens/specs/5.1-logging.md` item 7.
+- **Behavior:** every day box on 5.1 (both toggles, active and past periods) shows, right-aligned in its header, the signed sum of that day's rows as a teal pill (`#0F766E`, white text, fully rounded). Chi tiêu: the sum of the day's expenses, shown with the same sign as the rows (e.g. −162). Thu nhập: incomes and savings rows together, each with the sign its row shows (income +, deposit −, withdrawal +), so a mixed day can be positive (+18.750). The pill never turns red (the large-amount threshold applies to rows only).
+- **Changes:**
+  1. `src/components/EntryRow.tsx` `DayBox`: add a `total: number` prop and render `<div className="day">{dayLabel(date)}<span className="dsum">{signed(total)}</span></div>` (`signed` from `domain/money`; for expenses pass the negated sum, since `minus()` is what the rows use).
+  2. `src/screens/S5_0_PeriodDetail/S5_1_Logging.tsx`: both `DayBox` calls pass `total`: expenses `-sum(g.items.map(e => e.amount))`; the income toggle sums each item with its row sign (transfer: deposit negative, withdrawal positive; income: positive; reuse whatever `TransferRow` uses to pick the sign).
+  3. `src/styles/components.css`: `.daybox .day { display: flex; justify-content: space-between; align-items: center; padding-bottom: 4px; }` and `.daybox .dsum { background: #0F766E; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 12px; }` (wireframe px: 1px 8px, 11px).
+- **Remove:** nothing.
+- **Tests and docs:** a unit test for the sum helper (expense day −162; income day with a 3.000 deposit and a 21.750 income = +18.750); a render test that `DayBox` shows the badge; `docs/screens.md` row 5.1 mentions the day total; `CHANGELOG.md` line.
 
 ## Implemented
 (none yet)
