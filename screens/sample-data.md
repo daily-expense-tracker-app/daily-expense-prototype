@@ -62,3 +62,6 @@ A new account goes from 8.1 to 2.0 as "Bạn" with the first period "Tháng <mon
 
 ## Plain categories (29/10/2026)
 A new category is not a goal by default (Đặt làm mục tiêu off): no planned amount, no card on 5.2, but selectable on 5.4 and counted in the 5.3 charts. All categories drawn in the sample data (Nhà ở, Gia đình, Mua sắm, Đi lại, Sức khỏe) are goals, so no numbers change.
+
+## Theme preview (6.4, planned)
+The 6.4 preview uses its own demo period, not the user's data: **Kỳ mẫu** (01/11/2026 → chưa kết thúc) · Còn lại 5.000 · Số dư 5.200 (reserve 200) · Thu +8.000 · Chi −2.800 · Chi tiêu (12) / Thu nhập (1). Thứ 6 · 06/11 −145: Ăn sáng 30 (Sinh hoạt) · untracked 40 · Xăng xe 50 (Đi lại) · Cà phê 25 (Sinh hoạt). Thứ 5 · 05/11 −320: Đi chợ 120 (Sinh hoạt) · Quà sinh nhật 200 (Mua sắm, red at the 200 threshold). The current theme is Xanh ngọc.
