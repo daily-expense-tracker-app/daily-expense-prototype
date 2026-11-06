@@ -1,6 +1,6 @@
 # UI change plan
 
-Based on: UI commit `1449882` (daily-expense-ui) · wireframe commit `b6e774e` (daily-expense-prototype, `wireframes/`) · 2026-11-06
+Based on: UI commit `1449882` (daily-expense-ui) · wireframe commit `498aff2` (daily-expense-prototype, `wireframes/`) · 2026-11-06
 
 How to use: read `wireframes/screens/wireframes.html` (open it through a local server, e.g. `python -m http.server` in
 `wireframes/screens`) next to this file; every item names its frame anchors (`#s5-1` …). Implement the items in the order
