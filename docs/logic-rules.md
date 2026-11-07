@@ -1,6 +1,6 @@
 # 07 · Logic rules (behavior that isn't visible in the UI)
 
-This file is the single place for **rules the app follows behind the scenes**: sorting, grouping, defaults and calculations. Screens and wireframes show *what* the user sees; this file says *why it appears that way*. When a rule changes, update it here, log a decision in `wireframes/decisions.md`, and reference the rule ID.
+This file is the single place for **rules the app follows behind the scenes**: sorting, grouping, defaults and calculations. Screens and wireframes show *what* the user sees; this file says *why it appears that way*. When a rule changes, update it here, log a decision in `decisions.md`, and reference the rule ID.
 
 ---
 

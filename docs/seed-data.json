@@ -1,0 +1,5550 @@
+{
+ "format": "so-chi-tieu",
+ "schemaVersion": 3,
+ "exportedAt": "2026-11-07T09:00:00+07:00",
+ "appVersion": "2.1.1",
+ "data": {
+  "schemaVersion": 3,
+  "settings": {
+   "livingMax": 4000,
+   "largeFrom": 200,
+   "theme": "teal"
+  },
+  "periods": [
+   {
+    "id": "p-54",
+    "name": "Tháng 12/2025",
+    "start": "2025-12-01",
+    "end": "2025-12-31",
+    "createdAt": 1764550800000,
+    "living": {
+     "max": 3500,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-1",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-2",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-3",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-4",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": true,
+      "isGoal": true
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-5",
+      "amount": 2976,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2025-12-01",
+      "createdAt": 1764550800000
+     },
+     {
+      "id": "e-6",
+      "amount": 48,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2025-12-01",
+      "createdAt": 1764550860000
+     },
+     {
+      "id": "e-7",
+      "amount": 186,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2025-12-02",
+      "createdAt": 1764637200000
+     },
+     {
+      "id": "e-8",
+      "amount": 120,
+      "category": "g-4",
+      "description": "Đổ xăng",
+      "date": "2025-12-02",
+      "createdAt": 1764637260000
+     },
+     {
+      "id": "e-9",
+      "amount": 120,
+      "category": "g-3",
+      "description": "Giày",
+      "date": "2025-12-02",
+      "createdAt": 1764637320000
+     },
+     {
+      "id": "e-10",
+      "amount": 71,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2025-12-02",
+      "createdAt": 1764637380000
+     },
+     {
+      "id": "e-11",
+      "amount": 41,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2025-12-03",
+      "createdAt": 1764723600000
+     },
+     {
+      "id": "e-12",
+      "amount": 129,
+      "category": null,
+      "description": "",
+      "date": "2025-12-04",
+      "createdAt": 1764810000000
+     },
+     {
+      "id": "e-13",
+      "amount": 117,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2025-12-04",
+      "createdAt": 1764810060000
+     },
+     {
+      "id": "e-14",
+      "amount": 900,
+      "category": "g-2",
+      "description": "Biếu ba mẹ",
+      "date": "2025-12-04",
+      "createdAt": 1764810120000
+     },
+     {
+      "id": "e-15",
+      "amount": 60,
+      "category": "g-3",
+      "description": "Đồ gia dụng",
+      "date": "2025-12-05",
+      "createdAt": 1764896400000
+     },
+     {
+      "id": "e-16",
+      "amount": 63,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2025-12-05",
+      "createdAt": 1764896460000
+     },
+     {
+      "id": "e-17",
+      "amount": 1900,
+      "category": "g-3",
+      "description": "Giày",
+      "date": "2025-12-06",
+      "createdAt": 1764982800000
+     },
+     {
+      "id": "e-18",
+      "amount": 94,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2025-12-07",
+      "createdAt": 1765069200000
+     },
+     {
+      "id": "e-19",
+      "amount": 35,
+      "category": null,
+      "description": "",
+      "date": "2025-12-07",
+      "createdAt": 1765069260000
+     },
+     {
+      "id": "e-20",
+      "amount": 139,
+      "category": "living",
+      "description": "",
+      "date": "2025-12-07",
+      "createdAt": 1765069320000
+     },
+     {
+      "id": "e-21",
+      "amount": 115,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2025-12-08",
+      "createdAt": 1765155600000
+     },
+     {
+      "id": "e-22",
+      "amount": 80,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2025-12-08",
+      "createdAt": 1765155660000
+     },
+     {
+      "id": "e-23",
+      "amount": 45,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2025-12-09",
+      "createdAt": 1765242000000
+     },
+     {
+      "id": "e-24",
+      "amount": 250,
+      "category": "g-4",
+      "description": "Grab",
+      "date": "2025-12-10",
+      "createdAt": 1765328400000
+     },
+     {
+      "id": "e-25",
+      "amount": 120,
+      "category": "g-4",
+      "description": "Đổ xăng",
+      "date": "2025-12-10",
+      "createdAt": 1765328460000
+     },
+     {
+      "id": "e-26",
+      "amount": 71,
+      "category": "living",
+      "description": "",
+      "date": "2025-12-11",
+      "createdAt": 1765414800000
+     },
+     {
+      "id": "e-27",
+      "amount": 169,
+      "category": "living",
+      "description": "",
+      "date": "2025-12-12",
+      "createdAt": 1765501200000
+     },
+     {
+      "id": "e-28",
+      "amount": 183,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2025-12-12",
+      "createdAt": 1765501260000
+     },
+     {
+      "id": "e-29",
+      "amount": 900,
+      "category": "g-4",
+      "description": "Grab",
+      "date": "2025-12-12",
+      "createdAt": 1765501320000
+     },
+     {
+      "id": "e-30",
+      "amount": 40,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2025-12-13",
+      "createdAt": 1765587600000
+     },
+     {
+      "id": "e-31",
+      "amount": 1819,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2025-12-15",
+      "createdAt": 1765760400000
+     },
+     {
+      "id": "e-32",
+      "amount": 78,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2025-12-16",
+      "createdAt": 1765846800000
+     },
+     {
+      "id": "e-33",
+      "amount": 113,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2025-12-16",
+      "createdAt": 1765846860000
+     },
+     {
+      "id": "e-34",
+      "amount": 450,
+      "category": "g-4",
+      "description": "Gửi xe",
+      "date": "2025-12-17",
+      "createdAt": 1765933200000
+     },
+     {
+      "id": "e-35",
+      "amount": 120,
+      "category": "g-4",
+      "description": "Grab",
+      "date": "2025-12-18",
+      "createdAt": 1766019600000
+     },
+     {
+      "id": "e-36",
+      "amount": 117,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2025-12-18",
+      "createdAt": 1766019660000
+     },
+     {
+      "id": "e-37",
+      "amount": 60,
+      "category": "g-3",
+      "description": "Đồ gia dụng",
+      "date": "2025-12-19",
+      "createdAt": 1766106000000
+     },
+     {
+      "id": "e-38",
+      "amount": 900,
+      "category": "g-3",
+      "description": "Áo sơ mi",
+      "date": "2025-12-20",
+      "createdAt": 1766192400000
+     },
+     {
+      "id": "e-39",
+      "amount": 181,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2025-12-20",
+      "createdAt": 1766192460000
+     },
+     {
+      "id": "e-40",
+      "amount": 32,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2025-12-26",
+      "createdAt": 1766710800000
+     },
+     {
+      "id": "e-41",
+      "amount": 179,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2025-12-26",
+      "createdAt": 1766710860000
+     },
+     {
+      "id": "e-42",
+      "amount": 118,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2025-12-26",
+      "createdAt": 1766710920000
+     },
+     {
+      "id": "e-43",
+      "amount": 75,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2025-12-26",
+      "createdAt": 1766710980000
+     },
+     {
+      "id": "e-44",
+      "amount": 250,
+      "category": "g-4",
+      "description": "Grab",
+      "date": "2025-12-27",
+      "createdAt": 1766797200000
+     },
+     {
+      "id": "e-45",
+      "amount": 124,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2025-12-27",
+      "createdAt": 1766797260000
+     },
+     {
+      "id": "e-46",
+      "amount": 450,
+      "category": "g-4",
+      "description": "Đổ xăng",
+      "date": "2025-12-27",
+      "createdAt": 1766797320000
+     },
+     {
+      "id": "e-47",
+      "amount": 143,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2025-12-27",
+      "createdAt": 1766797380000
+     },
+     {
+      "id": "e-48",
+      "amount": 144,
+      "category": "living",
+      "description": "",
+      "date": "2025-12-30",
+      "createdAt": 1767056400000
+     },
+     {
+      "id": "e-49",
+      "amount": 900,
+      "category": "g-3",
+      "description": "Áo sơ mi",
+      "date": "2025-12-31",
+      "createdAt": 1767142800000
+     },
+     {
+      "id": "e-50",
+      "amount": 159,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2025-12-31",
+      "createdAt": 1767142860000
+     },
+     {
+      "id": "e-51",
+      "amount": 2071,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2025-12-31",
+      "createdAt": 1767142920000
+     },
+     {
+      "id": "e-52",
+      "amount": 175,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2025-12-31",
+      "createdAt": 1767142980000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-53",
+      "amount": 18000,
+      "description": "Lương",
+      "date": "2025-12-01",
+      "createdAt": 1764550800000
+     }
+    ],
+    "transfers": []
+   },
+   {
+    "id": "p-115",
+    "name": "Tháng 1/2026",
+    "start": "2026-01-01",
+    "end": "2026-01-31",
+    "createdAt": 1767229200000,
+    "living": {
+     "max": 4000,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-55",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": true,
+      "isGoal": true
+     },
+     {
+      "id": "g-56",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-57",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-58",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-59",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-60",
+      "name": "Học tập",
+      "icon": "📚",
+      "color": "indigo",
+      "target": 800,
+      "done": false,
+      "isGoal": true
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-61",
+      "amount": 137,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-01-03",
+      "createdAt": 1767402000000
+     },
+     {
+      "id": "e-62",
+      "amount": 183,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-01-04",
+      "createdAt": 1767488400000
+     },
+     {
+      "id": "e-63",
+      "amount": 143,
+      "category": null,
+      "description": "",
+      "date": "2026-01-05",
+      "createdAt": 1767574800000
+     },
+     {
+      "id": "e-64",
+      "amount": 39,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-01-05",
+      "createdAt": 1767574860000
+     },
+     {
+      "id": "e-65",
+      "amount": 32,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-01-06",
+      "createdAt": 1767661200000
+     },
+     {
+      "id": "e-66",
+      "amount": 1900,
+      "category": "g-59",
+      "description": "Vé máy bay",
+      "date": "2026-01-08",
+      "createdAt": 1767834000000
+     },
+     {
+      "id": "e-67",
+      "amount": 154,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-01-08",
+      "createdAt": 1767834060000
+     },
+     {
+      "id": "e-68",
+      "amount": 86,
+      "category": null,
+      "description": "",
+      "date": "2026-01-08",
+      "createdAt": 1767834120000
+     },
+     {
+      "id": "e-69",
+      "amount": 120,
+      "category": "g-56",
+      "description": "Quà em",
+      "date": "2026-01-08",
+      "createdAt": 1767834180000
+     },
+     {
+      "id": "e-70",
+      "amount": 134,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-01-09",
+      "createdAt": 1767920400000
+     },
+     {
+      "id": "e-71",
+      "amount": 51,
+      "category": null,
+      "description": "",
+      "date": "2026-01-09",
+      "createdAt": 1767920460000
+     },
+     {
+      "id": "e-72",
+      "amount": 144,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-01-10",
+      "createdAt": 1768006800000
+     },
+     {
+      "id": "e-73",
+      "amount": 120,
+      "category": "g-58",
+      "description": "Gửi xe",
+      "date": "2026-01-10",
+      "createdAt": 1768006860000
+     },
+     {
+      "id": "e-74",
+      "amount": 450,
+      "category": "g-58",
+      "description": "Gửi xe",
+      "date": "2026-01-12",
+      "createdAt": 1768179600000
+     },
+     {
+      "id": "e-75",
+      "amount": 29,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-01-12",
+      "createdAt": 1768179660000
+     },
+     {
+      "id": "e-76",
+      "amount": 123,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-01-12",
+      "createdAt": 1768179720000
+     },
+     {
+      "id": "e-77",
+      "amount": 60,
+      "category": "g-55",
+      "description": "Tiền điện",
+      "date": "2026-01-13",
+      "createdAt": 1768266000000
+     },
+     {
+      "id": "e-78",
+      "amount": 94,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-01-13",
+      "createdAt": 1768266060000
+     },
+     {
+      "id": "e-79",
+      "amount": 450,
+      "category": "g-60",
+      "description": "Sách",
+      "date": "2026-01-13",
+      "createdAt": 1768266120000
+     },
+     {
+      "id": "e-80",
+      "amount": 1900,
+      "category": "g-59",
+      "description": "Khách sạn",
+      "date": "2026-01-13",
+      "createdAt": 1768266180000
+     },
+     {
+      "id": "e-81",
+      "amount": 93,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-01-14",
+      "createdAt": 1768352400000
+     },
+     {
+      "id": "e-82",
+      "amount": 42,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-01-15",
+      "createdAt": 1768438800000
+     },
+     {
+      "id": "e-83",
+      "amount": 111,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-01-15",
+      "createdAt": 1768438860000
+     },
+     {
+      "id": "e-84",
+      "amount": 31,
+      "category": null,
+      "description": "",
+      "date": "2026-01-16",
+      "createdAt": 1768525200000
+     },
+     {
+      "id": "e-85",
+      "amount": 66,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-01-16",
+      "createdAt": 1768525260000
+     },
+     {
+      "id": "e-86",
+      "amount": 72,
+      "category": null,
+      "description": "",
+      "date": "2026-01-17",
+      "createdAt": 1768611600000
+     },
+     {
+      "id": "e-87",
+      "amount": 94,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-01-17",
+      "createdAt": 1768611660000
+     },
+     {
+      "id": "e-88",
+      "amount": 154,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-01-18",
+      "createdAt": 1768698000000
+     },
+     {
+      "id": "e-89",
+      "amount": 87,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-01-18",
+      "createdAt": 1768698060000
+     },
+     {
+      "id": "e-90",
+      "amount": 120,
+      "category": null,
+      "description": "",
+      "date": "2026-01-19",
+      "createdAt": 1768784400000
+     },
+     {
+      "id": "e-91",
+      "amount": 83,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-01-19",
+      "createdAt": 1768784460000
+     },
+     {
+      "id": "e-92",
+      "amount": 450,
+      "category": "g-60",
+      "description": "Khóa học",
+      "date": "2026-01-19",
+      "createdAt": 1768784520000
+     },
+     {
+      "id": "e-93",
+      "amount": 46,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-01-22",
+      "createdAt": 1769043600000
+     },
+     {
+      "id": "e-94",
+      "amount": 97,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-01-22",
+      "createdAt": 1769043660000
+     },
+     {
+      "id": "e-95",
+      "amount": 93,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-01-23",
+      "createdAt": 1769130000000
+     },
+     {
+      "id": "e-96",
+      "amount": 2467,
+      "category": "g-59",
+      "description": "Khách sạn",
+      "date": "2026-01-24",
+      "createdAt": 1769216400000
+     },
+     {
+      "id": "e-97",
+      "amount": 25,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-01-24",
+      "createdAt": 1769216460000
+     },
+     {
+      "id": "e-98",
+      "amount": 88,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-01-25",
+      "createdAt": 1769302800000
+     },
+     {
+      "id": "e-99",
+      "amount": 47,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-01-25",
+      "createdAt": 1769302860000
+     },
+     {
+      "id": "e-100",
+      "amount": 186,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-01-26",
+      "createdAt": 1769389200000
+     },
+     {
+      "id": "e-101",
+      "amount": 64,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-01-26",
+      "createdAt": 1769389260000
+     },
+     {
+      "id": "e-102",
+      "amount": 119,
+      "category": null,
+      "description": "",
+      "date": "2026-01-26",
+      "createdAt": 1769389320000
+     },
+     {
+      "id": "e-103",
+      "amount": 189,
+      "category": "living",
+      "description": "",
+      "date": "2026-01-27",
+      "createdAt": 1769475600000
+     },
+     {
+      "id": "e-104",
+      "amount": 1900,
+      "category": "g-60",
+      "description": "Sách",
+      "date": "2026-01-27",
+      "createdAt": 1769475660000
+     },
+     {
+      "id": "e-105",
+      "amount": 154,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-01-27",
+      "createdAt": 1769475720000
+     },
+     {
+      "id": "e-106",
+      "amount": 1745,
+      "category": "g-60",
+      "description": "Khóa học",
+      "date": "2026-01-29",
+      "createdAt": 1769648400000
+     },
+     {
+      "id": "e-107",
+      "amount": 46,
+      "category": null,
+      "description": "",
+      "date": "2026-01-29",
+      "createdAt": 1769648460000
+     },
+     {
+      "id": "e-108",
+      "amount": 3376,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-01-29",
+      "createdAt": 1769648520000
+     },
+     {
+      "id": "e-109",
+      "amount": 145,
+      "category": null,
+      "description": "",
+      "date": "2026-01-29",
+      "createdAt": 1769648580000
+     },
+     {
+      "id": "e-110",
+      "amount": 1900,
+      "category": "g-59",
+      "description": "Vé máy bay",
+      "date": "2026-01-30",
+      "createdAt": 1769734800000
+     },
+     {
+      "id": "e-111",
+      "amount": 92,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-01-31",
+      "createdAt": 1769821200000
+     },
+     {
+      "id": "e-112",
+      "amount": 450,
+      "category": "g-56",
+      "description": "Quà em",
+      "date": "2026-01-31",
+      "createdAt": 1769821260000
+     },
+     {
+      "id": "e-113",
+      "amount": 36,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-01-31",
+      "createdAt": 1769821320000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-114",
+      "amount": 22000,
+      "description": "Lương",
+      "date": "2026-01-01",
+      "createdAt": 1767229200000
+     }
+    ],
+    "transfers": []
+   },
+   {
+    "id": "p-157",
+    "name": "Tháng 2/2026",
+    "start": "2026-02-01",
+    "end": "2026-02-28",
+    "createdAt": 1769907600000,
+    "living": {
+     "max": 4000,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-116",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-117",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-118",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-119",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-120",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-121",
+      "amount": 50,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-02-01",
+      "createdAt": 1769907600000
+     },
+     {
+      "id": "e-122",
+      "amount": 94,
+      "category": null,
+      "description": "",
+      "date": "2026-02-01",
+      "createdAt": 1769907660000
+     },
+     {
+      "id": "e-123",
+      "amount": 144,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-02-01",
+      "createdAt": 1769907720000
+     },
+     {
+      "id": "e-124",
+      "amount": 250,
+      "category": "g-119",
+      "description": "Đổ xăng",
+      "date": "2026-02-03",
+      "createdAt": 1770080400000
+     },
+     {
+      "id": "e-125",
+      "amount": 450,
+      "category": "g-119",
+      "description": "Gửi xe",
+      "date": "2026-02-03",
+      "createdAt": 1770080460000
+     },
+     {
+      "id": "e-126",
+      "amount": 92,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-02-05",
+      "createdAt": 1770253200000
+     },
+     {
+      "id": "e-127",
+      "amount": 96,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-02-05",
+      "createdAt": 1770253260000
+     },
+     {
+      "id": "e-128",
+      "amount": 79,
+      "category": null,
+      "description": "",
+      "date": "2026-02-05",
+      "createdAt": 1770253320000
+     },
+     {
+      "id": "e-129",
+      "amount": 3213,
+      "category": "g-119",
+      "description": "Đổ xăng",
+      "date": "2026-02-05",
+      "createdAt": 1770253380000
+     },
+     {
+      "id": "e-130",
+      "amount": 105,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-02-07",
+      "createdAt": 1770426000000
+     },
+     {
+      "id": "e-131",
+      "amount": 120,
+      "category": "g-119",
+      "description": "Đổ xăng",
+      "date": "2026-02-08",
+      "createdAt": 1770512400000
+     },
+     {
+      "id": "e-132",
+      "amount": 250,
+      "category": "g-118",
+      "description": "Giày",
+      "date": "2026-02-08",
+      "createdAt": 1770512460000
+     },
+     {
+      "id": "e-133",
+      "amount": 95,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-02-09",
+      "createdAt": 1770598800000
+     },
+     {
+      "id": "e-134",
+      "amount": 98,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-02-09",
+      "createdAt": 1770598860000
+     },
+     {
+      "id": "e-135",
+      "amount": 136,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-02-09",
+      "createdAt": 1770598920000
+     },
+     {
+      "id": "e-136",
+      "amount": 134,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-02-09",
+      "createdAt": 1770598980000
+     },
+     {
+      "id": "e-137",
+      "amount": 140,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-02-14",
+      "createdAt": 1771030800000
+     },
+     {
+      "id": "e-138",
+      "amount": 57,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-02-15",
+      "createdAt": 1771117200000
+     },
+     {
+      "id": "e-139",
+      "amount": 101,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-02-15",
+      "createdAt": 1771117260000
+     },
+     {
+      "id": "e-140",
+      "amount": 125,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-02-18",
+      "createdAt": 1771376400000
+     },
+     {
+      "id": "e-141",
+      "amount": 120,
+      "category": "g-119",
+      "description": "Grab",
+      "date": "2026-02-20",
+      "createdAt": 1771549200000
+     },
+     {
+      "id": "e-142",
+      "amount": 134,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-02-20",
+      "createdAt": 1771549260000
+     },
+     {
+      "id": "e-143",
+      "amount": 69,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-02-20",
+      "createdAt": 1771549320000
+     },
+     {
+      "id": "e-144",
+      "amount": 119,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-02-20",
+      "createdAt": 1771549380000
+     },
+     {
+      "id": "e-145",
+      "amount": 450,
+      "category": "g-119",
+      "description": "Gửi xe",
+      "date": "2026-02-21",
+      "createdAt": 1771635600000
+     },
+     {
+      "id": "e-146",
+      "amount": 152,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-02-22",
+      "createdAt": 1771722000000
+     },
+     {
+      "id": "e-147",
+      "amount": 60,
+      "category": "g-117",
+      "description": "Biếu ba mẹ",
+      "date": "2026-02-22",
+      "createdAt": 1771722060000
+     },
+     {
+      "id": "e-148",
+      "amount": 130,
+      "category": null,
+      "description": "",
+      "date": "2026-02-23",
+      "createdAt": 1771808400000
+     },
+     {
+      "id": "e-149",
+      "amount": 60,
+      "category": "g-116",
+      "description": "Tiền điện",
+      "date": "2026-02-23",
+      "createdAt": 1771808460000
+     },
+     {
+      "id": "e-150",
+      "amount": 2803,
+      "category": "g-119",
+      "description": "Grab",
+      "date": "2026-02-23",
+      "createdAt": 1771808520000
+     },
+     {
+      "id": "e-151",
+      "amount": 120,
+      "category": "g-117",
+      "description": "Biếu ba mẹ",
+      "date": "2026-02-26",
+      "createdAt": 1772067600000
+     },
+     {
+      "id": "e-152",
+      "amount": 190,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-02-26",
+      "createdAt": 1772067660000
+     },
+     {
+      "id": "e-153",
+      "amount": 60,
+      "category": "g-116",
+      "description": "Tiền nhà",
+      "date": "2026-02-26",
+      "createdAt": 1772067720000
+     },
+     {
+      "id": "e-154",
+      "amount": 97,
+      "category": null,
+      "description": "",
+      "date": "2026-02-27",
+      "createdAt": 1772154000000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-155",
+      "amount": 22000,
+      "description": "Lương",
+      "date": "2026-02-01",
+      "createdAt": 1769907600000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-156",
+      "dir": "in",
+      "amount": 500,
+      "date": "2026-02-23",
+      "createdAt": 1771808940000
+     }
+    ]
+   },
+   {
+    "id": "p-232",
+    "name": "Kỳ lương 28/2 – 27/3",
+    "start": "2026-02-28",
+    "end": "2026-03-27",
+    "createdAt": 1772240400000,
+    "living": {
+     "max": 4500,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-158",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": true,
+      "isGoal": true
+     },
+     {
+      "id": "g-159",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-160",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-161",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-162",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-163",
+      "name": "Học tập",
+      "icon": "📚",
+      "color": "indigo",
+      "target": 800,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-164",
+      "name": "Giải trí",
+      "icon": "🎬",
+      "color": "pink",
+      "target": 0,
+      "done": false,
+      "isGoal": false
+     },
+     {
+      "id": "g-165",
+      "name": "Sức khỏe",
+      "icon": "💊",
+      "color": "red",
+      "target": 0,
+      "done": false,
+      "isGoal": false
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-166",
+      "amount": 1900,
+      "category": "g-162",
+      "description": "Khách sạn",
+      "date": "2026-02-28",
+      "createdAt": 1772240400000
+     },
+     {
+      "id": "e-167",
+      "amount": 85,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-02-28",
+      "createdAt": 1772240460000
+     },
+     {
+      "id": "e-168",
+      "amount": 98,
+      "category": null,
+      "description": "",
+      "date": "2026-03-01",
+      "createdAt": 1772326800000
+     },
+     {
+      "id": "e-169",
+      "amount": 45,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-03-01",
+      "createdAt": 1772326860000
+     },
+     {
+      "id": "e-170",
+      "amount": 114,
+      "category": null,
+      "description": "",
+      "date": "2026-03-01",
+      "createdAt": 1772326920000
+     },
+     {
+      "id": "e-171",
+      "amount": 112,
+      "category": null,
+      "description": "",
+      "date": "2026-03-02",
+      "createdAt": 1772413200000
+     },
+     {
+      "id": "e-172",
+      "amount": 154,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-03-02",
+      "createdAt": 1772413260000
+     },
+     {
+      "id": "e-173",
+      "amount": 84,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-03-03",
+      "createdAt": 1772499600000
+     },
+     {
+      "id": "e-174",
+      "amount": 151,
+      "category": "living",
+      "description": "",
+      "date": "2026-03-04",
+      "createdAt": 1772586000000
+     },
+     {
+      "id": "e-175",
+      "amount": 88,
+      "category": "g-165",
+      "description": "Khám răng",
+      "date": "2026-03-04",
+      "createdAt": 1772586060000
+     },
+     {
+      "id": "e-176",
+      "amount": 177,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-03-05",
+      "createdAt": 1772672400000
+     },
+     {
+      "id": "e-177",
+      "amount": 72,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-03-05",
+      "createdAt": 1772672460000
+     },
+     {
+      "id": "e-178",
+      "amount": 60,
+      "category": "g-163",
+      "description": "Khóa học",
+      "date": "2026-03-05",
+      "createdAt": 1772672520000
+     },
+     {
+      "id": "e-179",
+      "amount": 3921,
+      "category": null,
+      "description": "",
+      "date": "2026-03-06",
+      "createdAt": 1772758800000
+     },
+     {
+      "id": "e-180",
+      "amount": 2346,
+      "category": "g-165",
+      "description": "Thuốc",
+      "date": "2026-03-07",
+      "createdAt": 1772845200000
+     },
+     {
+      "id": "e-181",
+      "amount": 56,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-03-07",
+      "createdAt": 1772845260000
+     },
+     {
+      "id": "e-182",
+      "amount": 135,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-03-08",
+      "createdAt": 1772931600000
+     },
+     {
+      "id": "e-183",
+      "amount": 70,
+      "category": null,
+      "description": "",
+      "date": "2026-03-08",
+      "createdAt": 1772931660000
+     },
+     {
+      "id": "e-184",
+      "amount": 250,
+      "category": "g-161",
+      "description": "Gửi xe",
+      "date": "2026-03-08",
+      "createdAt": 1772931720000
+     },
+     {
+      "id": "e-185",
+      "amount": 35,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-03-09",
+      "createdAt": 1773018000000
+     },
+     {
+      "id": "e-186",
+      "amount": 90,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-03-09",
+      "createdAt": 1773018060000
+     },
+     {
+      "id": "e-187",
+      "amount": 111,
+      "category": "living",
+      "description": "",
+      "date": "2026-03-09",
+      "createdAt": 1773018120000
+     },
+     {
+      "id": "e-188",
+      "amount": 95,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-03-10",
+      "createdAt": 1773104400000
+     },
+     {
+      "id": "e-189",
+      "amount": 120,
+      "category": "g-159",
+      "description": "Biếu ba mẹ",
+      "date": "2026-03-10",
+      "createdAt": 1773104460000
+     },
+     {
+      "id": "e-190",
+      "amount": 139,
+      "category": null,
+      "description": "",
+      "date": "2026-03-10",
+      "createdAt": 1773104520000
+     },
+     {
+      "id": "e-191",
+      "amount": 135,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-03-10",
+      "createdAt": 1773104580000
+     },
+     {
+      "id": "e-192",
+      "amount": 63,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-03-11",
+      "createdAt": 1773190800000
+     },
+     {
+      "id": "e-193",
+      "amount": 142,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-03-11",
+      "createdAt": 1773190860000
+     },
+     {
+      "id": "e-194",
+      "amount": 450,
+      "category": "g-159",
+      "description": "Biếu ba mẹ",
+      "date": "2026-03-11",
+      "createdAt": 1773190920000
+     },
+     {
+      "id": "e-195",
+      "amount": 143,
+      "category": null,
+      "description": "",
+      "date": "2026-03-12",
+      "createdAt": 1773277200000
+     },
+     {
+      "id": "e-196",
+      "amount": 900,
+      "category": "g-159",
+      "description": "Quà em",
+      "date": "2026-03-13",
+      "createdAt": 1773363600000
+     },
+     {
+      "id": "e-197",
+      "amount": 139,
+      "category": "g-deleted",
+      "description": "Bún bò",
+      "date": "2026-03-13",
+      "createdAt": 1773363660000
+     },
+     {
+      "id": "e-198",
+      "amount": 183,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-03-13",
+      "createdAt": 1773363720000
+     },
+     {
+      "id": "e-199",
+      "amount": 250,
+      "category": "g-159",
+      "description": "Quà em",
+      "date": "2026-03-14",
+      "createdAt": 1773450000000
+     },
+     {
+      "id": "e-200",
+      "amount": 91,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-03-14",
+      "createdAt": 1773450060000
+     },
+     {
+      "id": "e-201",
+      "amount": 85,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-03-14",
+      "createdAt": 1773450120000
+     },
+     {
+      "id": "e-202",
+      "amount": 60,
+      "category": "g-161",
+      "description": "Gửi xe",
+      "date": "2026-03-14",
+      "createdAt": 1773450180000
+     },
+     {
+      "id": "e-203",
+      "amount": 45,
+      "category": null,
+      "description": "",
+      "date": "2026-03-16",
+      "createdAt": 1773622800000
+     },
+     {
+      "id": "e-204",
+      "amount": 250,
+      "category": "g-161",
+      "description": "Gửi xe",
+      "date": "2026-03-18",
+      "createdAt": 1773795600000
+     },
+     {
+      "id": "e-205",
+      "amount": 37,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-03-18",
+      "createdAt": 1773795660000
+     },
+     {
+      "id": "e-206",
+      "amount": 250,
+      "category": "g-161",
+      "description": "Đổ xăng",
+      "date": "2026-03-18",
+      "createdAt": 1773795720000
+     },
+     {
+      "id": "e-207",
+      "amount": 52,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-03-19",
+      "createdAt": 1773882000000
+     },
+     {
+      "id": "e-208",
+      "amount": 109,
+      "category": null,
+      "description": "",
+      "date": "2026-03-19",
+      "createdAt": 1773882060000
+     },
+     {
+      "id": "e-209",
+      "amount": 36,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-03-19",
+      "createdAt": 1773882120000
+     },
+     {
+      "id": "e-210",
+      "amount": 77,
+      "category": "living",
+      "description": "",
+      "date": "2026-03-19",
+      "createdAt": 1773882180000
+     },
+     {
+      "id": "e-211",
+      "amount": 67,
+      "category": null,
+      "description": "",
+      "date": "2026-03-20",
+      "createdAt": 1773968400000
+     },
+     {
+      "id": "e-212",
+      "amount": 151,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-03-20",
+      "createdAt": 1773968460000
+     },
+     {
+      "id": "e-213",
+      "amount": 126,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-03-20",
+      "createdAt": 1773968520000
+     },
+     {
+      "id": "e-214",
+      "amount": 126,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-03-21",
+      "createdAt": 1774054800000
+     },
+     {
+      "id": "e-215",
+      "amount": 103,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-03-21",
+      "createdAt": 1774054860000
+     },
+     {
+      "id": "e-216",
+      "amount": 116,
+      "category": "living",
+      "description": "",
+      "date": "2026-03-21",
+      "createdAt": 1774054920000
+     },
+     {
+      "id": "e-217",
+      "amount": 189,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-03-21",
+      "createdAt": 1774054980000
+     },
+     {
+      "id": "e-218",
+      "amount": 276,
+      "category": "g-164",
+      "description": "Xem phim",
+      "date": "2026-03-22",
+      "createdAt": 1774141200000
+     },
+     {
+      "id": "e-219",
+      "amount": 3459,
+      "category": "g-165",
+      "description": "Thuốc",
+      "date": "2026-03-23",
+      "createdAt": 1774227600000
+     },
+     {
+      "id": "e-220",
+      "amount": 47,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-03-23",
+      "createdAt": 1774227660000
+     },
+     {
+      "id": "e-221",
+      "amount": 250,
+      "category": "g-160",
+      "description": "Áo sơ mi",
+      "date": "2026-03-23",
+      "createdAt": 1774227720000
+     },
+     {
+      "id": "e-222",
+      "amount": 52,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-03-23",
+      "createdAt": 1774227780000
+     },
+     {
+      "id": "e-223",
+      "amount": 148,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-03-24",
+      "createdAt": 1774314000000
+     },
+     {
+      "id": "e-224",
+      "amount": 66,
+      "category": "living",
+      "description": "",
+      "date": "2026-03-25",
+      "createdAt": 1774400400000
+     },
+     {
+      "id": "e-225",
+      "amount": 302,
+      "category": "g-164",
+      "description": "Xem phim",
+      "date": "2026-03-25",
+      "createdAt": 1774400460000
+     },
+     {
+      "id": "e-226",
+      "amount": 157,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-03-25",
+      "createdAt": 1774400520000
+     },
+     {
+      "id": "e-227",
+      "amount": 35,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-03-26",
+      "createdAt": 1774486800000
+     },
+     {
+      "id": "e-228",
+      "amount": 102,
+      "category": null,
+      "description": "",
+      "date": "2026-03-27",
+      "createdAt": 1774573200000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-229",
+      "amount": 25000,
+      "description": "Lương",
+      "date": "2026-02-28",
+      "createdAt": 1772240400000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-230",
+      "dir": "out",
+      "amount": 1000,
+      "date": "2026-03-27",
+      "createdAt": 1774573740000
+     },
+     {
+      "id": "t-231",
+      "dir": "in",
+      "amount": 1000,
+      "date": "2026-03-20",
+      "createdAt": 1773968940000
+     }
+    ]
+   },
+   {
+    "id": "p-300",
+    "name": "Kỳ lương 28/3 – 27/4",
+    "start": "2026-03-28",
+    "end": "2026-04-27",
+    "createdAt": 1774659600000,
+    "living": {
+     "max": 4200,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-233",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-234",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-235",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-236",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-237",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-238",
+      "name": "Học tập",
+      "icon": "📚",
+      "color": "indigo",
+      "target": 800,
+      "done": true,
+      "isGoal": true
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-239",
+      "amount": 183,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-03-28",
+      "createdAt": 1774659600000
+     },
+     {
+      "id": "e-240",
+      "amount": 146,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-03-28",
+      "createdAt": 1774659660000
+     },
+     {
+      "id": "e-241",
+      "amount": 135,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-03-28",
+      "createdAt": 1774659720000
+     },
+     {
+      "id": "e-242",
+      "amount": 46,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-03-30",
+      "createdAt": 1774832400000
+     },
+     {
+      "id": "e-243",
+      "amount": 121,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-03-31",
+      "createdAt": 1774918800000
+     },
+     {
+      "id": "e-244",
+      "amount": 900,
+      "category": "g-233",
+      "description": "Tiền nhà",
+      "date": "2026-03-31",
+      "createdAt": 1774918860000
+     },
+     {
+      "id": "e-245",
+      "amount": 450,
+      "category": "g-234",
+      "description": "Biếu ba mẹ",
+      "date": "2026-03-31",
+      "createdAt": 1774918920000
+     },
+     {
+      "id": "e-246",
+      "amount": 60,
+      "category": "g-234",
+      "description": "Biếu ba mẹ",
+      "date": "2026-03-31",
+      "createdAt": 1774918980000
+     },
+     {
+      "id": "e-247",
+      "amount": 95,
+      "category": "living",
+      "description": "",
+      "date": "2026-04-01",
+      "createdAt": 1775005200000
+     },
+     {
+      "id": "e-248",
+      "amount": 153,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-04-01",
+      "createdAt": 1775005260000
+     },
+     {
+      "id": "e-249",
+      "amount": 85,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-04-02",
+      "createdAt": 1775091600000
+     },
+     {
+      "id": "e-250",
+      "amount": 128,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-04-02",
+      "createdAt": 1775091660000
+     },
+     {
+      "id": "e-251",
+      "amount": 450,
+      "category": "g-238",
+      "description": "Sách",
+      "date": "2026-04-02",
+      "createdAt": 1775091720000
+     },
+     {
+      "id": "e-252",
+      "amount": 1900,
+      "category": "g-233",
+      "description": "Tiền nhà",
+      "date": "2026-04-02",
+      "createdAt": 1775091780000
+     },
+     {
+      "id": "e-253",
+      "amount": 89,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-04-04",
+      "createdAt": 1775264400000
+     },
+     {
+      "id": "e-254",
+      "amount": 120,
+      "category": null,
+      "description": "",
+      "date": "2026-04-04",
+      "createdAt": 1775264460000
+     },
+     {
+      "id": "e-255",
+      "amount": 119,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-04-04",
+      "createdAt": 1775264520000
+     },
+     {
+      "id": "e-256",
+      "amount": 138,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-04-04",
+      "createdAt": 1775264580000
+     },
+     {
+      "id": "e-257",
+      "amount": 89,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-04-05",
+      "createdAt": 1775350800000
+     },
+     {
+      "id": "e-258",
+      "amount": 182,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-04-10",
+      "createdAt": 1775782800000
+     },
+     {
+      "id": "e-259",
+      "amount": 120,
+      "category": "g-234",
+      "description": "Quà em",
+      "date": "2026-04-11",
+      "createdAt": 1775869200000
+     },
+     {
+      "id": "e-260",
+      "amount": 25,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-04-11",
+      "createdAt": 1775869260000
+     },
+     {
+      "id": "e-261",
+      "amount": 130,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-04-12",
+      "createdAt": 1775955600000
+     },
+     {
+      "id": "e-262",
+      "amount": 118,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-04-12",
+      "createdAt": 1775955660000
+     },
+     {
+      "id": "e-263",
+      "amount": 28,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-04-12",
+      "createdAt": 1775955720000
+     },
+     {
+      "id": "e-264",
+      "amount": 140,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-04-12",
+      "createdAt": 1775955780000
+     },
+     {
+      "id": "e-265",
+      "amount": 27,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-04-13",
+      "createdAt": 1776042000000
+     },
+     {
+      "id": "e-266",
+      "amount": 1900,
+      "category": "g-235",
+      "description": "Đồ gia dụng",
+      "date": "2026-04-13",
+      "createdAt": 1776042060000
+     },
+     {
+      "id": "e-267",
+      "amount": 60,
+      "category": "g-234",
+      "description": "Biếu ba mẹ",
+      "date": "2026-04-14",
+      "createdAt": 1776128400000
+     },
+     {
+      "id": "e-268",
+      "amount": 72,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-04-14",
+      "createdAt": 1776128460000
+     },
+     {
+      "id": "e-269",
+      "amount": 28,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-04-14",
+      "createdAt": 1776128520000
+     },
+     {
+      "id": "e-270",
+      "amount": 70,
+      "category": null,
+      "description": "",
+      "date": "2026-04-14",
+      "createdAt": 1776128580000
+     },
+     {
+      "id": "e-271",
+      "amount": 126,
+      "category": null,
+      "description": "",
+      "date": "2026-04-15",
+      "createdAt": 1776214800000
+     },
+     {
+      "id": "e-272",
+      "amount": 41,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-04-15",
+      "createdAt": 1776214860000
+     },
+     {
+      "id": "e-273",
+      "amount": 2988,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-04-15",
+      "createdAt": 1776214920000
+     },
+     {
+      "id": "e-274",
+      "amount": 1900,
+      "category": "g-236",
+      "description": "Đổ xăng",
+      "date": "2026-04-15",
+      "createdAt": 1776214980000
+     },
+     {
+      "id": "e-275",
+      "amount": 56,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-04-16",
+      "createdAt": 1776301200000
+     },
+     {
+      "id": "e-276",
+      "amount": 88,
+      "category": null,
+      "description": "",
+      "date": "2026-04-17",
+      "createdAt": 1776387600000
+     },
+     {
+      "id": "e-277",
+      "amount": 87,
+      "category": null,
+      "description": "",
+      "date": "2026-04-17",
+      "createdAt": 1776387660000
+     },
+     {
+      "id": "e-278",
+      "amount": 85,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-04-20",
+      "createdAt": 1776646800000
+     },
+     {
+      "id": "e-279",
+      "amount": 108,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-04-20",
+      "createdAt": 1776646860000
+     },
+     {
+      "id": "e-280",
+      "amount": 86,
+      "category": "living",
+      "description": "",
+      "date": "2026-04-20",
+      "createdAt": 1776646920000
+     },
+     {
+      "id": "e-281",
+      "amount": 450,
+      "category": "g-238",
+      "description": "Sách",
+      "date": "2026-04-20",
+      "createdAt": 1776646980000
+     },
+     {
+      "id": "e-282",
+      "amount": 171,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-04-21",
+      "createdAt": 1776733200000
+     },
+     {
+      "id": "e-283",
+      "amount": 1658,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-04-23",
+      "createdAt": 1776906000000
+     },
+     {
+      "id": "e-284",
+      "amount": 113,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-04-23",
+      "createdAt": 1776906060000
+     },
+     {
+      "id": "e-285",
+      "amount": 27,
+      "category": null,
+      "description": "",
+      "date": "2026-04-23",
+      "createdAt": 1776906120000
+     },
+     {
+      "id": "e-286",
+      "amount": 30,
+      "category": null,
+      "description": "",
+      "date": "2026-04-23",
+      "createdAt": 1776906180000
+     },
+     {
+      "id": "e-287",
+      "amount": 900,
+      "category": "g-235",
+      "description": "Áo sơ mi",
+      "date": "2026-04-24",
+      "createdAt": 1776992400000
+     },
+     {
+      "id": "e-288",
+      "amount": 77,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-04-25",
+      "createdAt": 1777078800000
+     },
+     {
+      "id": "e-289",
+      "amount": 186,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-04-25",
+      "createdAt": 1777078860000
+     },
+     {
+      "id": "e-290",
+      "amount": 50,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-04-25",
+      "createdAt": 1777078920000
+     },
+     {
+      "id": "e-291",
+      "amount": 2251,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-04-26",
+      "createdAt": 1777165200000
+     },
+     {
+      "id": "e-292",
+      "amount": 250,
+      "category": "g-233",
+      "description": "Tiền nước",
+      "date": "2026-04-26",
+      "createdAt": 1777165260000
+     },
+     {
+      "id": "e-293",
+      "amount": 3324,
+      "category": "g-237",
+      "description": "Vé máy bay",
+      "date": "2026-04-27",
+      "createdAt": 1777251600000
+     },
+     {
+      "id": "e-294",
+      "amount": 1900,
+      "category": "g-235",
+      "description": "Giày",
+      "date": "2026-04-27",
+      "createdAt": 1777251660000
+     },
+     {
+      "id": "e-295",
+      "amount": 172,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-04-27",
+      "createdAt": 1777251720000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-296",
+      "amount": 24000,
+      "description": "Lương",
+      "date": "2026-03-28",
+      "createdAt": 1774659600000
+     },
+     {
+      "id": "i-297",
+      "amount": -350,
+      "description": "Chuyển từ kỳ trước",
+      "date": "2026-03-28",
+      "createdAt": 1774659660000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-298",
+      "dir": "in",
+      "amount": 500,
+      "date": "2026-04-03",
+      "createdAt": 1775178540000
+     },
+     {
+      "id": "t-299",
+      "dir": "in",
+      "amount": 1000,
+      "date": "2026-03-28",
+      "createdAt": 1774660140000
+     }
+    ]
+   },
+   {
+    "id": "p-335",
+    "name": "Tháng 5/2026",
+    "start": "2026-04-28",
+    "end": "2026-05-31",
+    "createdAt": 1777338000000,
+    "living": {
+     "max": 4000,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-301",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": true,
+      "isGoal": true
+     },
+     {
+      "id": "g-302",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-303",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-304",
+      "amount": 120,
+      "category": "g-301",
+      "description": "Internet",
+      "date": "2026-05-03",
+      "createdAt": 1777770000000
+     },
+     {
+      "id": "e-305",
+      "amount": 250,
+      "category": "g-303",
+      "description": "Giày",
+      "date": "2026-05-05",
+      "createdAt": 1777942800000
+     },
+     {
+      "id": "e-306",
+      "amount": 450,
+      "category": "g-303",
+      "description": "Áo sơ mi",
+      "date": "2026-05-05",
+      "createdAt": 1777942860000
+     },
+     {
+      "id": "e-307",
+      "amount": 102,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-05-05",
+      "createdAt": 1777942920000
+     },
+     {
+      "id": "e-308",
+      "amount": 450,
+      "category": "g-303",
+      "description": "Áo sơ mi",
+      "date": "2026-05-05",
+      "createdAt": 1777942980000
+     },
+     {
+      "id": "e-309",
+      "amount": 60,
+      "category": "g-303",
+      "description": "Đồ gia dụng",
+      "date": "2026-05-08",
+      "createdAt": 1778202000000
+     },
+     {
+      "id": "e-310",
+      "amount": 140,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-05-08",
+      "createdAt": 1778202060000
+     },
+     {
+      "id": "e-311",
+      "amount": 450,
+      "category": "g-301",
+      "description": "Internet",
+      "date": "2026-05-08",
+      "createdAt": 1778202120000
+     },
+     {
+      "id": "e-312",
+      "amount": 57,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-05-08",
+      "createdAt": 1778202180000
+     },
+     {
+      "id": "e-313",
+      "amount": 88,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-05-12",
+      "createdAt": 1778547600000
+     },
+     {
+      "id": "e-314",
+      "amount": 66,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-05-12",
+      "createdAt": 1778547660000
+     },
+     {
+      "id": "e-315",
+      "amount": 120,
+      "category": "g-302",
+      "description": "Biếu ba mẹ",
+      "date": "2026-05-12",
+      "createdAt": 1778547720000
+     },
+     {
+      "id": "e-316",
+      "amount": 63,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-05-12",
+      "createdAt": 1778547780000
+     },
+     {
+      "id": "e-317",
+      "amount": 96,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-05-15",
+      "createdAt": 1778806800000
+     },
+     {
+      "id": "e-318",
+      "amount": 81,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-05-16",
+      "createdAt": 1778893200000
+     },
+     {
+      "id": "e-319",
+      "amount": 26,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-05-18",
+      "createdAt": 1779066000000
+     },
+     {
+      "id": "e-320",
+      "amount": 83,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-05-20",
+      "createdAt": 1779238800000
+     },
+     {
+      "id": "e-321",
+      "amount": 78,
+      "category": null,
+      "description": "",
+      "date": "2026-05-20",
+      "createdAt": 1779238860000
+     },
+     {
+      "id": "e-322",
+      "amount": 136,
+      "category": null,
+      "description": "",
+      "date": "2026-05-20",
+      "createdAt": 1779238920000
+     },
+     {
+      "id": "e-323",
+      "amount": 132,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-05-20",
+      "createdAt": 1779238980000
+     },
+     {
+      "id": "e-324",
+      "amount": 148,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-05-21",
+      "createdAt": 1779325200000
+     },
+     {
+      "id": "e-325",
+      "amount": 450,
+      "category": "g-302",
+      "description": "Biếu ba mẹ",
+      "date": "2026-05-23",
+      "createdAt": 1779498000000
+     },
+     {
+      "id": "e-326",
+      "amount": 76,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-05-25",
+      "createdAt": 1779670800000
+     },
+     {
+      "id": "e-327",
+      "amount": 141,
+      "category": "living",
+      "description": "",
+      "date": "2026-05-25",
+      "createdAt": 1779670860000
+     },
+     {
+      "id": "e-328",
+      "amount": 125,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-05-31",
+      "createdAt": 1780189200000
+     },
+     {
+      "id": "e-329",
+      "amount": 250,
+      "category": "g-303",
+      "description": "Đồ gia dụng",
+      "date": "2026-05-31",
+      "createdAt": 1780189260000
+     },
+     {
+      "id": "e-330",
+      "amount": 127,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-05-31",
+      "createdAt": 1780189320000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-331",
+      "amount": 20000,
+      "description": "Lương",
+      "date": "2026-04-28",
+      "createdAt": 1777338000000
+     },
+     {
+      "id": "i-332",
+      "amount": 500,
+      "description": "Chuyển từ kỳ trước",
+      "date": "2026-04-28",
+      "createdAt": 1777338060000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-333",
+      "dir": "out",
+      "amount": 1000,
+      "date": "2026-05-20",
+      "createdAt": 1779239340000
+     },
+     {
+      "id": "t-334",
+      "dir": "in",
+      "amount": 1000,
+      "date": "2026-05-04",
+      "createdAt": 1777856940000
+     }
+    ]
+   },
+   {
+    "id": "p-353",
+    "name": "Du lịch Đà Lạt",
+    "start": "2026-06-12",
+    "end": "2026-06-16",
+    "createdAt": 1781226000000,
+    "living": {
+     "max": 2500,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-336",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-337",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-338",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-339",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-340",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-341",
+      "amount": 187,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-06-12",
+      "createdAt": 1781226000000
+     },
+     {
+      "id": "e-342",
+      "amount": 1900,
+      "category": "g-337",
+      "description": "Quà em",
+      "date": "2026-06-13",
+      "createdAt": 1781312400000
+     },
+     {
+      "id": "e-343",
+      "amount": 165,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-06-14",
+      "createdAt": 1781398800000
+     },
+     {
+      "id": "e-344",
+      "amount": 120,
+      "category": "g-339",
+      "description": "Gửi xe",
+      "date": "2026-06-14",
+      "createdAt": 1781398860000
+     },
+     {
+      "id": "e-345",
+      "amount": 134,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-06-14",
+      "createdAt": 1781398920000
+     },
+     {
+      "id": "e-346",
+      "amount": 107,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-06-15",
+      "createdAt": 1781485200000
+     },
+     {
+      "id": "e-347",
+      "amount": 117,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-06-15",
+      "createdAt": 1781485260000
+     },
+     {
+      "id": "e-348",
+      "amount": 108,
+      "category": "living",
+      "description": "",
+      "date": "2026-06-16",
+      "createdAt": 1781571600000
+     },
+     {
+      "id": "e-349",
+      "amount": 187,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-06-16",
+      "createdAt": 1781571660000
+     },
+     {
+      "id": "e-350",
+      "amount": 73,
+      "category": null,
+      "description": "",
+      "date": "2026-06-16",
+      "createdAt": 1781571720000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-351",
+      "amount": 6000,
+      "description": "Lương",
+      "date": "2026-06-12",
+      "createdAt": 1781226000000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-352",
+      "dir": "in",
+      "amount": 2000,
+      "date": "2026-06-16",
+      "createdAt": 1781572140000
+     }
+    ]
+   },
+   {
+    "id": "p-387",
+    "name": "Tháng 6/2026",
+    "start": "2026-06-17",
+    "end": "2026-06-30",
+    "createdAt": 1781658000000,
+    "living": {
+     "max": 4000,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-354",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": true,
+      "isGoal": true
+     },
+     {
+      "id": "g-355",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-356",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-357",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-358",
+      "amount": 1900,
+      "category": "g-355",
+      "description": "Biếu ba mẹ",
+      "date": "2026-06-17",
+      "createdAt": 1781658000000
+     },
+     {
+      "id": "e-359",
+      "amount": 75,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-06-17",
+      "createdAt": 1781658060000
+     },
+     {
+      "id": "e-360",
+      "amount": 137,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-06-17",
+      "createdAt": 1781658120000
+     },
+     {
+      "id": "e-361",
+      "amount": 60,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-06-18",
+      "createdAt": 1781744400000
+     },
+     {
+      "id": "e-362",
+      "amount": 150,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-06-19",
+      "createdAt": 1781830800000
+     },
+     {
+      "id": "e-363",
+      "amount": 26,
+      "category": "living",
+      "description": "",
+      "date": "2026-06-19",
+      "createdAt": 1781830860000
+     },
+     {
+      "id": "e-364",
+      "amount": 152,
+      "category": "living",
+      "description": "",
+      "date": "2026-06-19",
+      "createdAt": 1781830920000
+     },
+     {
+      "id": "e-365",
+      "amount": 1900,
+      "category": "g-354",
+      "description": "Tiền điện",
+      "date": "2026-06-21",
+      "createdAt": 1782003600000
+     },
+     {
+      "id": "e-366",
+      "amount": 25,
+      "category": null,
+      "description": "",
+      "date": "2026-06-21",
+      "createdAt": 1782003660000
+     },
+     {
+      "id": "e-367",
+      "amount": 104,
+      "category": null,
+      "description": "",
+      "date": "2026-06-21",
+      "createdAt": 1782003720000
+     },
+     {
+      "id": "e-368",
+      "amount": 33,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-06-22",
+      "createdAt": 1782090000000
+     },
+     {
+      "id": "e-369",
+      "amount": 111,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-06-22",
+      "createdAt": 1782090060000
+     },
+     {
+      "id": "e-370",
+      "amount": 107,
+      "category": null,
+      "description": "",
+      "date": "2026-06-22",
+      "createdAt": 1782090120000
+     },
+     {
+      "id": "e-371",
+      "amount": 133,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-06-23",
+      "createdAt": 1782176400000
+     },
+     {
+      "id": "e-372",
+      "amount": 128,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-06-24",
+      "createdAt": 1782262800000
+     },
+     {
+      "id": "e-373",
+      "amount": 1900,
+      "category": "g-356",
+      "description": "Áo sơ mi",
+      "date": "2026-06-24",
+      "createdAt": 1782262860000
+     },
+     {
+      "id": "e-374",
+      "amount": 57,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-06-25",
+      "createdAt": 1782349200000
+     },
+     {
+      "id": "e-375",
+      "amount": 128,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-06-26",
+      "createdAt": 1782435600000
+     },
+     {
+      "id": "e-376",
+      "amount": 73,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-06-27",
+      "createdAt": 1782522000000
+     },
+     {
+      "id": "e-377",
+      "amount": 153,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-06-27",
+      "createdAt": 1782522060000
+     },
+     {
+      "id": "e-378",
+      "amount": 46,
+      "category": "living",
+      "description": "",
+      "date": "2026-06-28",
+      "createdAt": 1782608400000
+     },
+     {
+      "id": "e-379",
+      "amount": 137,
+      "category": null,
+      "description": "",
+      "date": "2026-06-28",
+      "createdAt": 1782608460000
+     },
+     {
+      "id": "e-380",
+      "amount": 34,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-06-28",
+      "createdAt": 1782608520000
+     },
+     {
+      "id": "e-381",
+      "amount": 119,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-06-28",
+      "createdAt": 1782608580000
+     },
+     {
+      "id": "e-382",
+      "amount": 102,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-06-29",
+      "createdAt": 1782694800000
+     },
+     {
+      "id": "e-383",
+      "amount": 135,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-06-29",
+      "createdAt": 1782694860000
+     },
+     {
+      "id": "e-384",
+      "amount": 35,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-06-30",
+      "createdAt": 1782781200000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-385",
+      "amount": 21000,
+      "description": "Lương",
+      "date": "2026-06-17",
+      "createdAt": 1781658000000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-386",
+      "dir": "out",
+      "amount": 1000,
+      "date": "2026-06-26",
+      "createdAt": 1782436140000
+     }
+    ]
+   },
+   {
+    "id": "p-449",
+    "name": "Kỳ lương 5/7 – 4/8",
+    "start": "2026-07-05",
+    "end": "2026-08-04",
+    "createdAt": 1783213200000,
+    "living": {
+     "max": 4000,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-388",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-389",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": true,
+      "isGoal": true
+     },
+     {
+      "id": "g-390",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-391",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-392",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-393",
+      "name": "Học tập",
+      "icon": "📚",
+      "color": "indigo",
+      "target": 800,
+      "done": false,
+      "isGoal": true
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-394",
+      "amount": 189,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-07-05",
+      "createdAt": 1783213200000
+     },
+     {
+      "id": "e-395",
+      "amount": 4000,
+      "category": "g-393",
+      "description": "Khóa học",
+      "date": "2026-07-05",
+      "createdAt": 1783213260000
+     },
+     {
+      "id": "e-396",
+      "amount": 42,
+      "category": null,
+      "description": "",
+      "date": "2026-07-05",
+      "createdAt": 1783213320000
+     },
+     {
+      "id": "e-397",
+      "amount": 87,
+      "category": "living",
+      "description": "",
+      "date": "2026-07-06",
+      "createdAt": 1783299600000
+     },
+     {
+      "id": "e-398",
+      "amount": 1900,
+      "category": "g-388",
+      "description": "Tiền nước",
+      "date": "2026-07-06",
+      "createdAt": 1783299660000
+     },
+     {
+      "id": "e-399",
+      "amount": 250,
+      "category": "g-393",
+      "description": "Khóa học",
+      "date": "2026-07-06",
+      "createdAt": 1783299720000
+     },
+     {
+      "id": "e-400",
+      "amount": 85,
+      "category": null,
+      "description": "",
+      "date": "2026-07-07",
+      "createdAt": 1783386000000
+     },
+     {
+      "id": "e-401",
+      "amount": 27,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-07-07",
+      "createdAt": 1783386060000
+     },
+     {
+      "id": "e-402",
+      "amount": 450,
+      "category": "g-393",
+      "description": "Khóa học",
+      "date": "2026-07-07",
+      "createdAt": 1783386120000
+     },
+     {
+      "id": "e-403",
+      "amount": 60,
+      "category": "g-391",
+      "description": "Grab",
+      "date": "2026-07-08",
+      "createdAt": 1783472400000
+     },
+     {
+      "id": "e-404",
+      "amount": 57,
+      "category": null,
+      "description": "",
+      "date": "2026-07-10",
+      "createdAt": 1783645200000
+     },
+     {
+      "id": "e-405",
+      "amount": 186,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-07-10",
+      "createdAt": 1783645260000
+     },
+     {
+      "id": "e-406",
+      "amount": 94,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-07-10",
+      "createdAt": 1783645320000
+     },
+     {
+      "id": "e-407",
+      "amount": 178,
+      "category": "living",
+      "description": "",
+      "date": "2026-07-11",
+      "createdAt": 1783731600000
+     },
+     {
+      "id": "e-408",
+      "amount": 63,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-07-11",
+      "createdAt": 1783731660000
+     },
+     {
+      "id": "e-409",
+      "amount": 450,
+      "category": "g-389",
+      "description": "Quà em",
+      "date": "2026-07-12",
+      "createdAt": 1783818000000
+     },
+     {
+      "id": "e-410",
+      "amount": 140,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-07-12",
+      "createdAt": 1783818060000
+     },
+     {
+      "id": "e-411",
+      "amount": 93,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-07-12",
+      "createdAt": 1783818120000
+     },
+     {
+      "id": "e-412",
+      "amount": 171,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-07-13",
+      "createdAt": 1783904400000
+     },
+     {
+      "id": "e-413",
+      "amount": 147,
+      "category": null,
+      "description": "",
+      "date": "2026-07-15",
+      "createdAt": 1784077200000
+     },
+     {
+      "id": "e-414",
+      "amount": 149,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-07-15",
+      "createdAt": 1784077260000
+     },
+     {
+      "id": "e-415",
+      "amount": 104,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-07-15",
+      "createdAt": 1784077320000
+     },
+     {
+      "id": "e-416",
+      "amount": 139,
+      "category": null,
+      "description": "",
+      "date": "2026-07-15",
+      "createdAt": 1784077380000
+     },
+     {
+      "id": "e-417",
+      "amount": 60,
+      "category": "g-391",
+      "description": "Grab",
+      "date": "2026-07-17",
+      "createdAt": 1784250000000
+     },
+     {
+      "id": "e-418",
+      "amount": 158,
+      "category": "living",
+      "description": "",
+      "date": "2026-07-18",
+      "createdAt": 1784336400000
+     },
+     {
+      "id": "e-419",
+      "amount": 73,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-07-20",
+      "createdAt": 1784509200000
+     },
+     {
+      "id": "e-420",
+      "amount": 117,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-07-20",
+      "createdAt": 1784509260000
+     },
+     {
+      "id": "e-421",
+      "amount": 63,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-07-20",
+      "createdAt": 1784509320000
+     },
+     {
+      "id": "e-422",
+      "amount": 45,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-07-22",
+      "createdAt": 1784682000000
+     },
+     {
+      "id": "e-423",
+      "amount": 30,
+      "category": "living",
+      "description": "",
+      "date": "2026-07-23",
+      "createdAt": 1784768400000
+     },
+     {
+      "id": "e-424",
+      "amount": 149,
+      "category": "living",
+      "description": "",
+      "date": "2026-07-23",
+      "createdAt": 1784768460000
+     },
+     {
+      "id": "e-425",
+      "amount": 176,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-07-24",
+      "createdAt": 1784854800000
+     },
+     {
+      "id": "e-426",
+      "amount": 250,
+      "category": "g-390",
+      "description": "Áo sơ mi",
+      "date": "2026-07-24",
+      "createdAt": 1784854860000
+     },
+     {
+      "id": "e-427",
+      "amount": 167,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-07-25",
+      "createdAt": 1784941200000
+     },
+     {
+      "id": "e-428",
+      "amount": 60,
+      "category": "g-388",
+      "description": "Internet",
+      "date": "2026-07-26",
+      "createdAt": 1785027600000
+     },
+     {
+      "id": "e-429",
+      "amount": 169,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-07-26",
+      "createdAt": 1785027660000
+     },
+     {
+      "id": "e-430",
+      "amount": 125,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-07-26",
+      "createdAt": 1785027720000
+     },
+     {
+      "id": "e-431",
+      "amount": 2248,
+      "category": "g-393",
+      "description": "Khóa học",
+      "date": "2026-07-27",
+      "createdAt": 1785114000000
+     },
+     {
+      "id": "e-432",
+      "amount": 60,
+      "category": "g-388",
+      "description": "Tiền nhà",
+      "date": "2026-07-27",
+      "createdAt": 1785114060000
+     },
+     {
+      "id": "e-433",
+      "amount": 106,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-07-28",
+      "createdAt": 1785200400000
+     },
+     {
+      "id": "e-434",
+      "amount": 900,
+      "category": "g-393",
+      "description": "Sách",
+      "date": "2026-07-28",
+      "createdAt": 1785200460000
+     },
+     {
+      "id": "e-435",
+      "amount": 250,
+      "category": "g-388",
+      "description": "Internet",
+      "date": "2026-07-28",
+      "createdAt": 1785200520000
+     },
+     {
+      "id": "e-436",
+      "amount": 137,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-07-29",
+      "createdAt": 1785286800000
+     },
+     {
+      "id": "e-437",
+      "amount": 144,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-07-29",
+      "createdAt": 1785286860000
+     },
+     {
+      "id": "e-438",
+      "amount": 44,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-07-30",
+      "createdAt": 1785373200000
+     },
+     {
+      "id": "e-439",
+      "amount": 1900,
+      "category": "g-391",
+      "description": "Đổ xăng",
+      "date": "2026-08-02",
+      "createdAt": 1785632400000
+     },
+     {
+      "id": "e-440",
+      "amount": 450,
+      "category": "g-390",
+      "description": "Áo sơ mi",
+      "date": "2026-08-02",
+      "createdAt": 1785632460000
+     },
+     {
+      "id": "e-441",
+      "amount": 81,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-08-02",
+      "createdAt": 1785632520000
+     },
+     {
+      "id": "e-442",
+      "amount": 137,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-08-03",
+      "createdAt": 1785718800000
+     },
+     {
+      "id": "e-443",
+      "amount": 88,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-08-03",
+      "createdAt": 1785718860000
+     },
+     {
+      "id": "e-444",
+      "amount": 110,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-08-03",
+      "createdAt": 1785718920000
+     },
+     {
+      "id": "e-445",
+      "amount": 54,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-08-04",
+      "createdAt": 1785805200000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-446",
+      "amount": 23000,
+      "description": "Lương",
+      "date": "2026-07-05",
+      "createdAt": 1783213200000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-447",
+      "dir": "out",
+      "amount": 500,
+      "date": "2026-08-02",
+      "createdAt": 1785632940000
+     },
+     {
+      "id": "t-448",
+      "dir": "in",
+      "amount": 1000,
+      "date": "2026-07-22",
+      "createdAt": 1784682540000
+     }
+    ]
+   },
+   {
+    "id": "p-512",
+    "name": "Kỳ lương 5/8 – 4/9",
+    "start": "2026-08-05",
+    "end": "2026-09-04",
+    "createdAt": 1785891600000,
+    "living": {
+     "max": 4000,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-450",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": true,
+      "isGoal": true
+     },
+     {
+      "id": "g-451",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-452",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-453",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-454",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-455",
+      "name": "Học tập",
+      "icon": "📚",
+      "color": "indigo",
+      "target": 800,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-456",
+      "name": "Giải trí",
+      "icon": "🎬",
+      "color": "pink",
+      "target": 0,
+      "done": false,
+      "isGoal": false
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-457",
+      "amount": 39,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-08-05",
+      "createdAt": 1785891600000
+     },
+     {
+      "id": "e-458",
+      "amount": 450,
+      "category": "g-451",
+      "description": "Biếu ba mẹ",
+      "date": "2026-08-05",
+      "createdAt": 1785891660000
+     },
+     {
+      "id": "e-459",
+      "amount": 3356,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-08-05",
+      "createdAt": 1785891720000
+     },
+     {
+      "id": "e-460",
+      "amount": 80,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-08-06",
+      "createdAt": 1785978000000
+     },
+     {
+      "id": "e-461",
+      "amount": 158,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-08-06",
+      "createdAt": 1785978060000
+     },
+     {
+      "id": "e-462",
+      "amount": 180,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-08-07",
+      "createdAt": 1786064400000
+     },
+     {
+      "id": "e-463",
+      "amount": 185,
+      "category": "living",
+      "description": "",
+      "date": "2026-08-08",
+      "createdAt": 1786150800000
+     },
+     {
+      "id": "e-464",
+      "amount": 129,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-08-09",
+      "createdAt": 1786237200000
+     },
+     {
+      "id": "e-465",
+      "amount": 1900,
+      "category": "g-452",
+      "description": "Giày",
+      "date": "2026-08-10",
+      "createdAt": 1786323600000
+     },
+     {
+      "id": "e-466",
+      "amount": 129,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-08-10",
+      "createdAt": 1786323660000
+     },
+     {
+      "id": "e-467",
+      "amount": 88,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-08-10",
+      "createdAt": 1786323720000
+     },
+     {
+      "id": "e-468",
+      "amount": 120,
+      "category": "g-452",
+      "description": "Áo sơ mi",
+      "date": "2026-08-10",
+      "createdAt": 1786323780000
+     },
+     {
+      "id": "e-469",
+      "amount": 157,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-08-11",
+      "createdAt": 1786410000000
+     },
+     {
+      "id": "e-470",
+      "amount": 255,
+      "category": "g-456",
+      "description": "Game",
+      "date": "2026-08-12",
+      "createdAt": 1786496400000
+     },
+     {
+      "id": "e-471",
+      "amount": 450,
+      "category": "g-455",
+      "description": "Sách",
+      "date": "2026-08-13",
+      "createdAt": 1786582800000
+     },
+     {
+      "id": "e-472",
+      "amount": 1562,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-08-13",
+      "createdAt": 1786582860000
+     },
+     {
+      "id": "e-473",
+      "amount": 89,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-08-14",
+      "createdAt": 1786669200000
+     },
+     {
+      "id": "e-474",
+      "amount": 188,
+      "category": "living",
+      "description": "",
+      "date": "2026-08-16",
+      "createdAt": 1786842000000
+     },
+     {
+      "id": "e-475",
+      "amount": 70,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-08-17",
+      "createdAt": 1786928400000
+     },
+     {
+      "id": "e-476",
+      "amount": 174,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-08-17",
+      "createdAt": 1786928460000
+     },
+     {
+      "id": "e-477",
+      "amount": 56,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-08-17",
+      "createdAt": 1786928520000
+     },
+     {
+      "id": "e-478",
+      "amount": 62,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-08-18",
+      "createdAt": 1787014800000
+     },
+     {
+      "id": "e-479",
+      "amount": 67,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-08-18",
+      "createdAt": 1787014860000
+     },
+     {
+      "id": "e-480",
+      "amount": 132,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-08-18",
+      "createdAt": 1787014920000
+     },
+     {
+      "id": "e-481",
+      "amount": 126,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-08-18",
+      "createdAt": 1787014980000
+     },
+     {
+      "id": "e-482",
+      "amount": 110,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-08-19",
+      "createdAt": 1787101200000
+     },
+     {
+      "id": "e-483",
+      "amount": 450,
+      "category": "g-454",
+      "description": "Khách sạn",
+      "date": "2026-08-19",
+      "createdAt": 1787101260000
+     },
+     {
+      "id": "e-484",
+      "amount": 88,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-08-20",
+      "createdAt": 1787187600000
+     },
+     {
+      "id": "e-485",
+      "amount": 22,
+      "category": null,
+      "description": "",
+      "date": "2026-08-20",
+      "createdAt": 1787187660000
+     },
+     {
+      "id": "e-486",
+      "amount": 108,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-08-20",
+      "createdAt": 1787187720000
+     },
+     {
+      "id": "e-487",
+      "amount": 82,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-08-20",
+      "createdAt": 1787187780000
+     },
+     {
+      "id": "e-488",
+      "amount": 3827,
+      "category": null,
+      "description": "",
+      "date": "2026-08-22",
+      "createdAt": 1787360400000
+     },
+     {
+      "id": "e-489",
+      "amount": 89,
+      "category": null,
+      "description": "",
+      "date": "2026-08-22",
+      "createdAt": 1787360460000
+     },
+     {
+      "id": "e-490",
+      "amount": 250,
+      "category": "g-450",
+      "description": "Tiền nhà",
+      "date": "2026-08-22",
+      "createdAt": 1787360520000
+     },
+     {
+      "id": "e-491",
+      "amount": 250,
+      "category": "g-452",
+      "description": "Áo sơ mi",
+      "date": "2026-08-23",
+      "createdAt": 1787446800000
+     },
+     {
+      "id": "e-492",
+      "amount": 93,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-08-24",
+      "createdAt": 1787533200000
+     },
+     {
+      "id": "e-493",
+      "amount": 58,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-08-25",
+      "createdAt": 1787619600000
+     },
+     {
+      "id": "e-494",
+      "amount": 47,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-08-26",
+      "createdAt": 1787706000000
+     },
+     {
+      "id": "e-495",
+      "amount": 181,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-08-26",
+      "createdAt": 1787706060000
+     },
+     {
+      "id": "e-496",
+      "amount": 76,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-08-26",
+      "createdAt": 1787706120000
+     },
+     {
+      "id": "e-497",
+      "amount": 102,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-08-26",
+      "createdAt": 1787706180000
+     },
+     {
+      "id": "e-498",
+      "amount": 81,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-08-27",
+      "createdAt": 1787792400000
+     },
+     {
+      "id": "e-499",
+      "amount": 2644,
+      "category": "living",
+      "description": "",
+      "date": "2026-08-27",
+      "createdAt": 1787792460000
+     },
+     {
+      "id": "e-500",
+      "amount": 150,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-08-28",
+      "createdAt": 1787878800000
+     },
+     {
+      "id": "e-501",
+      "amount": 65,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-08-29",
+      "createdAt": 1787965200000
+     },
+     {
+      "id": "e-502",
+      "amount": 157,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-08-30",
+      "createdAt": 1788051600000
+     },
+     {
+      "id": "e-503",
+      "amount": 158,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-08-30",
+      "createdAt": 1788051660000
+     },
+     {
+      "id": "e-504",
+      "amount": 60,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-09-01",
+      "createdAt": 1788224400000
+     },
+     {
+      "id": "e-505",
+      "amount": 1900,
+      "category": "g-454",
+      "description": "Vé máy bay",
+      "date": "2026-09-02",
+      "createdAt": 1788310800000
+     },
+     {
+      "id": "e-506",
+      "amount": 1900,
+      "category": "g-453",
+      "description": "Gửi xe",
+      "date": "2026-09-02",
+      "createdAt": 1788310860000
+     },
+     {
+      "id": "e-507",
+      "amount": 26,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-09-03",
+      "createdAt": 1788397200000
+     },
+     {
+      "id": "e-508",
+      "amount": 63,
+      "category": "living",
+      "description": "",
+      "date": "2026-09-04",
+      "createdAt": 1788483600000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-509",
+      "amount": 23000,
+      "description": "Lương",
+      "date": "2026-08-05",
+      "createdAt": 1785891600000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-510",
+      "dir": "in",
+      "amount": 1000,
+      "date": "2026-08-24",
+      "createdAt": 1787533740000
+     },
+     {
+      "id": "t-511",
+      "dir": "in",
+      "amount": 2000,
+      "date": "2026-09-01",
+      "createdAt": 1788224940000
+     }
+    ]
+   },
+   {
+    "id": "p-560",
+    "name": "Tháng 9/2026",
+    "start": "2026-09-05",
+    "end": "2026-09-27",
+    "createdAt": 1788570000000,
+    "living": {
+     "max": 3800,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [],
+    "expenses": [
+     {
+      "id": "e-513",
+      "amount": 159,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-09-05",
+      "createdAt": 1788570000000
+     },
+     {
+      "id": "e-514",
+      "amount": 26,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-09-05",
+      "createdAt": 1788570060000
+     },
+     {
+      "id": "e-515",
+      "amount": 102,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-09-07",
+      "createdAt": 1788742800000
+     },
+     {
+      "id": "e-516",
+      "amount": 173,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-09-07",
+      "createdAt": 1788742860000
+     },
+     {
+      "id": "e-517",
+      "amount": 107,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-09-07",
+      "createdAt": 1788742920000
+     },
+     {
+      "id": "e-518",
+      "amount": 134,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-09-08",
+      "createdAt": 1788829200000
+     },
+     {
+      "id": "e-519",
+      "amount": 101,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-09-10",
+      "createdAt": 1789002000000
+     },
+     {
+      "id": "e-520",
+      "amount": 183,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-09-10",
+      "createdAt": 1789002060000
+     },
+     {
+      "id": "e-521",
+      "amount": 124,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-09-11",
+      "createdAt": 1789088400000
+     },
+     {
+      "id": "e-522",
+      "amount": 140,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-09-11",
+      "createdAt": 1789088460000
+     },
+     {
+      "id": "e-523",
+      "amount": 83,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-09-11",
+      "createdAt": 1789088520000
+     },
+     {
+      "id": "e-524",
+      "amount": 168,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-09-11",
+      "createdAt": 1789088580000
+     },
+     {
+      "id": "e-525",
+      "amount": 127,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-09-12",
+      "createdAt": 1789174800000
+     },
+     {
+      "id": "e-526",
+      "amount": 48,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-09-13",
+      "createdAt": 1789261200000
+     },
+     {
+      "id": "e-527",
+      "amount": 104,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-09-13",
+      "createdAt": 1789261260000
+     },
+     {
+      "id": "e-528",
+      "amount": 112,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-09-13",
+      "createdAt": 1789261320000
+     },
+     {
+      "id": "e-529",
+      "amount": 186,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-09-13",
+      "createdAt": 1789261380000
+     },
+     {
+      "id": "e-530",
+      "amount": 130,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-09-14",
+      "createdAt": 1789347600000
+     },
+     {
+      "id": "e-531",
+      "amount": 52,
+      "category": "living",
+      "description": "",
+      "date": "2026-09-14",
+      "createdAt": 1789347660000
+     },
+     {
+      "id": "e-532",
+      "amount": 1211,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-09-14",
+      "createdAt": 1789347720000
+     },
+     {
+      "id": "e-533",
+      "amount": 26,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-09-14",
+      "createdAt": 1789347780000
+     },
+     {
+      "id": "e-534",
+      "amount": 75,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-09-15",
+      "createdAt": 1789434000000
+     },
+     {
+      "id": "e-535",
+      "amount": 172,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-09-17",
+      "createdAt": 1789606800000
+     },
+     {
+      "id": "e-536",
+      "amount": 65,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-09-17",
+      "createdAt": 1789606860000
+     },
+     {
+      "id": "e-537",
+      "amount": 50,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-09-17",
+      "createdAt": 1789606920000
+     },
+     {
+      "id": "e-538",
+      "amount": 144,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-09-17",
+      "createdAt": 1789606980000
+     },
+     {
+      "id": "e-539",
+      "amount": 107,
+      "category": "living",
+      "description": "",
+      "date": "2026-09-19",
+      "createdAt": 1789779600000
+     },
+     {
+      "id": "e-540",
+      "amount": 185,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-09-20",
+      "createdAt": 1789866000000
+     },
+     {
+      "id": "e-541",
+      "amount": 41,
+      "category": "living",
+      "description": "",
+      "date": "2026-09-20",
+      "createdAt": 1789866060000
+     },
+     {
+      "id": "e-542",
+      "amount": 126,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-09-21",
+      "createdAt": 1789952400000
+     },
+     {
+      "id": "e-543",
+      "amount": 38,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-09-21",
+      "createdAt": 1789952460000
+     },
+     {
+      "id": "e-544",
+      "amount": 65,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-09-21",
+      "createdAt": 1789952520000
+     },
+     {
+      "id": "e-545",
+      "amount": 89,
+      "category": "living",
+      "description": "",
+      "date": "2026-09-23",
+      "createdAt": 1790125200000
+     },
+     {
+      "id": "e-546",
+      "amount": 87,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-09-23",
+      "createdAt": 1790125260000
+     },
+     {
+      "id": "e-547",
+      "amount": 81,
+      "category": "living",
+      "description": "",
+      "date": "2026-09-23",
+      "createdAt": 1790125320000
+     },
+     {
+      "id": "e-548",
+      "amount": 47,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-09-24",
+      "createdAt": 1790211600000
+     },
+     {
+      "id": "e-549",
+      "amount": 26,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-09-24",
+      "createdAt": 1790211660000
+     },
+     {
+      "id": "e-550",
+      "amount": 117,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-09-24",
+      "createdAt": 1790211720000
+     },
+     {
+      "id": "e-551",
+      "amount": 56,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-09-25",
+      "createdAt": 1790298000000
+     },
+     {
+      "id": "e-552",
+      "amount": 87,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-09-25",
+      "createdAt": 1790298060000
+     },
+     {
+      "id": "e-553",
+      "amount": 85,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-09-25",
+      "createdAt": 1790298120000
+     },
+     {
+      "id": "e-554",
+      "amount": 86,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-09-26",
+      "createdAt": 1790384400000
+     },
+     {
+      "id": "e-555",
+      "amount": 167,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-09-27",
+      "createdAt": 1790470800000
+     },
+     {
+      "id": "e-556",
+      "amount": 65,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-09-27",
+      "createdAt": 1790470860000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-557",
+      "amount": 15000,
+      "description": "Lương",
+      "date": "2026-09-05",
+      "createdAt": 1788570000000
+     },
+     {
+      "id": "i-558",
+      "amount": 500,
+      "description": "Chuyển từ kỳ trước",
+      "date": "2026-09-05",
+      "createdAt": 1788570060000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-559",
+      "dir": "out",
+      "amount": 500,
+      "date": "2026-09-25",
+      "createdAt": 1790298540000
+     }
+    ]
+   },
+   {
+    "id": "p-640",
+    "name": "Tháng 10/2026",
+    "start": "2026-09-28",
+    "end": "2026-10-27",
+    "createdAt": 1790557200000,
+    "living": {
+     "max": 4000,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-561",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-562",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-563",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-564",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-565",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-566",
+      "name": "Học tập",
+      "icon": "📚",
+      "color": "indigo",
+      "target": 800,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-567",
+      "name": "Giải trí",
+      "icon": "🎬",
+      "color": "pink",
+      "target": 0,
+      "done": false,
+      "isGoal": false
+     },
+     {
+      "id": "g-568",
+      "name": "Sức khỏe",
+      "icon": "💊",
+      "color": "red",
+      "target": 0,
+      "done": false,
+      "isGoal": false
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-569",
+      "amount": 161,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-09-29",
+      "createdAt": 1790643600000
+     },
+     {
+      "id": "e-570",
+      "amount": 57,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-09-29",
+      "createdAt": 1790643660000
+     },
+     {
+      "id": "e-571",
+      "amount": 48,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-09-29",
+      "createdAt": 1790643720000
+     },
+     {
+      "id": "e-572",
+      "amount": 62,
+      "category": "living",
+      "description": "",
+      "date": "2026-09-30",
+      "createdAt": 1790730000000
+     },
+     {
+      "id": "e-573",
+      "amount": 70,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-09-30",
+      "createdAt": 1790730060000
+     },
+     {
+      "id": "e-574",
+      "amount": 52,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-09-30",
+      "createdAt": 1790730120000
+     },
+     {
+      "id": "e-575",
+      "amount": 47,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-10-02",
+      "createdAt": 1790902800000
+     },
+     {
+      "id": "e-576",
+      "amount": 97,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-10-02",
+      "createdAt": 1790902860000
+     },
+     {
+      "id": "e-577",
+      "amount": 3983,
+      "category": "g-563",
+      "description": "Giày",
+      "date": "2026-10-03",
+      "createdAt": 1790989200000
+     },
+     {
+      "id": "e-578",
+      "amount": 60,
+      "category": "g-566",
+      "description": "Sách",
+      "date": "2026-10-03",
+      "createdAt": 1790989260000
+     },
+     {
+      "id": "e-579",
+      "amount": 83,
+      "category": null,
+      "description": "",
+      "date": "2026-10-03",
+      "createdAt": 1790989320000
+     },
+     {
+      "id": "e-580",
+      "amount": 94,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-10-04",
+      "createdAt": 1791075600000
+     },
+     {
+      "id": "e-581",
+      "amount": 66,
+      "category": "living",
+      "description": "",
+      "date": "2026-10-05",
+      "createdAt": 1791162000000
+     },
+     {
+      "id": "e-582",
+      "amount": 166,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-10-06",
+      "createdAt": 1791248400000
+     },
+     {
+      "id": "e-583",
+      "amount": 170,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-10-07",
+      "createdAt": 1791334800000
+     },
+     {
+      "id": "e-584",
+      "amount": 109,
+      "category": null,
+      "description": "",
+      "date": "2026-10-08",
+      "createdAt": 1791421200000
+     },
+     {
+      "id": "e-585",
+      "amount": 35,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-10-08",
+      "createdAt": 1791421260000
+     },
+     {
+      "id": "e-586",
+      "amount": 87,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-10-08",
+      "createdAt": 1791421320000
+     },
+     {
+      "id": "e-587",
+      "amount": 47,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-10-09",
+      "createdAt": 1791507600000
+     },
+     {
+      "id": "e-588",
+      "amount": 900,
+      "category": "g-564",
+      "description": "Gửi xe",
+      "date": "2026-10-09",
+      "createdAt": 1791507660000
+     },
+     {
+      "id": "e-589",
+      "amount": 135,
+      "category": null,
+      "description": "",
+      "date": "2026-10-11",
+      "createdAt": 1791680400000
+     },
+     {
+      "id": "e-590",
+      "amount": 72,
+      "category": null,
+      "description": "",
+      "date": "2026-10-11",
+      "createdAt": 1791680460000
+     },
+     {
+      "id": "e-591",
+      "amount": 36,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-10-12",
+      "createdAt": 1791766800000
+     },
+     {
+      "id": "e-592",
+      "amount": 66,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-10-13",
+      "createdAt": 1791853200000
+     },
+     {
+      "id": "e-593",
+      "amount": 86,
+      "category": null,
+      "description": "",
+      "date": "2026-10-13",
+      "createdAt": 1791853260000
+     },
+     {
+      "id": "e-594",
+      "amount": 113,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-10-13",
+      "createdAt": 1791853320000
+     },
+     {
+      "id": "e-595",
+      "amount": 60,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-10-13",
+      "createdAt": 1791853380000
+     },
+     {
+      "id": "e-596",
+      "amount": 26,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-10-14",
+      "createdAt": 1791939600000
+     },
+     {
+      "id": "e-597",
+      "amount": 101,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-10-14",
+      "createdAt": 1791939660000
+     },
+     {
+      "id": "e-598",
+      "amount": 81,
+      "category": null,
+      "description": "",
+      "date": "2026-10-14",
+      "createdAt": 1791939720000
+     },
+     {
+      "id": "e-599",
+      "amount": 64,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-10-15",
+      "createdAt": 1792026000000
+     },
+     {
+      "id": "e-600",
+      "amount": 77,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-10-15",
+      "createdAt": 1792026060000
+     },
+     {
+      "id": "e-601",
+      "amount": 149,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-10-15",
+      "createdAt": 1792026120000
+     },
+     {
+      "id": "e-602",
+      "amount": 102,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-10-15",
+      "createdAt": 1792026180000
+     },
+     {
+      "id": "e-603",
+      "amount": 450,
+      "category": "g-563",
+      "description": "Giày",
+      "date": "2026-10-16",
+      "createdAt": 1792112400000
+     },
+     {
+      "id": "e-604",
+      "amount": 167,
+      "category": "living",
+      "description": "Ăn tối",
+      "date": "2026-10-16",
+      "createdAt": 1792112460000
+     },
+     {
+      "id": "e-605",
+      "amount": 46,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-10-16",
+      "createdAt": 1792112520000
+     },
+     {
+      "id": "e-606",
+      "amount": 136,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-10-17",
+      "createdAt": 1792198800000
+     },
+     {
+      "id": "e-607",
+      "amount": 250,
+      "category": "g-566",
+      "description": "Khóa học",
+      "date": "2026-10-17",
+      "createdAt": 1792198860000
+     },
+     {
+      "id": "e-608",
+      "amount": 84,
+      "category": null,
+      "description": "",
+      "date": "2026-10-17",
+      "createdAt": 1792198920000
+     },
+     {
+      "id": "e-609",
+      "amount": 31,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-10-17",
+      "createdAt": 1792198980000
+     },
+     {
+      "id": "e-610",
+      "amount": 68,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-10-18",
+      "createdAt": 1792285200000
+     },
+     {
+      "id": "e-611",
+      "amount": 99,
+      "category": null,
+      "description": "",
+      "date": "2026-10-18",
+      "createdAt": 1792285260000
+     },
+     {
+      "id": "e-612",
+      "amount": 111,
+      "category": null,
+      "description": "",
+      "date": "2026-10-19",
+      "createdAt": 1792371600000
+     },
+     {
+      "id": "e-613",
+      "amount": 60,
+      "category": "g-565",
+      "description": "Vé máy bay",
+      "date": "2026-10-20",
+      "createdAt": 1792458000000
+     },
+     {
+      "id": "e-614",
+      "amount": 37,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-10-20",
+      "createdAt": 1792458060000
+     },
+     {
+      "id": "e-615",
+      "amount": 65,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-10-20",
+      "createdAt": 1792458120000
+     },
+     {
+      "id": "e-616",
+      "amount": 61,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-10-20",
+      "createdAt": 1792458180000
+     },
+     {
+      "id": "e-617",
+      "amount": 122,
+      "category": null,
+      "description": "",
+      "date": "2026-10-21",
+      "createdAt": 1792544400000
+     },
+     {
+      "id": "e-618",
+      "amount": 147,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-10-21",
+      "createdAt": 1792544460000
+     },
+     {
+      "id": "e-619",
+      "amount": 900,
+      "category": "g-561",
+      "description": "Tiền nhà",
+      "date": "2026-10-21",
+      "createdAt": 1792544520000
+     },
+     {
+      "id": "e-620",
+      "amount": 39,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-10-22",
+      "createdAt": 1792630800000
+     },
+     {
+      "id": "e-621",
+      "amount": 41,
+      "category": "living",
+      "description": "Siêu thị",
+      "date": "2026-10-22",
+      "createdAt": 1792630860000
+     },
+     {
+      "id": "e-622",
+      "amount": 65,
+      "category": null,
+      "description": "",
+      "date": "2026-10-22",
+      "createdAt": 1792630920000
+     },
+     {
+      "id": "e-623",
+      "amount": 114,
+      "category": "living",
+      "description": "",
+      "date": "2026-10-23",
+      "createdAt": 1792717200000
+     },
+     {
+      "id": "e-624",
+      "amount": 107,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-10-23",
+      "createdAt": 1792717260000
+     },
+     {
+      "id": "e-625",
+      "amount": 900,
+      "category": "g-563",
+      "description": "Giày",
+      "date": "2026-10-24",
+      "createdAt": 1792803600000
+     },
+     {
+      "id": "e-626",
+      "amount": 900,
+      "category": "g-561",
+      "description": "Tiền nước",
+      "date": "2026-10-24",
+      "createdAt": 1792803660000
+     },
+     {
+      "id": "e-627",
+      "amount": 119,
+      "category": "living",
+      "description": "Trà sữa",
+      "date": "2026-10-24",
+      "createdAt": 1792803720000
+     },
+     {
+      "id": "e-628",
+      "amount": 96,
+      "category": null,
+      "description": "",
+      "date": "2026-10-24",
+      "createdAt": 1792803780000
+     },
+     {
+      "id": "e-629",
+      "amount": 1900,
+      "category": "g-564",
+      "description": "Grab",
+      "date": "2026-10-25",
+      "createdAt": 1792890000000
+     },
+     {
+      "id": "e-630",
+      "amount": 131,
+      "category": "living",
+      "description": "",
+      "date": "2026-10-26",
+      "createdAt": 1792976400000
+     },
+     {
+      "id": "e-631",
+      "amount": 126,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-10-26",
+      "createdAt": 1792976460000
+     },
+     {
+      "id": "e-632",
+      "amount": 165,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-10-26",
+      "createdAt": 1792976520000
+     },
+     {
+      "id": "e-633",
+      "amount": 49,
+      "category": "living",
+      "description": "Đi chợ",
+      "date": "2026-10-26",
+      "createdAt": 1792976580000
+     },
+     {
+      "id": "e-634",
+      "amount": 82,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-10-27",
+      "createdAt": 1793062800000
+     },
+     {
+      "id": "e-635",
+      "amount": 40,
+      "category": null,
+      "description": "",
+      "date": "2026-10-27",
+      "createdAt": 1793062860000
+     },
+     {
+      "id": "e-636",
+      "amount": 132,
+      "category": null,
+      "description": "",
+      "date": "2026-10-27",
+      "createdAt": 1793062920000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-637",
+      "amount": 26000,
+      "description": "Lương",
+      "date": "2026-09-28",
+      "createdAt": 1790557200000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-638",
+      "dir": "in",
+      "amount": 2000,
+      "date": "2026-10-20",
+      "createdAt": 1792458540000
+     },
+     {
+      "id": "t-639",
+      "dir": "out",
+      "amount": 500,
+      "date": "2026-10-21",
+      "createdAt": 1792544940000
+     }
+    ]
+   },
+   {
+    "id": "p-668",
+    "name": "Kỳ 28/10 đang chạy",
+    "start": "2026-10-28",
+    "end": null,
+    "createdAt": 1793149200000,
+    "living": {
+     "max": 4000,
+     "icon": "🍜",
+     "color": "orange"
+    },
+    "goals": [
+     {
+      "id": "g-641",
+      "name": "Nhà ở",
+      "icon": "🏠",
+      "color": "green",
+      "target": 2500,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-642",
+      "name": "Gia đình",
+      "icon": "👨‍👩‍👧",
+      "color": "violet",
+      "target": 2000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-643",
+      "name": "Mua sắm",
+      "icon": "🛍️",
+      "color": "amber",
+      "target": 1000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-644",
+      "name": "Đi lại",
+      "icon": "🛵",
+      "color": "blue",
+      "target": 700,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-645",
+      "name": "Du lịch",
+      "icon": "✈️",
+      "color": "cyan",
+      "target": 3000,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-646",
+      "name": "Học tập",
+      "icon": "📚",
+      "color": "indigo",
+      "target": 800,
+      "done": false,
+      "isGoal": true
+     },
+     {
+      "id": "g-647",
+      "name": "Giải trí",
+      "icon": "🎬",
+      "color": "pink",
+      "target": 0,
+      "done": false,
+      "isGoal": false
+     }
+    ],
+    "expenses": [
+     {
+      "id": "e-648",
+      "amount": 120,
+      "category": "g-641",
+      "description": "Internet",
+      "date": "2026-10-28",
+      "createdAt": 1793149200000
+     },
+     {
+      "id": "e-649",
+      "amount": 79,
+      "category": "living",
+      "description": "",
+      "date": "2026-10-28",
+      "createdAt": 1793149260000
+     },
+     {
+      "id": "e-650",
+      "amount": 184,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-10-29",
+      "createdAt": 1793235600000
+     },
+     {
+      "id": "e-651",
+      "amount": 146,
+      "category": "g-647",
+      "description": "Game",
+      "date": "2026-10-30",
+      "createdAt": 1793322000000
+     },
+     {
+      "id": "e-652",
+      "amount": 250,
+      "category": "g-641",
+      "description": "Tiền điện",
+      "date": "2026-10-31",
+      "createdAt": 1793408400000
+     },
+     {
+      "id": "e-653",
+      "amount": 60,
+      "category": "g-641",
+      "description": "Tiền nước",
+      "date": "2026-11-01",
+      "createdAt": 1793494800000
+     },
+     {
+      "id": "e-654",
+      "amount": 3965,
+      "category": "living",
+      "description": "",
+      "date": "2026-11-01",
+      "createdAt": 1793494860000
+     },
+     {
+      "id": "e-655",
+      "amount": 30,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-11-02",
+      "createdAt": 1793581200000
+     },
+     {
+      "id": "e-656",
+      "amount": 30,
+      "category": "living",
+      "description": "Ăn trưa",
+      "date": "2026-11-02",
+      "createdAt": 1793581260000
+     },
+     {
+      "id": "e-657",
+      "amount": 99,
+      "category": "living",
+      "description": "Cơm tấm",
+      "date": "2026-11-03",
+      "createdAt": 1793667600000
+     },
+     {
+      "id": "e-658",
+      "amount": 56,
+      "category": null,
+      "description": "",
+      "date": "2026-11-03",
+      "createdAt": 1793667660000
+     },
+     {
+      "id": "e-659",
+      "amount": 250,
+      "category": "g-641",
+      "description": "Tiền nhà",
+      "date": "2026-11-04",
+      "createdAt": 1793754000000
+     },
+     {
+      "id": "e-660",
+      "amount": 33,
+      "category": "living",
+      "description": "Bún bò",
+      "date": "2026-11-04",
+      "createdAt": 1793754060000
+     },
+     {
+      "id": "e-661",
+      "amount": 120,
+      "category": null,
+      "description": "",
+      "date": "2026-11-05",
+      "createdAt": 1793840400000
+     },
+     {
+      "id": "e-662",
+      "amount": 157,
+      "category": "living",
+      "description": "",
+      "date": "2026-11-07",
+      "createdAt": 1794013200000
+     },
+     {
+      "id": "e-663",
+      "amount": 104,
+      "category": "living",
+      "description": "Cà phê",
+      "date": "2026-11-07",
+      "createdAt": 1794013260000
+     },
+     {
+      "id": "e-664",
+      "amount": 79,
+      "category": "living",
+      "description": "Ăn sáng",
+      "date": "2026-11-07",
+      "createdAt": 1794013320000
+     }
+    ],
+    "incomes": [
+     {
+      "id": "i-665",
+      "amount": 26000,
+      "description": "Lương",
+      "date": "2026-10-28",
+      "createdAt": 1793149200000
+     },
+     {
+      "id": "i-666",
+      "amount": 500,
+      "description": "Chuyển từ kỳ trước",
+      "date": "2026-10-28",
+      "createdAt": 1793149260000
+     }
+    ],
+    "transfers": [
+     {
+      "id": "t-667",
+      "dir": "in",
+      "amount": 1000,
+      "date": "2026-11-06",
+      "createdAt": 1793927340000
+     }
+    ]
+   }
+  ],
+  "baseSavings": 5000,
+  "userName": "Lan"
+ }
+}
