@@ -32,7 +32,9 @@ Creating "Tháng 11/2026" (start 01/11/2026) with "Tháng 10/2026" selected carr
   - Thứ 4 · 30/09: Ăn trưa 60 (Sinh hoạt) · untracked 16 · Đổ xăng 51 (Đi lại) · Cà phê 35 (Sinh hoạt)
   - Thứ 3 · 29/09: Khám bệnh 318 (Sức khỏe) · Áo khoác 250 (Mua sắm)
   - Thứ 2 · 28/09: Đi chợ 92 (Sinh hoạt) · Tiền điện 646 (Nhà ở) · Biếu ba mẹ 500 (Gia đình)
-- **5.3 chart 2 "Mục tiêu"** (share of Chi 9.500): Sinh hoạt 3.100 (32,6%) · Nhà ở 2.600 (27,4%) · Gia đình 2.000 (21,1%) · Mua sắm 900 (9,5%) · Đi lại 582 (6,1%) · Sức khỏe 318 (3,3%).
+- **5.3 chart 1 calendar** (Tháng 10/2026, daily Chi, sums to 9.500; 27–31/10 empty): 1: 280, 2: 310, 3: 520, 4: 420, 5: 230, 6: 190, 7: 260, 8: 350, 9: 300, 10: 560, 11: 400, 12: 240, 13: 210, 14: 330, 15: 900, 16: 290, 17: 480, 18: 450, 19: 220, 20: 180, 21: 340, 22: 270, 23: 310, 24: 730, 25: 568, 26: 162. Busiest day 15/10 (900), weekends a bit higher. No day is above the Sinh hoạt maximum 4.000, so none is red in the sample. 5.1 shows 25/10 and 26/10 of this list.
+- **5.3 chart 1, Chỉ tính sinh hoạt on** (living only, sums to 3.100; 26/10 = 60 + 16 + 35 = 111, 25/10 has none): 1: 140, 2: 150, 3: 150, 4: 140, 5: 110, 6: 95, 7: 120, 8: 130, 9: 105, 10: 160, 11: 150, 12: 90, 13: 100, 14: 135, 15: 130, 16: 110, 17: 150, 18: 140, 19: 100, 20: 85, 21: 125, 22: 105, 23: 115, 24: 154, 26: 111.
+- **5.3 chart 2 "Mục tiêu"** (share of Chi 9.500): Sinh hoạt 2.850 (30,0%) · Không nguồn gốc 250 (2,6%) · Nhà ở 2.600 (27,4%) · Gia đình 2.000 (21,1%) · Mua sắm 900 (9,5%) · Đi lại 582 (6,1%) · Sức khỏe 318 (3,3%).
 - **Incomes:** Thứ 3 · 01/09 "Còn lại từ tháng trước" +1.250 · Thứ 7 · 05/09 "Lương tháng 8" +21.750 · Thứ 7 · 05/09 "Gửi tiết kiệm" −3.000 (added after the salary, so listed first). Net Thu = 20.000.
 
 ## Savings (7.0, D50)
@@ -65,3 +67,6 @@ A new category is not a goal by default (Đặt làm mục tiêu off): no planne
 
 ## Theme preview (6.4)
 The 6.4 preview uses its own demo period, not the user's data: **Kỳ mẫu** (01/11/2026 → chưa kết thúc) · Còn lại 5.000 · Số dư 5.200 (reserve 200) · Thu +8.000 · Chi −2.800 · Chi tiêu (12) / Thu nhập (1). Thứ 6 · 06/11 −145: Ăn sáng 30 (Sinh hoạt) · untracked 40 · Xăng xe 50 (Đi lại) · Cà phê 25 (Sinh hoạt). Thứ 5 · 05/11 −320: Đi chợ 120 (Sinh hoạt) · Quà sinh nhật 200 (Mua sắm, red at the 200 threshold). The current theme is Xanh ngọc.
+
+## Calendar over two months (5.3, calendar-only example)
+Period 28/11/2026 → 28/12/2026 (not in the 4.0 list). Chi per day: November 28: 310, 29: 190, 30: 270; December 1: 240, 2: 180, 3: 350, 4: 290, 5: 620, 6: 410, 7: 200, 8: 160, 9: 330, 10: 280, 11: 520, 12: 380, 13: 210, 14: 170, 15: 300, 16: 260, 17: 340, 18: 480, 19: 360, 20: 190, 21: 230, 22: 310, 23: 270, 24: 540, 25: 450, 26: 220, 27: 180, 28: 200. Every other day of the two months is outside the period and shows nothing.
