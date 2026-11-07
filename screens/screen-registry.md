@@ -9,7 +9,7 @@ The index of all screens, kept in step with the 2.0 web app (`daily-expense-ui/d
 
 | # | Name | Vietnamese | Type | Anchor |
 |---|---|---|---|---|
-| **2.0.** | Home (menu, `#/menu`) | Xin chào, (name) 👋 | Page | `#s2-0` |
+| **2.0.** | Home (menu, `#/menu`) | Xin chào, (name) | Page | `#s2-0` |
 | 2.1. | Edit Name | Đổi tên | Sheet | `#s2-1` |
 | **4.0.** | Periods | Ghi chép | Page | `#s4-0` |
 | 4.1. | Create / Edit Period | Tạo kỳ mới / Sửa kỳ | Sheet | `#s4-1`, `#s4-1b` |
@@ -17,7 +17,7 @@ The index of all screens, kept in step with the 2.0 web app (`daily-expense-ui/d
 | 4.3. | Close Period | Đóng kỳ “…”? | Dialog | `#s4-3` |
 | **5.0.** | Period Detail (the first page) | (period name) | Page, bottom bar (Ghi chép · ＋ · Mục tiêu) | `#s5-0m`, `#s5-0p` |
 | 5.1. | Logging | tab Ghi chép | Tab | `#s5-1`, `#s5-1b` |
-| 5.2. | Goals | tab Mục tiêu | Tab | `#s5-2`, `#s5-2b` |
+| 5.2. | Goals | tab Mục tiêu | Tab | `#s5-2`, `#s5-2b`, `#s5-2c` |
 | 5.3. | Statistics | Thống kê | Page (opened from the 5.0 summary card) | `#s5-3`, `#s5-3b` |
 | 5.4. | Add / Edit Expense | Thêm / Sửa khoản chi | Sheet | `#s5-4` |
 | 5.5. | Add Untracked Expense | Thêm khoản chi (Không DM) | Variant of 5.4 | `#s5-5` |
@@ -47,7 +47,7 @@ Not numbered (drawn at the end of `wireframes.html`): the toast (`#toast`), the 
 - Before D43, 5.1 was "Spending" and 5.3 was "Income". Both are now part of 5.1. Logging, and 5.3 was reassigned to Statistics in that one-time renumbering.
 
 ## Baseline and planned changes (wireframe ahead of the UI)
-**UI baseline:** commit `4f055b3` of `daily-expense-ui` (06/11/2026). See what the UI changed since: `git log --oneline 4f055b3..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
+**UI baseline:** commit `73e285c` of `daily-expense-ui` (07/11/2026). See what the UI changed since: `git log --oneline 73e285c..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
 
 Planned changes, one line each: none open.
 

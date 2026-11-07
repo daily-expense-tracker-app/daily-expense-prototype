@@ -1,6 +1,6 @@
 # UI change plan
 
-Based on: UI commit `4f055b3` (daily-expense-ui) · wireframe commit `7e694e7` (daily-expense-prototype) · 2026-11-06
+Based on: UI commit `73e285c` (daily-expense-ui) · wireframe commit `8b4ccfd` (daily-expense-prototype) · 2026-11-07
 
 No open items. Implement new design changes by running `plan-ui-changes` after the wireframe changes.
 
