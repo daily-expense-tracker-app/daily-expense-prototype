@@ -70,7 +70,7 @@ Live embeds of `wireframes-desktop.html` (1440 × 900 shown at 0.77); the state 
 - Before D43, 5.1 was "Spending" and 5.3 was "Income". Both are now part of 5.1. Logging, and 5.3 was reassigned to Statistics in that one-time renumbering.
 
 ## Baseline and planned changes (wireframe ahead of the UI)
-**UI baseline:** commit `bb1bd00` of `daily-expense-ui` (07/11/2026). See what the UI changed since: `git log --oneline bb1bd00..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
+**UI baseline:** commit `52982c7` of `daily-expense-ui` (07/11/2026). See what the UI changed since: `git log --oneline 52982c7..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
 
 Planned changes, one line each:
 - **Desktop layout (≥ 1024px, mouse)** → built in the UI by P25–P30 except what ui-change-plan.md#P31 lists; this line goes when P31 is done (`wireframes-desktop.html`, frames `#d4-0` … `#d8-0` listed above; design made 07/11/2026 in a temp mockup with the user, promoted here). A responsive layout of the same app, NOT a separate UI: same routes, store, domain save functions, i18n texts, themes, Material icons (`Icon.tsx` paths) and palette; desktop-only code only lays out and calls the existing save functions. Rules, each decided by the user (07/11/2026; where a point was my recommendation, the user accepted it):
