@@ -207,11 +207,6 @@ td.day:hover .dtile{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,
 .dd-in{width:100%;height:28px;border:1px solid color-mix(in srgb,var(--acc) 28%,#fff);border-radius:8px;padding:0 6px;font:inherit;font-size:12.5px;color:var(--ink);background:#fff;outline:0;accent-color:var(--acc);transition:border-color .15s,box-shadow .15s}
 .dd-in:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
 .dd-in::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
-.dayadd{display:none;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--acc-d);border-radius:6px;padding:0 6px 0 2px;margin-left:-2px;line-height:17px;transition:background .15s}
-td.day:hover .dayadd{display:inline-flex}
-td.day:hover .dt{display:none}
-.dayadd:hover{background:var(--acc-l)}
-.dayadd .ic{width:13px;height:13px}
 .sheet tr.row td{transition:background .18s,opacity .22s,box-shadow .2s,filter .22s}
 .sheet tr.row:hover td:not(.day){background:color-mix(in srgb,var(--acc) 6%,#fff)}
 .sheet tr.row.hl td:not(.day){background:#fff3c4}
@@ -281,7 +276,6 @@ tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
 .demo-hover .sheet tr.last td:not(.day){background:color-mix(in srgb,var(--acc) 6%,#fff)}
 .demo-hover .sheet tr.last .rowx{opacity:1;transform:translateY(-50%)}
 .demo-hover .sheet tr.last td.day .dt{display:none}
-.demo-hover .sheet tr.last td.day .dayadd{display:inline-flex}
 
 /* rail */
 .rail{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;overflow:hidden;transition:opacity .22s}
@@ -302,7 +296,9 @@ tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
 .lv{transition:transform .2s var(--ease),box-shadow .2s}
 .gitem .row{font-weight:600;font-size:13.5px}
 .gitem .row small{font-weight:500;color:var(--mute)}
-.gitem.done{opacity:.75}
+.gitem.done{background:color-mix(in srgb,var(--acc) 7%,#fff)}
+.gchk{flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;color:#fff;display:inline-grid;place-items:center}.gchk.on{background:var(--acc);border-color:var(--acc)}.gchk .ic{width:12px;height:12px}
+.gbar.freed{background:repeating-linear-gradient(135deg,color-mix(in srgb,#22c55e 38%,transparent) 0 3px,color-mix(in srgb,#22c55e 12%,transparent) 3px 6px)}
 .over{color:var(--exp)}
 .addcat{flex:1;min-height:40px;margin-top:6px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;transition:.18s var(--ease)}
 .addcat:hover{border-color:var(--acc);color:var(--acc-d);background:var(--acc-l)}
@@ -330,7 +326,8 @@ tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
 .lab{display:flex;align-items:flex-start;min-width:0}
 .lab .bd{flex:none}
 .lab>span:last-child{padding-top:2px;min-width:0}
-.gcard .hov{position:absolute;right:10px;top:10px;display:flex;gap:2px;opacity:0;transform:translateY(-4px);transition:.18s var(--ease)}
+.gcard .gpos{position:absolute;right:10px;top:12px;width:20px;height:20px;margin:0}.gcard.done{background:color-mix(in srgb,var(--acc) 7%,#fff)}
+.gcard .hov{position:absolute;right:38px;top:8px;display:flex;gap:2px;opacity:0;transform:translateY(-4px);transition:.18s var(--ease)}
 .gcard:hover .hov{opacity:1;transform:none}
 .gcard .hov button{width:28px;height:28px;border-radius:8px;color:var(--mute);transition:background .15s}
 .gcard .hov button:hover{background:#f1f5f9;color:var(--ink)}
@@ -369,6 +366,7 @@ table.list{width:100%;border-collapse:collapse}
 .kpis .card{animation:pgin .4s var(--ease) both}
 .kpis .card:nth-child(2){animation-delay:.05s}.kpis .card:nth-child(3){animation-delay:.1s}
 .kpis .card[data-go]:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,23,42,.09)}
+.sumlg{display:flex;gap:24px;margin-top:8px}.sumlg span{display:flex;align-items:center;gap:6px;font-size:13px}.sumlg i{width:12px;height:12px;border-radius:4px;display:inline-block}.sumlg b{font-size:16px;font-weight:800}
 .wb{height:12px;border-radius:99px;overflow:hidden;display:flex;margin-top:8px;background:#e2e8f0}
 .set{display:grid;grid-template-columns:200px minmax(0,720px);gap:32px}
 .snav{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:2px}
@@ -696,7 +694,7 @@ function sheetHTML(){
  days.forEach((d,di)=>{const list=g[d],dt=list.filter(r=>r!==dr).reduce((a,r)=>a+sign(r),0),dg=list[0]===dr&&!dr.at;
   list.forEach((r,i)=>{const isD=r===dr,first=di===0&&i===0&&!isD,end=i===list.length-1;
    h+=`<tr class="row${isD?' draft':''}${first?' last':''}${end?' dend':''}${r.fresh?' new':''}" data-id="${isD?'draft':r.id}" data-d="${d}" data-t="${r.t}">`;r.fresh=false;
-   if(i===0)h+=`<td class="day" rowspan="${list.length}"><div class="dayin">${dg?dateFld(d,'data-f="d" data-dpick'):`<div class="dtile${d===TODAY?' today':''}"><small>Th${+d.slice(5,7)}</small><span>${+d.slice(8)}</span></div><div class="dmeta"><span class="dw">${wd(d)}</span>${dt?`<span class="dt">${sgn(dt)}</span>`:''}${ro?'':`<button class="dayadd" data-add="${d}">${ic('add','sm')}Thêm</button>`}</div>`}</div></td>`;
+   if(i===0)h+=`<td class="day" rowspan="${list.length}"><div class="dayin">${dg?dateFld(d,'data-f="d" data-dpick'):`<div class="dtile${d===TODAY?' today':''}"><small>Th${+d.slice(5,7)}</small><span>${+d.slice(8)}</span></div><div class="dmeta"><span class="dw">${wd(d)}</span>${dt?`<span class="dt">${sgn(dt)}</span>`:''}${ro?'':``}</div>`}</div></td>`;
    h+=isD?draftCells(r):cells(r,ro);h+='</tr>';
   });
  });
@@ -770,7 +768,7 @@ function railHTML(){
  return `<div class="card lv" data-cat="living"><h3 style="margin:0">Sinh hoạt</h3><div class="row"><span class="${over?'over':''}" style="font-size:20px">${fmt(living)}</span><small class="mute">/ ${p.open?`<span class="tgt" data-lmax>${fmt(p.max)}</span>`:fmt(p.max)}</small></div>
  <div class="lbar"><i style="width:${cat/scale*100}%;background:${over?'var(--exp)':'var(--acc)'}"></i><i style="width:${unt/scale*100}%;background:${over?'var(--exp)':'var(--g1)'};opacity:.55"></i></div><div class="mute" style="font-size:12.5px">${over?'Vượt '+fmt(living-p.max):'Còn '+fmt(p.max-living)} · không nguồn gốc ${fmt(unt)}</div></div>
  <div class="card gl"><h3>Mục tiêu</h3>${goals.map(k=>{const c=CATS[k],s=spentOf(k);
-  return `<div class="gitem${c.done?' done':''}" data-cat="${k}"><div class="row"><span class="lab"><span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span><span>${c.n}${c.done?' ✓':''}${p.open?`<button class="gedit" data-editcat="${k}">${ic('pen','sm')}</button>`:''}</span></span><span class="amt ${c.t&&s>c.t?'over':''}">${fmt(s)} ${c.t?`<small>/ ${p.open?`<span class="tgt" data-tgt="${k}">${fmt(c.t)}</span>`:fmt(c.t)}</small>`:''}</span></div>${c.t?`<div class="gbar"><i style="width:${Math.min(100,s/c.t*100)}%;background:${s>c.t?'var(--exp)':s===c.t?'var(--inc)':'var(--amber)'}"></i></div>`:''}</div>`}).join('')}
+  return `<div class="gitem${c.done?' done':''}" data-cat="${k}"><div class="row"><span class="lab">${c.t?`<button class="gchk${c.done?' on':''}" data-togdone="${k}" ${p.open?'':'disabled'}>${c.done?ic('check','sm'):''}</button>`:''}<span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span><span>${c.n}${p.open?`<button class="gedit" data-editcat="${k}">${ic('pen','sm')}</button>`:''}</span></span><span class="amt ${c.t&&s>c.t?'over':''}">${fmt(s)} ${c.t?`<small>/ ${p.open?`<span class="tgt" data-tgt="${k}">${fmt(c.t)}</span>`:fmt(c.t)}</small>`:''}</span></div>${c.t?`<div class="gbar${c.done&&s<c.t?' freed':''}"><i style="width:${Math.min(100,s/c.t*100)}%;background:${s>c.t?'var(--exp)':s===c.t||c.done?'var(--inc)':'var(--amber)'}"></i></div>`:''}</div>`}).join('')}
  ${p.open?`<button class="addcat" data-act="newcat">${ic('add')}&nbsp;Danh mục</button>`:''}</div>`;
 }
 function dayTotals(){const t={...CAL},live={};P().exp.forEach(r=>{live[r.d]=(live[r.d]||0)+r.a});for(let n=22;n<=26;n++)t[n]=live['2026-10-'+n]||0;return t}
@@ -786,8 +784,8 @@ function hl(sel){$$('tr.row').forEach(r=>{const m=sel&&sel(r);r.classList.toggle
 function goalsTab(){
  const p=P(),cat=spentOf('living'),unt=spentOf('none'),liv=cat+unt;
  return `<div class="ggrid"><div class="gcard" style="grid-column:1/-1"><div class="top"><span class="bd" style="background:${CATS.living.bg};color:${CATS.living.c}">${catIc(CATS.living)}</span>Sinh hoạt<span class="mute" style="margin-left:auto;font-weight:500;font-size:13px">Không nguồn gốc ${fmt(unt)}</span></div><div class="big ${liv>p.max?'over':''}">${fmt(liv)} <small>/ ${fmt(p.max)}</small></div><div class="lbar" style="height:12px"><i style="width:${cat/Math.max(p.max,liv)*100}%;background:var(--acc)"></i><i style="width:${unt/Math.max(p.max,liv)*100}%;background:var(--g1);opacity:.55"></i></div></div>
- ${Object.keys(CATS).filter(k=>k!=='living'&&k!=='none').map(k=>{const c=CATS[k],s=spentOf(k);return `<div class="gcard" data-cat="${k}"><div class="hov">${p.open?`<button data-togdone="${k}" title="Hoàn thành mục tiêu">${ic('check','sm')}</button><button data-editcat="${k}" title="Sửa">${ic('pen','sm')}</button><button data-delcat="${k}" title="Xóa">${ic('trash','sm')}</button>`:''}</div>
- <div class="top"><span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span>${c.n}${c.done?' <span class="chip">Hoàn thành</span>':''}</div>
+ ${Object.keys(CATS).filter(k=>k!=='living'&&k!=='none').map(k=>{const c=CATS[k],s=spentOf(k);return `<div class="gcard${c.done?' done':''}" data-cat="${k}">${c.t?`<button class="gchk gpos${c.done?' on':''}" data-togdone="${k}" ${p.open?'':'disabled'}>${c.done?ic('check','sm'):''}</button>`:''}<div class="hov">${p.open?`<button data-editcat="${k}" title="Sửa">${ic('pen','sm')}</button><button data-delcat="${k}" title="Xóa">${ic('trash','sm')}</button>`:''}</div>
+ <div class="top"><span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span>${c.n}</div>
  <div class="big ${c.t&&s>c.t?'over':''}">${fmt(s)} ${c.t?`<small>/ <span class="tgt" data-tgt="${k}">${fmt(c.t)}</span></small>`:`<small>không đặt mục tiêu</small>`}</div>
  ${c.t?`<div class="gbar" style="height:12px"><i style="width:${Math.min(100,s/c.t*100)}%;background:${s>c.t?'var(--exp)':s===c.t?'var(--inc)':'var(--amber)'}"></i></div>`:''}</div>`}).join('')}
  ${p.open?`<div class="gcard add" data-act="newcat">${ic('add')}&nbsp;Danh mục mới</div>`:''}</div>`}
@@ -810,8 +808,8 @@ function statsTab(){
 function savingsPage(){
  const f=fundNow(),inn=S.sav.filter(r=>r.t==='dep').reduce((a,r)=>a+r.a,0),out=S.sav.filter(r=>r.t==='wd').reduce((a,r)=>a+r.a,0),so=PER.oct.so,tot=f+so;
  const tr=S.sav.filter(r=>r.t!=='base').slice().reverse(),base=S.sav.find(r=>r.t==='base');
- return `<div class="wrap pg"><h1>Tiết kiệm</h1><div class="kpis" style="grid-template-columns:1.4fr 1fr 1fr">
- <div class="card p"><small class="mute">Tổng tài sản</small><h1 style="font-size:32px">${fmt(tot)}</h1><div class="wb"><i style="width:${so/tot*100}%;background:var(--acc)"></i><i style="flex:1;background:var(--amber)"></i></div><div class="mute" style="font-size:12.5px;margin-top:6px">Số dư ${Math.round(so/tot*100)}% · Tiết kiệm ${Math.round(f/tot*100)}%</div></div>
+ return `<div class="wrap pg"><div class="kpis" style="grid-template-columns:1.4fr 1fr 1fr">
+ <div class="card p"><small class="mute">Tổng tài sản</small><h1 style="font-size:32px">${fmt(tot)}</h1><div class="wb"><i style="width:${so/tot*100}%;background:var(--acc)"></i><i style="flex:1;background:var(--amber)"></i></div><div class="sumlg"><div><span class="mute"><i style="background:var(--acc)"></i>Hiện có</span><b>${fmt(so)}</b></div><div><span class="mute"><i style="background:var(--amber)"></i>Tiết kiệm</span><b>${fmt(f)}</b></div></div></div>
  <div class="card p" style="cursor:pointer" data-go="period"><small class="mute">Kỳ đang theo dõi</small><h1 style="font-size:20px">Tháng 10/2026</h1><div class="mute">Số dư <b>${fmt(so)}</b></div></div>
  <div class="card p"><small class="mute">Quỹ</small><h1 style="font-size:28px">${fmt(f)}</h1><div class="mute">Gửi +${fmt(inn)} · Rút −${fmt(out)}</div></div></div>
  <div class="card" style="overflow:hidden"><table class="list"><thead><tr><th style="width:130px">Ngày</th><th>Kỳ</th><th style="width:170px">Loại</th><th class="r" style="width:150px">Số tiền</th></tr></thead><tbody>
@@ -822,7 +820,7 @@ function savingsPage(){
 function settingsPage(){
  const p=PER.oct;
  const row=(l,v,a)=>`<div class="srow"><span>${l}</span><span class="val ${a?'edit':''}" ${a?`data-sedit="${a}"`:''}>${v}</span></div>`;
- return `<div class="wrap pg"><h1 style="margin-bottom:16px">Cài đặt</h1><div class="set"><nav class="snav">${S.setPer?'<button class="nav" data-jump="g1">Kỳ hiện tại</button>':''}<button class="nav" data-jump="g2">Giao diện</button><button class="nav" data-jump="g3">Tài khoản</button><button class="nav" data-jump="g4">Dữ liệu</button></nav>
+ return `<div class="wrap pg"><div class="set"><nav class="snav">${S.setPer?'<button class="nav" data-jump="g1">Kỳ hiện tại</button>':''}<button class="nav" data-jump="g2">Giao diện</button><button class="nav" data-jump="g3">Tài khoản</button><button class="nav" data-jump="g4">Dữ liệu</button></nav>
  <div style="display:flex;flex-direction:column;gap:18px">
  ${S.setPer?`<div class="card p" id="g1"><h3>Cài đặt cho kỳ hiện tại <span class="chip" style="margin-left:auto">${p.name}</span></h3><div class="mute" style="font-size:13px;margin-bottom:4px">${p.range}</div>
   ${row('Mức sinh hoạt tối đa mong đợi',`<span>${fmt(p.max)}</span>`,'max')}${row('Tô màu khoản chi lớn từ',`<span>${LARGE}</span>`,'large')}</div>`:''}
@@ -893,7 +891,7 @@ document.addEventListener('click',e=>{
  if(el=t.closest('[data-add]')){startDraft(el.dataset.add);return}
  if(el=t.closest('[data-jump]')){$('#'+el.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'});return}
  if(el=t.closest('[data-theme]')){applyTheme(el.dataset.theme);const y=$('#page').scrollTop;render();$('#page').scrollTop=y;return}
- if(el=t.closest('[data-togdone]')){const c=CATS[el.dataset.togdone];c.done=!c.done;$('#tabbody .sbody').innerHTML=goalsTab();return}
+ if(el=t.closest('[data-togdone]')){const c=CATS[el.dataset.togdone];c.done=!c.done;const sb=$('#tabbody .sbody');if(sb)sb.innerHTML=goalsTab();const rl=$('#rail');if(rl)rl.innerHTML=railHTML();return}
  if(el=t.closest('[data-delcat]')){const k=el.dataset.delcat;confirmDlg('Xóa danh mục “'+CATS[k].n+'”?','Xóa',()=>{PER.oct.exp.forEach(r=>{if(r.t===k)r.t='none'});delete CATS[k];$('#tabbody .sbody').innerHTML=goalsTab()},'Các khoản đã chi chuyển sang Không nguồn gốc.');return}
  if(el=t.closest('[data-editcat]')){catDialog(el.dataset.editcat);return}
  if(el=t.closest('[data-tgt]')){const k=el.dataset.tgt,i=document.createElement('input');i.className='in';i.style.cssText='width:80px;padding:2px 6px;display:inline';i.value=CATS[k].t;el.replaceWith(i);i.focus();i.select();
