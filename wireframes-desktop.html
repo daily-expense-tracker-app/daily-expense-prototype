@@ -231,6 +231,7 @@ tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
 .sheet tr.draft td.day{background:color-mix(in srgb,var(--acc) 7%,#fff)}
 .sheet td.edit{padding:4px 6px;overflow:visible}
 /* themed field: inputs and the category picker of the sheet editor */
+.fld.bad{border-color:var(--exp);box-shadow:0 0 0 3px color-mix(in srgb,var(--exp) 18%,transparent)}
 .fld{display:flex;align-items:center;gap:6px;width:100%;height:28px;border:1px solid color-mix(in srgb,var(--acc) 28%,#fff);border-radius:8px;background:#fff;padding:0 10px;outline:0;font:inherit;color:var(--ink);text-align:left;transition:border-color .15s,box-shadow .15s}
 .fld:hover{border-color:color-mix(in srgb,var(--acc) 55%,#fff)}
 .fld:focus,.fld.open{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
@@ -520,6 +521,11 @@ table.list{width:100%;border-collapse:collapse}
 .lgcard{position:fixed;right:clamp(24px,4vw,64px);top:50%;transform:translateY(-50%);width:380px;max-height:calc(100vh - 40px);overflow:auto;z-index:5;background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:28px 28px 24px;box-shadow:0 40px 90px -24px color-mix(in srgb,var(--g2) 55%,transparent),0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:13px;animation:cardin .5s var(--ease) both}
 @keyframes cardin{from{opacity:0;transform:translateY(-46%)}}
 .lgcard h3{margin:4px 0 0;font-size:24px;letter-spacing:-.01em}
+.lgbrand{display:flex;align-items:center;gap:10px}
+.lgbrand span{display:flex;flex-direction:column;font-weight:800;font-size:15px;line-height:1.2}
+.lgbrand small{font-weight:600;font-size:11px;color:var(--mute)}
+.help-q{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border-radius:50%;border:1px solid var(--mute);font-size:10px;font-weight:700;line-height:1;cursor:help}
+.lgcard label .lt{display:flex;align-items:center}
 .lgcard .sub{color:var(--mute);margin:-6px 0 4px}
 .lgcard .pri{justify-content:center;padding:12px;font-size:15px;margin-top:2px}
 .lg-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s var(--ease),opacity .3s,margin .35s;margin-top:-13px}
@@ -638,7 +644,9 @@ const WD=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Th�
 const wd=d=>WD[new Date(d+'T00:00').getDay()];
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 const dmy=d=>dm(d)+'/'+d.slice(0,4);
-const CI={'🍜':'c_food','🏠':'c_home','👨‍👩‍👧':'c_fam','🛍️':'c_shop','🛵':'c_moped','💊':'c_med','🎬':'c_movie','✨':'c_spark','📚':'c_book','🎁':'c_gift','✈️':'c_flight','🐶':'c_pet','💡':'c_idea','👶':'c_baby','🏋️':'c_gym','☕':'c_coffee'};
+const CI={'🎯':'target','🍜':'c_food','🏠':'c_home','👨‍👩‍👧':'c_fam','🛍️':'c_shop','🛵':'c_moped','💊':'c_med','🎬':'c_movie','✨':'c_spark','📚':'c_book','🎁':'c_gift','✈️':'c_flight','🐶':'c_pet','💡':'c_idea','👶':'c_baby','🏋️':'c_gym','☕':'c_coffee'};
+/* a category made from the picker: plain (not a goal), 🎯 icon, slate colour */
+function mkCat(n){const k='c'+(++uid);CATS[k]={n,i:'🎯',c:'#475569',bg:'#F1F5F9',so:'#64748B'};return k}
 const catIc=(c,cls='')=>c.m?ic(c.m,cls):c.i==='?'?ic('q',cls):CI[c.i]?ic(CI[c.i],cls):esc(c.i);
 const TODAY='2026-10-26';let LARGE=200;
 let uid=100;
@@ -788,11 +796,11 @@ function loginPage(){const up=S.auth==='up',p=PER.oct;return `<div class="auth">
 <section class="rv" style="display:flex;flex-direction:column;gap:26px"><div class="txt"><span class="eyb">Trải nghiệm người dùng</span><h2>Cùng xem trải nghiệm của các bạn nhé</h2></div>
 <div class="quotes${QUOTES.length===1?' one':''}">${QUOTES.map(q=>{const t=THEMES.find(x=>x.id===q.t);return `<figure class="qt" style="margin:0"><div class="bub"><div class="stars">★★★★★</div><p>${esc(q.q)}</p></div><figcaption class="who"><i class="av2" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${q.img?`<img src="${q.img}" alt="" onerror="this.remove()">`:''}${esc((q.n||q.w).split(' ').pop()[0])}</i><span><b>${esc(q.n||q.w)}</b>${q.n?`<small>${esc(q.w)}</small>`:''}</span></figcaption></figure>`}).join('')}</div></section>
 <div class="mk-foot">© 2026 Sổ chi tiêu</div></div>
-<form class="lgcard${up?' up':''}" id="lg" onsubmit="event.preventDefault();applyTheme(S.uTheme||'teal');go('period')"><div class="logo">₫</div>
+<form class="lgcard${up?' up':''}" id="lg" onsubmit="event.preventDefault();applyTheme(S.uTheme||'teal');go('period')"><div class="lgbrand"><div class="logo">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span></div>
 <h3 id="lg-t">${up?'Tạo tài khoản':'Chào mừng trở lại'}</h3>
 <label>Tên đăng nhập<input id="lg-u" class="in" value="luu.minh" autocomplete="off"></label>
 <label>Mật khẩu<input class="in" type="password" value="••••••••"></label>
-<div class="lg-more"${up?'':' inert'}><div><span class="mute" style="font-size:12px">Ít nhất 8 ký tự</span><label>Nhập lại mật khẩu<input class="in" type="password"></label></div></div>
+<div class="lg-more"${up?'':' inert'}><div><label>Nhập lại mật khẩu<input class="in" type="password"></label><label><span class="lt">Mã mời<span class="help-q" tabindex="0" title="Mã mời là mã được cấp bởi quản trị viên, dành cho người dùng truy cập sớm.">?</span></span><input class="in" placeholder="XXXX-XXXX" autocomplete="off"></label></div></div>
 <button class="btn pri" id="lg-go">${up?'Tạo tài khoản':'Đăng nhập'}</button>
 <div class="or" id="lg-or">${up?'Đã có tài khoản?':'Chưa có tài khoản?'}</div>
 <button type="button" class="btn alt" id="lg-sw" data-au="${up?'in':'up'}">${up?'Đăng nhập':'Tạo tài khoản mới'}</button></form></div>`}
@@ -903,15 +911,16 @@ function openPicker(anchor,cur,onPick,onCancel,q0=''){
  const l=layer2(`<div class="pop picker" style="left:${Math.min(r.left,innerWidth-250)}px;${up?`bottom:${innerHeight-r.top+4}px`:`top:${r.bottom+4}px`};width:${Math.max(r.width,230)}px"><input class="fld" placeholder="Tìm danh mục" value="${esc(q0)}"><div class="pl"></div></div>`);
  const inp=$('.picker input',l),pl=$('.picker .pl',l);
  const draw=()=>{list=keys.filter(k=>T[k].n.toLowerCase().includes(q));sel=Math.max(0,Math.min(sel,list.length-1));
-  pl.innerHTML=list.map((k,i)=>`<button class="it${i===sel?' on':''}" data-k="${k}"><span class="bd" style="background:${T[k].bg};color:${T[k].c}">${catIc(T[k])}</span>${T[k].n}${k===cur?ic('check','sm ck'):''}</button>`).join('')||'<div class="mute" style="padding:6px 8px">Không có</div>';
+  const nm=inp?inp.value.trim():'',mk=S.tab!=='inc'&&nm&&!keys.some(k=>T[k].n.toLowerCase()===nm.toLowerCase());
+  pl.innerHTML=(list.map((k,i)=>`<button class="it${i===sel?' on':''}" data-k="${k}"><span class="bd" style="background:${T[k].bg};color:${T[k].c}">${catIc(T[k])}</span>${T[k].n}${k===cur?ic('check','sm ck'):''}</button>`).join('')+(mk?`<button class="it" data-mk>${ic('add','sm')}Tạo danh mục “${esc(nm)}”</button>`:''))||'<div class="mute" style="padding:6px 8px">Không có</div>';
   pl.querySelector('.on')?.scrollIntoView({block:'nearest'})};
  const fin=k=>{if(done)return;done=true;anchor.classList.remove('open');closeLayer2();k?onPick(k):onCancel()};
  if(q)sel=0;draw();inp.focus({preventScroll:true});
  inp.oninput=()=>{q=inp.value.toLowerCase();sel=0;draw()};
  inp.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(list.length-1,sel+1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);draw();e.preventDefault()}
-  else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();e.stopPropagation();list[sel]&&fin(list[sel])}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(null)}};
+  else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();e.stopPropagation();list[sel]?fin(list[sel]):$('[data-mk]',pl)&&fin(mkCat(inp.value.trim()))}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(null)}};
  pl.onmousemove=e=>{const b=e.target.closest('[data-k]');if(b){const i=list.indexOf(b.dataset.k);if(i!==sel){sel=i;$$('.it',pl).forEach((x,j)=>x.classList.toggle('on',j===sel))}}};
- pl.onclick=e=>{const b=e.target.closest('[data-k]');b&&fin(b.dataset.k)};
+ pl.onclick=e=>{const b=e.target.closest('[data-k]');if(b)fin(b.dataset.k);else if(e.target.closest('[data-mk]'))fin(mkCat(inp.value.trim()))};
  $('.scrim',l).onclick=()=>fin(null);
 }
 /* date picker: a themed month calendar under the field. ‹ › or PageUp/PageDown change the month, arrows move the day,
@@ -1030,7 +1039,7 @@ function insTrack(e){
  insShowAt(tr,where)}
 function startDraftAt(at){if(!P().open||!at)return;const last=rows().slice(-1)[0];S.draft={d:at.d,t:S.tab==='inc'?'inc':(last?last.t:'living'),s:'',a:'',at:{id:at.id,where:at.where}};insHide();S.focusDraft='s';refresh()}
 function startDraft(d){if(!P().open)return;const last=rows().slice(-1)[0];S.draft={d,t:S.tab==='inc'?'inc':(last?last.t:'living'),s:'',a:''};S.focusDraft='s';S.scrollTop=true;refresh()}
-function saveDraft(){const dr=S.draft,a=parseInt(String(dr.a).replace(/\D/g,''),10);if(!(a>0)){$('[data-f=a]')?.focus();return}
+function saveDraft(){const dr=S.draft,a=parseInt(String(dr.a).replace(/\D/g,''),10);if(!(a>0)){const f=$('[data-f=a]');f?.classList.add('bad');f?.focus();return}
  snap();const nr={id:++uid,d:dr.d,t:dr.t,s:dr.s.trim(),a,fresh:true},rs=rows();
  rs.push(nr);
  // the saved row takes its place by creation time (top of its day); an inserted new row stays on its line for the next entry
@@ -1118,13 +1127,18 @@ function catDialog(k){
 }
 // one click edits a cell (Danh mục opens the picker); Esc goes back to the selected cell.
 // On mouse-down, so a cell being edited is saved first and the click is not lost when the table redraws.
+/* a click in the sheet outside the new row discards it and does nothing else; the scrollbar and empty area are left alone */
+let swallow=false;
+document.addEventListener('mousedown',e=>{const t=e.target,w=t.closest('#sheetwrap');if(!S.draft||e.button!==0||!w||t===w||t.closest('tr.draft,td.day,.pop'))return;
+ e.preventDefault();e.stopPropagation();S.draft=null;refresh();swallow=true;addEventListener('mouseup',()=>setTimeout(()=>swallow=false,0),{once:true})},true);
+document.addEventListener('click',e=>{if(swallow){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('mousedown',e=>{const td=e.target.closest('td.c[data-id]');
  if(!td||e.button!==0||td.classList.contains('edit')||e.target.closest('[data-del]')||S.route!=='period'||!P().open)return;
  e.preventDefault();const id=+td.dataset.id,col=td.dataset.col;
  if(S.edit){const inp=$('.cell-in');if(inp)commitEdit(inp.value)}
  S.edit={id,col,caret:true};S.focus=null;refresh()});
 document.addEventListener('contextmenu',e=>{const tr=e.target.closest('tr.row:not(.draft)');if(tr&&S.route==='period'&&P().open&&(S.tab==='exp'||S.tab==='inc')){e.preventDefault();ctxMenu(e,tr.dataset.id)}});
-document.addEventListener('input',e=>{const t=e.target;
+document.addEventListener('input',e=>{const t=e.target;t.classList.remove('bad');
  if(t.id==='q'){S.q=t.value;refresh()}
  else if((t.dataset.f==='a'&&S.draft)||(t.matches('.cell-in.r'))){const d=t.value.replace(/\D/g,'').slice(0,12);t.value=d?(+d).toLocaleString('vi-VN'):'';if(S.draft&&t.dataset.f==='a')S.draft.a=d}
  else if(t.dataset.f&&S.draft){S.draft[t.dataset.f]=t.value;if(t.dataset.f==='d'){S.focusDraft='s';refresh()}}});
