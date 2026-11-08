@@ -6,7 +6,7 @@
      Live: open #/period, #/periods, #/savings, #/settings or #/login. A frame picks its state with query params after the route:
        tab=exp|inc|goals|stats  pk=oct|sep (sep = past, read-only)  col=1 (sidebar collapsed)  rail=0 (goals panel hidden)
        draft=1 (new row open)  ins=1 (row inserted between entries)  edit=1 (amount cell in edit)  hover=1 (hover state of the first row and day)
-       dlg=newperiod|cat|ctx|pmenu  -->
+       dlg=newperiod|cat|ctx|pmenu  auth=up (8.1 sign-up card)  demo=1 (looping cursor demo, sign-in previews only)  theme=teal|sky|lav|peach|lime|ink  -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sổ chi tiêu · Desktop wireframe</title>
@@ -382,13 +382,153 @@ table.list{width:100%;border-collapse:collapse}
 .th i{display:block;height:36px;border-radius:8px;margin-bottom:6px}
 .drop{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--mute);transition:.18s}
 .drop.over{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d);transform:scale(1.01)}
-.auth{display:grid;grid-template-columns:1.1fr 1fr;height:100vh}
-.hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:60px;gap:18px;position:relative;overflow:hidden}
-.hero h2{font-size:38px;margin:0;line-height:1.15;max-width:460px}
-.hero .mini{background:rgba(255,255,255,.16);border-radius:16px;padding:16px;max-width:420px;backdrop-filter:blur(4px)}
-.hero .mini div{display:flex;justify-content:space-between;padding:4px 0}
-.formside{display:grid;place-items:center;background:#fff}
-.form{width:360px;display:flex;flex-direction:column;gap:12px}
+/* 8.0 sign in: a scrolling landing page on the left, the sign-in card floating on the right */
+#shell.bare #page{padding:0}
+.auth{min-height:100%;background:radial-gradient(1100px 620px at -10% -10%,color-mix(in srgb,var(--g1) 26%,transparent),transparent 62%),radial-gradient(900px 700px at 60% 105%,color-mix(in srgb,var(--g2) 14%,transparent),transparent 60%),var(--bg);transition:background .4s}
+.mk{margin-right:min(470px,40vw);padding:34px 56px 40px;display:flex;flex-direction:column;gap:110px}
+.mk-top{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.mk-top small{display:block;font-size:11.5px;font-weight:600;color:var(--acc-d);letter-spacing:.02em}
+.mk h1{font-size:clamp(26px,2.9vw,46px);line-height:1.06;letter-spacing:-.025em;margin:0;white-space:nowrap}
+.mk h2{font-size:32px;line-height:1.12;letter-spacing:-.02em;margin:0}
+.grt{background:linear-gradient(120deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--mute);max-width:540px;margin:0;line-height:1.55}
+.eyb{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.checks li{display:inline-flex;gap:10px;align-items:center;font-weight:600;color:#334155;font-size:14.5px;line-height:1.3;padding:6px 16px 6px 6px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid var(--line);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.checks li:hover{transform:translateX(6px);border-color:var(--acc);box-shadow:0 10px 22px -14px color-mix(in srgb,var(--g2) 60%,transparent)}
+.checks li i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px -3px color-mix(in srgb,var(--g2) 60%,transparent)}
+.checks li .ic{width:14px;height:14px}
+/* the highlighted reason (first): text in a moving theme gradient, tinted pill */
+.checks li.hi{font-size:16.5px;padding:7px 18px 7px 7px;border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:linear-gradient(90deg,var(--acc-l),rgba(255,255,255,.8))}
+.checks li.hi span{font-weight:800;background:linear-gradient(90deg,var(--g2),var(--g1),var(--acc),var(--g2));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.mk-hero{display:flex;flex-direction:column;gap:20px;margin-top:-72px}
+/* devices */
+.show{position:relative;margin-top:26px;padding:0 0 30px}
+.lap{width:86%;filter:drop-shadow(0 30px 40px rgba(15,23,42,.18))}
+.lap .scr{position:relative;background:linear-gradient(145deg,#d6dae0,#98a0ab 32%,#c3c8cf 52%,#7b8491 78%,#aeb5bf);border-radius:16px 16px 0 0;padding:15px 12px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 0 0 1px #646c78}
+/* webcam: a dark lens with a glint, centred in the top bezel */
+.lap .scr:before{content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6b7d99 0 18%,#1e293b 45%,#0b1220 70%);box-shadow:0 0 0 1.5px #8a929e}
+.lap .vp{box-shadow:0 0 0 1px rgba(15,23,42,.35)}
+.vp{position:relative;aspect-ratio:1440/900;overflow:hidden;border-radius:6px 6px 0 0;background:var(--bg)}
+.lap .vp{border-radius:5px}
+.vp iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--k,.4));pointer-events:none}
+/* base: same width as the lid and continuous with it: a dark hinge line, then a slim silver deck that rounds off at the bottom */
+.lap .base{height:13px;margin:0;position:relative;background:linear-gradient(#c3c8cf,#a2a9b3 40%,#7b8491);border-top:2px solid #4b525d;border-radius:0 0 14px 14px / 0 0 11px 11px;box-shadow:0 0 0 1px #646c78,inset 0 1px 0 rgba(255,255,255,.4)}
+.lap .base:before{content:"";position:absolute;left:50%;top:0;width:14%;height:5px;transform:translateX(-50%);background:linear-gradient(#7b8491,#9aa2ad);border-radius:0 0 7px 7px}
+/* demo cursor inside the sign-in previews (demo=1): drawn big because the preview is shown at about 0.4 */
+#dcur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:46px;height:46px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#dcur svg{width:100%;height:100%}
+#dcur i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,var(--acc) 45%,transparent);transform:scale(0);opacity:0}
+#dcur.clk i{animation:dclk .5s ease-out}
+#dcur.clk svg{transform:scale(.86);transition:transform .12s}
+@keyframes dclk{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.sheet tr.row.fh td:not(.day),.list tr.p.fh td{background:color-mix(in srgb,var(--acc) 6%,#fff)}
+.sheet tr.row.fh .bd{transform:scale(1.15) rotate(-6deg)}
+/* phone mock: the list scrolls up and back, a tap lands on a row */
+.ph-list{animation:phscroll 11s var(--ease) infinite}
+@keyframes phscroll{0%,18%{transform:none}45%,65%{transform:translateY(-190px)}92%,100%{transform:none}}
+.ph-tap{position:absolute;left:58%;top:62%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:color-mix(in srgb,var(--acc) 40%,transparent);border:2px solid color-mix(in srgb,var(--acc) 70%,#fff);opacity:0;animation:phtap 11s ease-out infinite;z-index:3}
+@keyframes phtap{0%,70%{opacity:0;transform:scale(.4)}73%{opacity:1;transform:scale(1)}80%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+.ph-tabs i{transition:background .3s,color .3s}
+@media (prefers-reduced-motion:reduce){.ph-list,.ph-tap{animation:none}}
+.phn{position:absolute;right:0;bottom:0;width:214px;height:440px;border:7px solid transparent;border-radius:36px;background:var(--pat) padding-box,linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(145deg,#d6dae0,#98a0ab 32%,#c3c8cf 52%,#7b8491 78%,#aeb5bf) border-box;outline:1px solid #646c78;overflow:hidden;box-shadow:0 34px 60px -14px rgba(15,23,42,.45);transform:rotate(5deg);font-size:11.5px}
+.phn:before{content:"";position:absolute;left:50%;top:6px;width:62px;height:17px;transform:translateX(-50%);background:#0b0f19;border-radius:99px;z-index:4}
+.phn:after{content:"";position:absolute;left:calc(50% + 18px);top:11px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7c8fb0 0 15%,#1f2a44 45%,#05080f 75%);z-index:5}
+.ph-sb{display:flex;justify-content:space-between;padding:7px 18px 2px;font-size:10px;font-weight:700;position:relative;z-index:3;background:var(--bg)}
+.ph-hd{padding:8px 12px 6px}
+.ph-hd b{display:block;font-size:14px}.ph-hd small{color:var(--mute);font-size:10px}
+.ph-sum{margin:0 10px;border-radius:14px;padding:10px 12px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.ph-sum>span{font-size:10px;opacity:.85}.ph-sum>b{display:block;font-size:22px;letter-spacing:-.01em}
+.ph-sum div{display:flex;justify-content:space-between;font-size:10px;margin-top:4px;opacity:.95}
+.ph-tabs{display:flex;gap:4px;margin:9px 10px 4px;background:rgba(255,255,255,.7);border-radius:99px;padding:3px}
+.ph-tabs i{flex:1;text-align:center;font-style:normal;font-weight:700;font-size:10px;padding:4px 0;border-radius:99px;color:var(--mute)}
+.ph-tabs i.on{background:#fff;color:var(--acc-d);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ph-day{display:flex;justify-content:space-between;margin:8px 12px 3px;font-size:10px;color:var(--mute);font-weight:700}
+.ph-row{display:flex;align-items:center;gap:7px;margin:0 10px 4px;padding:6px 8px;background:#fff;border-radius:10px}
+.ph-row i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none}
+.ph-row i .ic{width:13px;height:13px}
+.ph-row span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-row b{color:var(--exp);font-weight:600}
+.fl{position:absolute;background:#fff;border-radius:14px;padding:9px 14px;box-shadow:0 14px 34px -8px rgba(15,23,42,.25);display:flex;align-items:center;gap:10px;font-size:12px;animation:bob 6s ease-in-out infinite;z-index:3}
+.fl small{display:block;color:var(--mute);font-size:11px}.fl b{font-size:16px}
+.fl .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--acc-l);color:var(--acc-d)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* themes */
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.txt{display:flex;flex-direction:column;gap:14px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tt{border-radius:16px;padding:14px;color:#fff;text-align:left;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px -12px rgba(15,23,42,.4);outline:3px solid transparent;outline-offset:3px;transition:transform .25s var(--ease),outline-color .2s,box-shadow .25s}
+.tt:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 18px 30px -12px rgba(15,23,42,.45)}
+.tt.on{outline-color:var(--acc)}
+.tt small{font-size:11px;opacity:.85}.tt b{font-size:22px;display:block}.tt span{font-weight:700;font-size:12px}
+/* savings */
+.stats{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.stats div{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px}
+.stats .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--acc-l);color:var(--acc-d)}
+.stats small{display:block;color:var(--mute);font-size:12px}.stats b{font-size:18px}
+.win{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(15,23,42,.35);border:1px solid var(--line);transform:perspective(1400px) rotateY(-9deg) rotateX(3deg);transition:transform .5s var(--ease)}
+.win .wtop{display:flex;gap:6px;padding:9px 12px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.win .wtop i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
+.win .vp{border-radius:0;aspect-ratio:1440/540}
+.win.full .vp{aspect-ratio:1440/650}
+.win.l{transform:perspective(1400px) rotateY(9deg) rotateX(3deg)}
+.win:hover,.win.l:hover{transform:perspective(1400px) rotateY(0) rotateX(0) translateY(-6px) scale(1.02);box-shadow:0 40px 80px -24px color-mix(in srgb,var(--g2) 45%,rgba(15,23,42,.4))}
+.win{transition:transform .55s var(--ease),box-shadow .55s}
+/* hero: hover lifts the laptop and straightens the phone up and out */
+.lap{transition:transform .6s var(--ease),filter .6s}
+.show:hover .lap{transform:translateY(-6px) rotate(-.6deg);filter:drop-shadow(0 40px 50px rgba(15,23,42,.24))}
+.phn{transition:transform .6s var(--ease),box-shadow .6s}
+.show:hover .phn{transform:rotate(0) translate(-10px,-18px) scale(1.04);box-shadow:0 44px 70px -14px rgba(15,23,42,.5)}
+.phn:hover{transform:rotate(-2deg) translate(-12px,-24px) scale(1.07)!important}
+.fl{transition:box-shadow .3s}
+.fl:hover{animation-play-state:paused;box-shadow:0 18px 40px -8px color-mix(in srgb,var(--g2) 50%,transparent)}
+/* savings and stats figures, quotes */
+.stats div{transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.stats div:hover{transform:translateX(6px);border-color:var(--acc);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--g2) 60%,transparent)}
+.stats div:hover .dot{transform:rotate(-10deg) scale(1.1)}
+.stats .dot,.av2{transition:transform .35s var(--ease)}
+.bub{transition:transform .4s var(--ease),box-shadow .4s}
+.qt:hover .bub{transform:translateY(-8px) rotate(-.8deg);box-shadow:0 24px 44px -18px color-mix(in srgb,var(--g2) 50%,rgba(15,23,42,.35))}
+.qt:hover .av2{transform:scale(1.12) rotate(-8deg)}
+.checks li i{transition:transform .35s var(--ease)}
+.checks li:hover i{transform:scale(1.18) rotate(-12deg)}
+.two.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+/* feedback */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+/* a single comment: one wider bubble with a bigger photo */
+.quotes.one{grid-template-columns:minmax(0,640px)}
+.quotes.one .qt:nth-child(2){margin-top:0}
+.quotes.one .bub{font-size:16px;line-height:1.65;padding:24px 26px 22px}
+.quotes.one .av2{width:58px;height:58px;font-size:20px}
+.av2{position:relative;overflow:hidden}
+.av2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qt:nth-child(2){margin-top:34px}
+.bub{position:relative;background:#fff;border-radius:18px;padding:18px 18px 16px;box-shadow:0 14px 34px -16px rgba(15,23,42,.3);font-size:14px;line-height:1.55}
+.bub:before{content:"“";position:absolute;right:14px;top:-6px;font:800 64px/1 Georgia,serif;color:var(--acc-l)}
+.bub:after{content:"";position:absolute;left:26px;bottom:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:0 0 4px 0}
+.bub .stars{color:var(--amber);letter-spacing:2px;font-size:13px;margin-bottom:6px;position:relative}
+.bub p{margin:0;position:relative}
+.who{display:flex;align-items:center;gap:10px;margin:18px 0 0 14px}
+.av2{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;border:3px solid #fff;box-shadow:0 4px 12px rgba(15,23,42,.18)}
+.who small{display:block;color:var(--mute);font-size:12px}
+.mk-foot{color:var(--mute);font-size:12px;padding-top:10px;border-top:1px solid var(--line)}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.seen{opacity:1;transform:none}
+/* the floating card */
+.lgcard{position:fixed;right:clamp(24px,4vw,64px);top:50%;transform:translateY(-50%);width:380px;max-height:calc(100vh - 40px);overflow:auto;z-index:5;background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:28px 28px 24px;box-shadow:0 40px 90px -24px color-mix(in srgb,var(--g2) 55%,transparent),0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:13px;animation:cardin .5s var(--ease) both}
+@keyframes cardin{from{opacity:0;transform:translateY(-46%)}}
+.lgcard h3{margin:4px 0 0;font-size:24px;letter-spacing:-.01em}
+.lgcard .sub{color:var(--mute);margin:-6px 0 4px}
+.lgcard .pri{justify-content:center;padding:12px;font-size:15px;margin-top:2px}
+.lg-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s var(--ease),opacity .3s,margin .35s;margin-top:-13px}
+.lg-more>div{overflow:hidden;display:flex;flex-direction:column;gap:13px}
+.lgcard.up .lg-more{grid-template-rows:1fr;opacity:1;margin-top:0}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.lgcard .alt{justify-content:center;padding:11px;width:100%}
+.lgcard .alt:hover{border-color:var(--acc);color:var(--acc-d)}
 .form label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:5px}
 .in{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:0;width:100%;background:#fff;transition:border-color .15s,box-shadow .15s}
 .in:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-l)}
@@ -603,25 +743,66 @@ function renderSide(){
  <div class="me"><div class="av">${esc(S.name[0])}</div><div class="ml"><b>${esc(S.name)}</b><small>${esc(S.user)}</small></div><button class="nav ico" data-act="signout" title="Đăng xuất">${ic('logout')}</button></div>
  <button class="nav colrow" data-act="colside"${S.col?' title="Mở rộng"':''}><i class="cbi">${ic('back','sm')}</i><span>Thu gọn</span></button>`;
 }
-function go(r){S.route=r;S.draft=null;S.edit=null;try{history.replaceState(null,'','#/'+r)}catch(e){}render()}
+/* the sign-in page has its own theme (orange); the user's theme comes back after signing in */
+const LOGIN_THEME='peach';
+function go(r){if(r==='login'&&S.route!=='login'){S.uTheme=S.theme;applyTheme(LOGIN_THEME)}S.route=r;S.draft=null;S.edit=null;try{history.replaceState(null,'','#/'+r)}catch(e){}render()}
 function render(){
  $('#shell').classList.toggle('bare',S.route==='login');$('#shell').classList.toggle('col',S.col);
  renderSide();
  const pg=$('#page');pg.scrollTop=0;pg.classList.toggle('fit',S.route==='period');
  pg.innerHTML=({login:loginPage,periods:periodsPage,period:periodPage,savings:savingsPage,settings:settingsPage})[S.route]();
  if(S.route==='period')mountPeriod();
- if(S.route==='login')$('#lg-u')?.focus();
+ if(S.route==='login'){mountLogin();$('#lg-u')?.focus()}
 }
 function openPeriod(i){const p=S.periods[i];if(p.key){S.pk=p.key;S.tab='exp';S.q='';S.fc=null;go('period')}else toast('Mockup: kỳ này chưa có dữ liệu mẫu chi tiết')}
 
 /* ---------- 8.x ---------- */
-function loginPage(){const up=S.auth==='up';return `<div class="auth pg"><div class="hero"><div class="logo" style="width:48px;height:48px;font-size:22px;background:rgba(255,255,255,.22)">₫</div><h2>Ghi chi tiêu nhanh như một bảng tính.</h2><div class="mini"><div><span>Còn lại</span><b>10.100</b></div><div><span>Thu</span><b>+20.000</b></div><div><span>Chi</span><b>−9.500</b></div></div></div>
-<div class="formside"><form class="form" onsubmit="event.preventDefault();go('period')"><div class="seg"><button type="button" class="${up?'':'on'}" data-au="in">Đăng nhập</button><button type="button" class="${up?'on':''}" data-au="up">Tạo tài khoản</button></div>
-<h1 style="font-size:22px">${up?'Tạo tài khoản':'Đăng nhập'}</h1>
+/* 8.0 + 8.1: landing page (left, scrolls) + floating sign-in card (right). Sample quotes are invented. */
+/* real user comments (one so far). In the UI they live in docs/user-comments of daily-expense-ui so the text can change without code.
+   The photo is a real person's: kept out of this repo, in the git-ignored temp/ folder; the initial shows when it is missing. */
+const QUOTES=[
+ {img:'temp/user-comments/nhph.jpg',n:'Nguyễn Ngọc Như Phúc',w:'Sinh viên ngành Giáo dục Tiểu Học K48 - Đại học Cần Thơ',t:'peach',q:'Trước kia mình chỉ note chi tiêu bằng ghi chú hoặc viết ra giấy khá mất thời gian và còn hay quên ghi nữa. Sau khi biết đến hệ thống, nó đã giúp mình ghi chi tiêu siêu tiện lợi luôn. Với người mới đi làm như mình thì nó vô cùng hữu ích trong việc quản lí chi tiêu luôn ấy'}];
+const shot=r=>`<div class="vp"><iframe src="wireframes-desktop.html#/${r}${r.includes('?')?'&':'?'}demo=1&theme=${S.theme}" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>`;
+function phoneMock(){const p=PER.oct,days=[...new Set(p.exp.map(r=>r.d))].sort().reverse().slice(0,4);
+ return `<div class="phn" aria-hidden="true"><div class="ph-sb"><span>9:41</span><span>●●●</span></div><i class="ph-tap"></i><div class="ph-list"><div class="ph-hd"><b>${p.name}</b><small>01/10 – nay</small></div>
+ <div class="ph-sum"><span>Còn lại</span><b>${fmt(p.so-p.res)}</b><div><span>Thu +${fmt(p.thu)}</span><span>Chi −${fmt(p.chi)}</span></div></div>
+ <div class="ph-tabs"><i class="on">Chi tiêu</i><i>Thu nhập</i><i>Mục tiêu</i></div>
+ ${days.map(d=>{const rs=p.exp.filter(r=>r.d===d).reverse();return `<div class="ph-day"><span>${wd(d)}, ${dm(d)}</span><span>${fmt(rs.reduce((a,r)=>a+r.a,0))}</span></div>${rs.map(r=>{const c=CATS[r.t];return `<div class="ph-row"><i style="background:${c.bg};color:${c.c}">${catIc(c)}</i><span>${esc(r.s||c.n)}</span><b>−${fmt(r.a)}</b></div>`}).join('')}`}).join('')}</div></div>`}
+function loginPage(){const up=S.auth==='up',p=PER.oct;return `<div class="auth"><div class="mk">
+<div class="mk-top"><div class="logo" style="width:38px;height:38px">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span></div>
+<section class="mk-hero"><h1>Giải pháp ghi sổ chi tiêu <span class="grt">tiện lợi</span></h1>
+<p class="lead">Chia kỳ chi tiêu, tạo danh mục, đặt mục tiêu tài chính, quản lý quỹ tiết kiệm,... Hỗ trợ phiên bản dành cho máy tính và di động.</p>
+<div class="show"><div class="lap"><div class="scr">${shot('period')}</div><div class="base"></div></div>${phoneMock()}
+<div class="fl" style="left:-14px;top:38%"><i class="dot">${ic('check','sm')}</i><span><small>Còn lại kỳ này</small><b>${fmt(p.so-p.res)}</b></span></div>
+<div class="fl" style="right:190px;bottom:4px;animation-delay:-3s"><i class="dot">${ic('cal','sm')}</i><span><small>Hôm nay, ${dm(TODAY)}</small><b class="neg">−${fmt(CAL[+TODAY.slice(8)])}</b></span></div></div></section>
+<section class="rv" style="display:flex;flex-direction:column;gap:22px"><div class="txt"><span class="eyb">Sổ chi tiêu</span><h2>Lý do <span class="grt">bạn chọn</span></h2></div>
+<ul class="checks">${['Tham gia cộng đồng phát triển liên tục cải thiện','Quản lý quỹ tiền của bạn một cách thông minh và hiện đại','Phù hợp cho giới trẻ, sinh viên và người đi làm','An toàn dữ liệu, mã hóa đầu cuối'].map((t,i)=>`<li${i===0?' class="hi"':''}><i>${ic('check')}</i><span>${t}</span></li>`).join('')}</ul></section>
+<section class="two rev rv"><div class="win l full"><div class="wtop"><i></i><i></i><i></i></div>${shot('period?tab=stats')}</div>
+<div class="txt"><span class="eyb">Ghi sổ</span><h2>Kiểm soát <span class="grt">gia tốc tiêu dùng</span></h2><p class="lead">Lịch chi tiêu, biểu đồ từng ngày và tỷ trọng mỗi danh mục: thấy ngay ngày nào tiêu mạnh tay để kịp phanh lại.</p>
+<div class="stats">${(()=>{const v=Object.values(CAL),mx=Math.max(...v),d=Object.keys(CAL).find(k=>CAL[k]===mx);return `<div><i class="dot">${ic('cal','sm')}</i><span><small>Trung bình mỗi ngày</small><b>${fmt(Math.round(v.reduce((a,x)=>a+x,0)/v.length))}</b></span></div><div><i class="dot">${ic('chart','sm')}</i><span><small>Ngày chi nhiều nhất, ${String(d).padStart(2,'0')}/10</small><b class="neg">−${fmt(mx)}</b></span></div>`})()}</div></div></section>
+<section class="two rv"><div class="txt"><span class="eyb">Giao diện</span><h2>Cá nhân hóa <span class="grt">theo ý muốn</span></h2><p class="lead">Sáu bộ màu, đổi trong một chạm. Cả ứng dụng đổi theo, từ thẻ tổng đến thanh cuộn.</p></div>
+<div class="tgrid">${THEMES.map(t=>`<button class="tt${S.theme===t.id?' on':''}" data-mth="${t.id}" style="background:linear-gradient(135deg,${t.g1},${t.g2})"><span>${t.n}</span><div><small>Còn lại</small><b>${fmt(p.so-p.res)}</b></div></button>`).join('')}</div></section>
+<section class="two rv"><div class="txt"><span class="eyb">Tiết kiệm</span><h2>Nhìn quỹ của bạn <span class="grt">lớn dần</span></h2><p class="lead">Gửi vào ngay trong kỳ, rút ra khi cần. Tổng tài sản luôn được cộng sẵn.</p>
+<div class="stats"><div><i class="dot">${ic('bank','sm')}</i><span><small>Tổng tài sản</small><b>${fmt(p.so+fundNow())}</b></span></div><div><i class="dot">${ic('pig','sm')}</i><span><small>Quỹ tiết kiệm</small><b>${fmt(fundNow())}</b></span></div><div><i class="dot">${ic('in','sm')}</i><span><small>Gửi vào tháng 10</small><b class="pos">+3.000</b></span></div></div></div>
+<div class="win"><div class="wtop"><i></i><i></i><i></i></div>${shot('savings')}</div></section>
+<section class="rv" style="display:flex;flex-direction:column;gap:26px"><div class="txt"><span class="eyb">Trải nghiệm người dùng</span><h2>Cùng xem trải nghiệm của các bạn nhé</h2></div>
+<div class="quotes${QUOTES.length===1?' one':''}">${QUOTES.map(q=>{const t=THEMES.find(x=>x.id===q.t);return `<figure class="qt" style="margin:0"><div class="bub"><div class="stars">★★★★★</div><p>${esc(q.q)}</p></div><figcaption class="who"><i class="av2" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${q.img?`<img src="${q.img}" alt="" onerror="this.remove()">`:''}${esc((q.n||q.w).split(' ').pop()[0])}</i><span><b>${esc(q.n||q.w)}</b>${q.n?`<small>${esc(q.w)}</small>`:''}</span></figcaption></figure>`}).join('')}</div></section>
+<div class="mk-foot">© 2026 Sổ chi tiêu</div></div>
+<form class="lgcard${up?' up':''}" id="lg" onsubmit="event.preventDefault();applyTheme(S.uTheme||'teal');go('period')"><div class="logo">₫</div>
+<h3 id="lg-t">${up?'Tạo tài khoản':'Chào mừng trở lại'}</h3>
 <label>Tên đăng nhập<input id="lg-u" class="in" value="luu.minh" autocomplete="off"></label>
-<label>Mật khẩu<input class="in" type="password" value="••••••••">${up?'<span class="mute" style="font-weight:400;font-size:12px">Ít nhất 8 ký tự</span>':''}</label>
-${up?'<label>Nhập lại mật khẩu<input class="in" type="password"></label>':''}
-<button class="btn pri" style="justify-content:center;padding:11px">${up?'Tạo tài khoản':'Đăng nhập'}</button></form></div></div>`}
+<label>Mật khẩu<input class="in" type="password" value="••••••••"></label>
+<div class="lg-more"${up?'':' inert'}><div><span class="mute" style="font-size:12px">Ít nhất 8 ký tự</span><label>Nhập lại mật khẩu<input class="in" type="password"></label></div></div>
+<button class="btn pri" id="lg-go">${up?'Tạo tài khoản':'Đăng nhập'}</button>
+<div class="or" id="lg-or">${up?'Đã có tài khoản?':'Chưa có tài khoản?'}</div>
+<button type="button" class="btn alt" id="lg-sw" data-au="${up?'in':'up'}">${up?'Đăng nhập':'Tạo tài khoản mới'}</button></form></div>`}
+/* switch the card between sign in and sign up in place (no re-render, so the previews do not reload) */
+function setAuth(){const f=$('#lg'),up=S.auth==='up';if(!f)return;f.classList.toggle('up',up);$('.lg-more',f).inert=!up;
+ $('#lg-t').textContent=up?'Tạo tài khoản':'Chào mừng trở lại';$('#lg-go').textContent=up?'Tạo tài khoản':'Đăng nhập';
+ $('#lg-or').textContent=up?'Đã có tài khoản?':'Chưa có tài khoản?';const sw=$('#lg-sw');sw.textContent=up?'Đăng nhập':'Tạo tài khoản mới';sw.dataset.au=up?'in':'up';
+ if(up)setTimeout(()=>$('.lg-more input',f).focus(),200)}
+function mountLogin(){fitShots();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{root:$('#page'),threshold:.12});$$('.rv').forEach(x=>io.observe(x))}
+function fitShots(){$$('.vp').forEach(v=>v.style.setProperty('--k',v.clientWidth/1440))}
 
 /* ---------- 2.0 + 4.0 ---------- */
 function periodsPage(){
@@ -868,7 +1049,8 @@ document.addEventListener('click',e=>{
  const t=e.target;let el;
  if(el=t.closest('[data-go]')){if(el.dataset.go==='settings')S.setPer=false;go(el.dataset.go);return}
  if(el=t.closest('[data-sper]')){const i=+el.dataset.sper;if(i===0){S.pk='oct';S.tab='exp';go('period')}else openPeriod(i);return}
- if(el=t.closest('[data-au]')){S.auth=el.dataset.au;render();return}
+ if(el=t.closest('[data-au]')){S.auth=el.dataset.au;setAuth();return}
+ if(el=t.closest('[data-mth]')){applyTheme(el.dataset.mth);$$('[data-mth]').forEach(b=>b.classList.toggle('on',b===el));$$('.vp iframe').forEach(f=>f.src=f.src.replace(/theme=\w+/,'theme='+S.theme));return}
  if(el=t.closest('[data-tab]')){const k=el.dataset.tab,dir=Math.sign(TABS.indexOf(k)-TABS.indexOf(S.tab))||1;if(k===S.tab)return;S.tab=k;S.draft=null;S.edit=null;S.q='';S.fc=null;
   $$('.tab').forEach(b=>b.classList.toggle('on',b===el));moveInk();const tb=$('#tabbody');tb.innerHTML=tabBody();tb.style.setProperty('--dir',dir);tb.classList.remove('tin');void tb.offsetWidth;tb.classList.add('tin');mountPeriod();return}
  if(el=t.closest('[data-fc]')){S.fc=el.dataset.fc||null;$$('.fchip').forEach(b=>b.classList.toggle('on',(b.dataset.fc||null)===S.fc));refresh();return}
@@ -996,16 +1178,18 @@ document.addEventListener('mousemove',e=>{
 });
 document.addEventListener('mouseout',e=>{if(e.target.closest('#gh')){$('#gx')&&($('#gx').style.display='none');tipHide();$$('.cal .d.hl').forEach(d=>d.classList.remove('hl'))}});
 ['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{const dz=e.target.closest('#drop');if(!dz)return;e.preventDefault();dz.classList.toggle('over',ev==='dragover');if(ev==='drop'){dz.classList.remove('over');importDlg()}}));
-addEventListener('resize',moveInk);
+addEventListener('resize',moveInk);addEventListener('resize',fitShots);
 
 // inside a frame of wireframes.html: no automatic focus until the user clicks or types in this frame, so loading frames never scrolls the page
 if(window!==top){let live=false;addEventListener('pointerdown',()=>live=true,true);addEventListener('keydown',()=>live=true,true);
  const f=HTMLElement.prototype.focus,sl=HTMLInputElement.prototype.select;
  HTMLElement.prototype.focus=function(){if(live)f.call(this,{preventScroll:true})};HTMLInputElement.prototype.select=function(){if(live)sl.call(this)}}
 const ROUTE_OK={login:1,periods:1,period:1,savings:1,settings:1};
-applyTheme('teal');
 const [rt0,qs0]=location.hash.replace('#/','').split('?'),Q=new URLSearchParams(qs0||'');
 S.route=ROUTE_OK[rt0]?rt0:'period';
+applyTheme(THEMES.some(t=>t.id===Q.get('theme'))?Q.get('theme'):'teal');
+if(S.route==='login'&&!Q.get('theme')){S.uTheme=S.theme;applyTheme(LOGIN_THEME)}
+if(Q.get('auth')==='up')S.auth='up';
 if(PER[Q.get('pk')])S.pk=Q.get('pk');
 if(TABS.includes(Q.get('tab')))S.tab=Q.get('tab');
 S.col=Q.get('col')==='1';S.rail=Q.get('rail')!=='0';
@@ -1021,7 +1205,34 @@ if(Q.get('per')==='1'&&S.route==='settings'){S.setPer=true;render()}
 if(dlg==='cat')catDialog('health');
 if(dlg==='pmenu')act('pmenu',$('[data-act=pmenu]'));
 if(dlg==='ctx'){const tr=$$('tr.row')[1],b=tr.getBoundingClientRect();ctxMenu({clientX:b.left+260,clientY:b.top+24},tr.dataset.id)}
-addEventListener('hashchange',()=>{const r=location.hash.replace('#/','').split('?')[0];if(r!==S.route&&ROUTE_OK[r])go(r)});
+addEventListener('hashchange',()=>{const [r,q]=location.hash.replace('#/','').split('?'),th=new URLSearchParams(q||'').get('theme');
+ if(th&&th!==S.theme&&THEMES.some(t=>t.id===th)){applyTheme(th);render()}
+ if(r!==S.route&&ROUTE_OK[r])go(r)});
+/* demo=1 (the sign-in page previews): a cursor moves, hovers and clicks through the page in a loop.
+   It sends real mouse events, so the graph tooltip and tab switches are the page's own; rows get .fh as a stand-in for :hover. */
+const DEMO={
+ period:[['hover','tr.row:nth-of-type(2)'],['hover','tr.row:nth-of-type(5)'],['hover','tr.row:nth-of-type(8)'],['click','[data-tab=inc]',1500],['click','[data-tab=stats]',700],
+  ['sweep','#gh'],['hover','.cal .d:nth-child(18)'],['click','[data-tab=goals]',1500],['click','[data-tab=exp]',1200]],
+ stats:[['sweep','#gh'],['hover','.cal .d:nth-child(15)'],['hover','.cal .d:nth-child(24)'],['hover','.cal .d:nth-child(31)'],['sweep','#gh']],
+ savings:[['hover','.list tr.p:nth-of-type(1)'],['hover','.list tr.p:nth-of-type(2)'],['hover','.list tr.p:nth-of-type(3)'],['hover','.card']]};
+async function runDemo(steps){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const wait=ms=>new Promise(r=>setTimeout(r,ms)),c=document.createElement('div');c.id='dcur';
+ c.innerHTML='<i></i><svg viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.3 1.3 3.6 6.9-2.6 1.4-3.6-7L5 18.4z" fill="#0f172a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';document.body.append(c);
+ let x=innerWidth*.55,y=innerHeight*.75,hov=[];
+ const fire=(t,el,px,py)=>el&&el.dispatchEvent(new MouseEvent(t,{bubbles:true,clientX:px,clientY:py}));
+ const at=(px,py)=>{x=px;y=py;c.style.transform=`translate(${px}px,${py}px)`;const el=document.elementFromPoint(px,py);
+  const now=[el?.closest('tr.row'),el?.closest('.list tr.p'),el?.closest('.cal .d')].filter(Boolean);hov.forEach(h=>!now.includes(h)&&h.classList.remove('fh','hl'));
+  now.forEach(h=>h.classList.add(h.matches('.cal .d')?'hl':'fh'));hov=now;fire('mousemove',el,px,py);return el};
+ const glide=async(tx,ty,ms=900)=>{const sx=x,sy=y,n=Math.max(8,ms/40|0);for(let i=1;i<=n;i++){const t=i/n,e=t<.5?2*t*t:1-(-2*t+2)**2/2;at(sx+(tx-sx)*e,sy+(ty-sy)*e);await wait(ms/n)}};
+ const mid=sel=>{const e=$(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width?[r.left+r.width/2,r.top+r.height/2,r]:null};
+ at(x,y);await wait(1200);
+ for(;;)for(const [a,sel,pause] of steps){const m=mid(sel);if(!m){await wait(400);continue}
+  if(a==='sweep'){const r=m[2];await glide(r.left+r.width*.08,m[1]);await glide(r.left+r.width*.92,m[1]+r.height*.1,2600);fire('mouseout',document.elementFromPoint(x,y),x,y);await wait(500);continue}
+  await glide(m[0],m[1]);
+  if(a==='click'){c.classList.add('clk');const el=document.elementFromPoint(x,y);fire('mousedown',el,x,y);fire('mouseup',el,x,y);fire('click',el,x,y);await wait(500);c.classList.remove('clk')}
+  await wait(pause||900)}}
+if(Q.get('demo')==='1'&&window!==top)runDemo(DEMO[S.route==='period'?(S.tab==='stats'?'stats':'period'):S.route]||[]);
 </script>
 </body>
 </html>
