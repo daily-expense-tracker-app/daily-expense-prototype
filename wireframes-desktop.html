@@ -1303,6 +1303,14 @@ if(TABS.includes(Q.get('tab')))S.tab=Q.get('tab');
 S.col=Q.get('col')==='1';S.rail=Q.get('rail')!=='0';
 if(Q.get('hover')==='1')document.body.classList.add('demo-hover');
 render();
+/* /welcome and the sign-in landing are long: a reload in the same tab (or back / forward) returns the visitor to where they were. sessionStorage, so a new visit starts at the top; not inside the frames of wireframes.html */
+if(window===top){const pg=$('#page'),key=()=>'wf-scroll:'+S.route;let st=0;
+ const save=()=>{if(BARE(S.route))try{sessionStorage.setItem(key(),Math.round(pg.scrollTop))}catch(e){}};
+ pg.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(save,120)});
+ addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+ const nv=performance.getEntriesByType('navigation')[0];let y=0;
+ if(BARE(S.route)&&nv&&nv.type!=='navigate'){try{y=+sessionStorage.getItem(key())||0}catch(e){}}
+ if(y){let n=0;const back=()=>{if(pg.scrollHeight-pg.clientHeight>=y||n++>20)pg.scrollTop=y;else setTimeout(back,100)};back()}}
 if(S.route==='welcome'&&Q.get('dlg')==='auth')openAuthDlg(S.auth==='up'?'up':'in');
 if(Q.get('hover')==='1'){const tr=$$('tr.row')[2];tr&&insShowAt(tr,'above')}
 if(Q.get('ins')==='1'){const tr=$$('tr.row')[2];startDraftAt({id:+tr.dataset.id,where:'above',d:tr.dataset.d});S.draft.s='Gửi xe';S.draft.a='5';refresh()}
