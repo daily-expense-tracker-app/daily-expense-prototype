@@ -475,15 +475,17 @@ table.list{width:100%;border-collapse:collapse}
 /* themes */
 .two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
 .txt{display:flex;flex-direction:column;gap:14px}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tt{position:relative;border-radius:16px;padding:0 12px;color:#fff;text-align:left;min-height:64px;display:flex;align-items:center;box-shadow:0 10px 24px -12px rgba(15,23,42,.4),inset 0 1px 0 rgba(255,255,255,.35);outline:3px solid transparent;outline-offset:3px;transition:transform .25s var(--ease),outline-color .2s,box-shadow .25s}
-.tt:hover{transform:translateY(-3px);box-shadow:0 18px 30px -12px rgba(15,23,42,.45)}
-.tt.on{outline-color:var(--acc)}
-.tt span{font-weight:700;font-size:13.5px;white-space:nowrap}
-/* the chosen tile gets a white check badge on its top-right corner (it takes no room from the name) */
-.tt .tk{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--acc-d);display:grid;place-items:center;box-shadow:0 4px 10px -2px rgba(15,23,42,.35);opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s var(--ease)}
-.tt .tk .ic{width:14px;height:14px}
-.tt.on .tk{opacity:1;transform:none}
+.tgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 8px;padding:6px 6px 2px}
+@media(max-width:1200px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:561px) and (max-width:820px){.tgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* theme picker as on the phone 6.4: a round swatch split diagonally (light half, strong half), the name under it; the chosen one gets a ring and a bold name */
+.tt{display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px 2px;color:var(--mute);font-size:12px;line-height:1.25;text-align:center;border-radius:12px;transition:color .2s}
+.tt .sd{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 0 50%,var(--sw2) 50%);box-shadow:0 0 0 1px rgba(0,0,0,.1);transition:transform .25s var(--ease),box-shadow .25s}
+.tt span{text-wrap:balance}
+.tt:hover .sd{transform:translateY(-3px) scale(1.06)}
+.tt:hover{color:var(--ink)}
+.tt.on{color:var(--ink);font-weight:700}
+.tt.on .sd{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sw2)}
 /* savings */
 .stats{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .stats div{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px}
@@ -571,8 +573,8 @@ table.list{width:100%;border-collapse:collapse}
  .mk.wide .two,.mk.wide .two.rev{grid-template-columns:minmax(0,1fr);gap:22px}
  .mk.wide .two.rev .win{order:2}
  .mk.wide .win,.mk.wide .win.l{transform:none}
- .mk.wide .tgrid{grid-template-columns:repeat(2,1fr);gap:10px}
- .mk.wide .tt{min-height:56px;padding:0 12px}
+ .mk.wide .tgrid{gap:16px 6px}
+ .mk.wide .tt .sd{width:44px;height:44px}
  .mk.wide .quotes,.mk.wide .quotes.one{grid-template-columns:minmax(0,1fr)}
  .mk.wide .quotes.one .bub{font-size:14.5px;padding:20px 18px 18px}
  .lgcard label{gap:8px}
@@ -866,7 +868,7 @@ ${w?`<div class="cta-row">${CTA()}<span>Đã có tài khoản? <a href="#/login"
 <div class="txt"><span class="eyb">Ghi sổ</span><h2>Kiểm soát <span class="grt">gia tốc tiêu dùng</span></h2><p class="lead">Lịch chi tiêu, biểu đồ từng ngày và tỷ trọng mỗi danh mục: thấy ngay ngày nào tiêu mạnh tay để kịp phanh lại.</p>
 <div class="stats">${(()=>{const v=Object.values(CAL),mx=Math.max(...v),d=Object.keys(CAL).find(k=>CAL[k]===mx);return `<div><i class="dot">${ic('cal','sm')}</i><span><small>Trung bình mỗi ngày</small><b>${fmt(Math.round(v.reduce((a,x)=>a+x,0)/v.length))}</b></span></div><div><i class="dot">${ic('chart','sm')}</i><span><small>Ngày chi nhiều nhất, ${String(d).padStart(2,'0')}/10</small><b class="neg">−${fmt(mx)}</b></span></div>`})()}</div></div></section>
 <section class="two rv"><div class="txt"><span class="eyb">Giao diện</span><h2>Cá nhân hóa <span class="grt">theo ý muốn</span></h2><p class="lead">Dễ dàng thay đổi màu sắc theo sở thích</p></div>
-<div class="tgrid">${THEMES.map(t=>`<button class="tt${S.theme===t.id?' on':''}" data-mth="${t.id}" style="background:linear-gradient(135deg,${t.g1},${t.g2})"><span>${t.n}</span><i class="tk">${ic('check','sm')}</i></button>`).join('')}</div></section>
+<div class="tgrid">${THEMES.map(t=>`<button class="tt${S.theme===t.id?' on':''}" data-mth="${t.id}" style="--sw1:${t.l};--sw2:${t.a}"><i class="sd"></i><span>${t.n}</span></button>`).join('')}</div></section>
 <section class="two rv"><div class="txt"><span class="eyb">Tiết kiệm</span><h2>Nhìn quỹ của bạn <span class="grt">lớn dần</span></h2><p class="lead">Gửi vào ngay trong kỳ, rút ra khi cần. Tổng tài sản luôn được cộng sẵn.</p>
 <div class="stats"><div><i class="dot">${ic('bank','sm')}</i><span><small>Tổng tài sản</small><b>${fmt(p.so+fundNow())}</b></span></div><div><i class="dot">${ic('pig','sm')}</i><span><small>Quỹ tiết kiệm</small><b>${fmt(fundNow())}</b></span></div><div><i class="dot">${ic('in','sm')}</i><span><small>Gửi vào tháng 10</small><b class="pos">+3.000</b></span></div></div></div>
 <div class="win"><div class="wtop"><i></i><i></i><i></i></div>${shot('savings')}</div></section>
