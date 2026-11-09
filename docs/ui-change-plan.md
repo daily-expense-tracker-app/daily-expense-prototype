@@ -1,6 +1,6 @@
 # UI change plan
 
-Based on: UI commit `a17cf29` (daily-expense-ui) · wireframe commit `7a9fb98` (daily-expense-prototype) · 2026-11-09
+Based on: UI commit `a17cf29` (daily-expense-ui) · wireframe commit `7df08ff` (daily-expense-prototype) · 2026-11-09
 How to use: implement the items in the suggested order; each is independent unless it names a dependency. When an item is done, tell the user, so the next run of the skill marks it implemented and removes it from the wireframe's planned list.
 Sizes: phone frames (`wireframes.html`) are the app scaled by 0.77 (`wireframe px / 0.77`). The desktop page `wireframes-desktop.html` is drawn at the app's real size (1440 × 900), so its CSS values are app px as they are; `wireframes.html` only shows it scaled. Colors, ratios and texts are exact.
 Theme tokens: the desktop mockup uses its own variable names; in the app use the theme tokens of `src/styles/tokens.css`: mockup `--acc` → `--t-acc`, `--acc-l` → `--t-acc-l`, `--acc-d` → `--t-acc`, the `--g1`/`--g2` gradient of the sign-in page → `linear-gradient(135deg, var(--t-fab), var(--t-acc))` (orange: #F26B3A → #B4431B), `--ink` → `--text`, `--mute` → `--muted`, `--line` → `--border`, `--exp` → `--expense`, `--inc` → `--income`. The mockup's six theme swatches are illustrative: use the app's themes (`components/themes.ts`, seven).
