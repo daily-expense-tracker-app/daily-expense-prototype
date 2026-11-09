@@ -855,14 +855,16 @@ function phoneMock(){const p=PER.oct,days=[...new Set(p.exp.map(r=>r.d))].sort()
  <div class="ph-tabs"><i class="on">Chi tiêu</i><i>Thu nhập</i><i>Mục tiêu</i></div>
  ${days.map(d=>{const rs=p.exp.filter(r=>r.d===d).reverse();return `<div class="ph-day"><span>${wd(d)}, ${dm(d)}</span><span>${fmt(rs.reduce((a,r)=>a+r.a,0))}</span></div>${rs.map(r=>{const c=CATS[r.t];return `<div class="ph-row"><i style="background:${c.bg};color:${c.c}">${catIc(c)}</i><span>${esc(r.s||c.n)}</span><b>−${fmt(r.a)}</b></div>`}).join('')}`}).join('')}</div></div>`}
 /* the marketing column, shared by the sign-in page (w=false) and /welcome (w=true: nav with the early-access button, CTAs under the lead and at the end) */
-/* S.signed: a visitor with a valid session sees Mở ứng dụng in every place of the button and no Đăng nhập link (the sign-up / sign-in popup is not used) */
-const CTA=(c='')=>S.signed?`<button class="btn pri cta ${c}" data-open>Mở ứng dụng</button>`:`<button class="btn pri cta ${c}" data-gup>Tham gia truy cập sớm</button>`;
-const HAVE=`<span>Đã có tài khoản? <a href="#/login" data-go="login">Đăng nhập</a></span>`;
+/* the join button is always the same. S.signed (a visitor with a valid session): the Đăng nhập link becomes a Mở ứng dụng link in the same style, in the same places */
+const CTA=(c='')=>`<button class="btn pri cta ${c}" data-gup>Tham gia truy cập sớm</button>`;
+const OPEN=`<a href="#/period" data-open>Mở ứng dụng</a>`;
+const SIGNIN=`<a href="#/login" data-go="login">Đăng nhập</a>`;
+const HAVE=()=>S.signed?`<span>${OPEN}</span>`:`<span>Đã có tài khoản? ${SIGNIN}</span>`;
 function mkBody(w){const p=PER.oct;return `<div class="mk${w?' wide':''}">
-<div class="mk-top"><div class="logo" style="width:38px;height:38px">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span>${w?`<span class="mk-nav">${S.signed?'':'<a href="#/login" data-go="login">Đăng nhập</a>'}${CTA('sm')}</span>`:''}</div>
+<div class="mk-top"><div class="logo" style="width:38px;height:38px">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span>${w?`<span class="mk-nav">${S.signed?OPEN:SIGNIN}${CTA('sm')}</span>`:''}</div>
 <section class="mk-hero"><h1>Giải pháp ghi sổ chi tiêu <span class="grt">tiện lợi</span></h1>
 <p class="lead">Chia kỳ chi tiêu, tạo danh mục, đặt mục tiêu tài chính, quản lý quỹ tiết kiệm,... Hỗ trợ phiên bản dành cho máy tính và di động.</p>
-${w?`<div class="cta-row">${CTA()}${S.signed?'':HAVE}</div>`:''}
+${w?`<div class="cta-row">${CTA()}${HAVE()}</div>`:''}
 <div class="show"><div class="lap"><div class="scr">${shot('period')}</div><div class="base"></div></div>${phoneMock()}
 <div class="fl" style="left:-14px;top:38%"><i class="dot">${ic('check','sm')}</i><span><small>Còn lại kỳ này</small><b>${fmt(p.so-p.res)}</b></span></div>
 <div class="fl" style="right:190px;bottom:4px;animation-delay:-3s"><i class="dot">${ic('cal','sm')}</i><span><small>Hôm nay, ${dm(TODAY)}</small><b class="neg">−${fmt(CAL[+TODAY.slice(8)])}</b></span></div></div></section>
@@ -878,7 +880,7 @@ ${w?`<div class="cta-row">${CTA()}${S.signed?'':HAVE}</div>`:''}
 <div class="win"><div class="wtop"><i></i><i></i><i></i></div>${shot('savings')}</div></section>
 <section class="rv" style="display:flex;flex-direction:column;gap:26px"><div class="txt"><span class="eyb">Trải nghiệm người dùng</span><h2>Cùng xem trải nghiệm của các bạn nhé</h2></div>
 <div class="quotes${QUOTES.length===1?' one':''}">${QUOTES.map(q=>{const t=THEMES.find(x=>x.id===q.t);return `<figure class="qt" style="margin:0"><div class="bub"><div class="stars">★★★★★</div><p>${esc(q.q)}</p></div><figcaption class="who"><i class="av2" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${q.img?`<img src="${q.img}" alt="" onerror="this.remove()">`:''}${esc((q.n||q.w).split(' ').pop()[0])}</i><span><b>${esc(q.n||q.w)}</b>${q.n?`<small>${esc(q.w)}</small>`:''}</span></figcaption></figure>`}).join('')}</div></section>
-${w?`<section class="rv endcta"><div class="cta-row">${CTA()}${S.signed?'':HAVE}</div></section>`:''}
+${w?`<section class="rv endcta"><div class="cta-row">${CTA()}${HAVE()}</div></section>`:''}
 <div class="mk-foot">© 2026 Sổ chi tiêu</div></div>`}
 function loginPage(){return `<div class="auth">${mkBody(false)}${authCard()}</div>`}
 /* the sign-in / sign-up card: floats on /login, sits in a popup on /welcome */
@@ -1153,7 +1155,7 @@ document.addEventListener('click',e=>{
  if(el=t.closest('[data-adx]')||t.id==='adlg'){closeAuthDlg();return}
  if(S.route==='welcome'&&(el=t.closest('[data-gup],[data-go=login]'))){e.preventDefault();openAuthDlg(el.hasAttribute('data-gup')?'up':'in');return}
  if(el=t.closest('[data-wfsign]')){const pg=$('#page'),y=pg.scrollTop;S.signed=!S.signed;render();pg.scrollTop=y;return}
- if(el=t.closest('[data-open]')){applyTheme(S.uTheme||'teal');go('period');return}
+ if(el=t.closest('[data-open]')){e.preventDefault();applyTheme(S.uTheme||'teal');go('period');return}
  if(el=t.closest('[data-gup]')){S.auth='up';go('login');return}
  if(el=t.closest('[data-go]')){if(el.dataset.go==='settings')S.setPer=false;go(el.dataset.go);return}
  if(el=t.closest('[data-sper]')){const i=+el.dataset.sper;if(i===0){S.pk='oct';S.tab='exp';go('period')}else openPeriod(i);return}
