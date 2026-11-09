@@ -8,7 +8,7 @@ Rules behind every item: `docs/screen-registry.md` → "Baseline and planned cha
 UI commits after P35 (invite code on sign-up, the early-access line and brand row, the amount formula on 5.4, creating a category from the desktop picker, the desktop new-row fixes) were UI-led and are synced into the wireframe (registry: "Synced from the UI on 09/11/2026"); they need no plan item.
 
 ## Order and dependencies
-1. **P38** first (small, touches the existing 8.0 / 8.1 and the card; P37 builds on its form rules).
+1. **P38** and **P39** first (small, touch the existing 8.0 / 8.1 and the card; P37 builds on their form rules).
 2. **P36** (the `/welcome` page and its shared marketing component).
 3. **P37** (the sign-in / sign-up popup on `/welcome`; needs P36 for the buttons, P38 for the form rules).
 Wireframe sources for P36–P37: `wireframes-desktop.html#/welcome` (live; `?dlg=auth&auth=up` and `?dlg=auth` open the popup; narrow the window below 820px for the phone layout), `wireframes.html` frames `#s8-4`, `#s8-4b`, `#s8-4c`, `#s8-4d`, `#d8-4`, `#d8-4b`, `#d8-4c`. Registry entry: "Welcome page `/welcome` (8.4…)".
@@ -29,6 +29,15 @@ Class mapping for the mockup CSS (`wireframes-desktop.html`) → the app (`src/s
   5. `src/styles/components.css` (`.help-q`): show the tip for `.help-q.open`, `.help-q:focus-visible` and, inside `@media (hover: hover)`, `.help-q:hover` (a `:focus` rule alone never fires on iOS taps). Tip box: `position:absolute; left:-8px; bottom:calc(100% + 9px); width:min(230px, 64vw); padding:9px 11px; border-radius:10px; background:var(--text); color:#fff; font-weight:500; font-size:12px; line-height:1.4; text-align:left; box-shadow:0 10px 24px -8px rgba(15,23,42,.4); z-index:30; pointer-events:none`. Use the long-hand font properties (a shorthand with `inherit` is invalid and leaves the tip bold). Up to 820px wide: `.help-q { width:24px; height:24px; font-size:13px; margin-left:8px }`.
 - **Remove:** the `:focus::after` opacity rule of `.help-q` (replaced by the three above).
 - **Tests and docs:** e2e: on the phone sign-up page, with the account username known, the username input is empty; tapping the "?" shows the tip text (`inviteHelp`), tapping the page hides it. `CHANGELOG.md`: one bullet (use `daily-expense:write-changelog`).
+
+## P39. Auth forms: more space between a label and its input · status: todo
+- **Wireframe:** the sign-in / sign-up card `#d8-0`, `#d8-1`, `#d8-4b`, `#d8-4c` and the phone frames `#s8-0`, `#s8-0b`, `#s8-1`, `#s8-2b`, `#s8-4c`, `#s8-4d`; registry "Welcome page" → "Form spacing".
+- **Behavior:** in the auth forms the label sat almost on its input (the Mã mời "?" even touched the input's top edge). The gap label → input is now 7px in the desktop card / popup, 8px at ≤ 820px wide (a phone-width window: the sheet), and about 8px (wireframe 6px ÷ 0.77) on the phone pages. The Mã mời label row is at least 24px high on a phone (the "?" is 24px) and 20px on desktop, so the "?" never touches the input.
+- **Changes:**
+  1. `src/styles/desktop.css`: `.au-card .field .lbl { display:block; margin-bottom:7px }`, `.au-card .field .lbl` containing the "?" gets `min-height:20px; display:flex; align-items:center`; in the 820px block `margin-bottom:8px` and `min-height:24px`.
+  2. Phone pages 8.0, 8.1, 8.2 (forced): `.field .lbl { margin-bottom:8px }` inside `.bg-login` and `.welcome-field` (the phone `.field .lbl` is 2px today in `components.css`; do not change it for other screens).
+- **Remove:** nothing.
+- **Tests and docs:** none beyond a visual check at 375px and at 1440px (the "?" must not touch the input).
 
 ## P36. Welcome page `/welcome` · status: todo
 - **Wireframe:** `#d8-4` (desktop), `#s8-4` / `#s8-4b` (phone), live `wireframes-desktop.html#/welcome`; registry "Welcome page `/welcome` (8.4…)", rules "Rules", "Responsive", "Phone text balance", "Button effects", "Content".
