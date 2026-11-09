@@ -406,6 +406,8 @@ table.list{width:100%;border-collapse:collapse}
 @keyframes shine{to{background-position:250% 0}}
 .mk.wide{margin-right:0}
 .mk.wide .mk-top{position:sticky;top:0;z-index:4;margin:-34px -56px 0;padding:14px 56px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px)}
+.wf-ctl{position:fixed;left:14px;bottom:14px;z-index:15;padding:7px 12px;border-radius:99px;background:rgba(15,23,42,.78);color:#fff;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
+.wf-ctl:hover{background:rgba(15,23,42,.92)}
 .mk-nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:14px}
 .mk-nav a,.cta-row a{color:var(--acc-d);font-weight:700;text-decoration:none}
 .mk-nav a:hover,.cta-row a:hover{text-decoration:underline}
@@ -853,12 +855,14 @@ function phoneMock(){const p=PER.oct,days=[...new Set(p.exp.map(r=>r.d))].sort()
  <div class="ph-tabs"><i class="on">Chi tiêu</i><i>Thu nhập</i><i>Mục tiêu</i></div>
  ${days.map(d=>{const rs=p.exp.filter(r=>r.d===d).reverse();return `<div class="ph-day"><span>${wd(d)}, ${dm(d)}</span><span>${fmt(rs.reduce((a,r)=>a+r.a,0))}</span></div>${rs.map(r=>{const c=CATS[r.t];return `<div class="ph-row"><i style="background:${c.bg};color:${c.c}">${catIc(c)}</i><span>${esc(r.s||c.n)}</span><b>−${fmt(r.a)}</b></div>`}).join('')}`}).join('')}</div></div>`}
 /* the marketing column, shared by the sign-in page (w=false) and /welcome (w=true: nav with the early-access button, CTAs under the lead and at the end) */
-const CTA=(c='')=>`<button class="btn pri cta ${c}" data-gup>Tham gia truy cập sớm</button>`;
+/* S.signed: a visitor with a valid session sees Mở ứng dụng in every place of the button and no Đăng nhập link (the sign-up / sign-in popup is not used) */
+const CTA=(c='')=>S.signed?`<button class="btn pri cta ${c}" data-open>Mở ứng dụng</button>`:`<button class="btn pri cta ${c}" data-gup>Tham gia truy cập sớm</button>`;
+const HAVE=`<span>Đã có tài khoản? <a href="#/login" data-go="login">Đăng nhập</a></span>`;
 function mkBody(w){const p=PER.oct;return `<div class="mk${w?' wide':''}">
-<div class="mk-top"><div class="logo" style="width:38px;height:38px">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span>${w?`<span class="mk-nav"><a href="#/login" data-go="login">Đăng nhập</a>${CTA('sm')}</span>`:''}</div>
+<div class="mk-top"><div class="logo" style="width:38px;height:38px">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span>${w?`<span class="mk-nav">${S.signed?'':'<a href="#/login" data-go="login">Đăng nhập</a>'}${CTA('sm')}</span>`:''}</div>
 <section class="mk-hero"><h1>Giải pháp ghi sổ chi tiêu <span class="grt">tiện lợi</span></h1>
 <p class="lead">Chia kỳ chi tiêu, tạo danh mục, đặt mục tiêu tài chính, quản lý quỹ tiết kiệm,... Hỗ trợ phiên bản dành cho máy tính và di động.</p>
-${w?`<div class="cta-row">${CTA()}<span>Đã có tài khoản? <a href="#/login" data-go="login">Đăng nhập</a></span></div>`:''}
+${w?`<div class="cta-row">${CTA()}${S.signed?'':HAVE}</div>`:''}
 <div class="show"><div class="lap"><div class="scr">${shot('period')}</div><div class="base"></div></div>${phoneMock()}
 <div class="fl" style="left:-14px;top:38%"><i class="dot">${ic('check','sm')}</i><span><small>Còn lại kỳ này</small><b>${fmt(p.so-p.res)}</b></span></div>
 <div class="fl" style="right:190px;bottom:4px;animation-delay:-3s"><i class="dot">${ic('cal','sm')}</i><span><small>Hôm nay, ${dm(TODAY)}</small><b class="neg">−${fmt(CAL[+TODAY.slice(8)])}</b></span></div></div></section>
@@ -874,7 +878,7 @@ ${w?`<div class="cta-row">${CTA()}<span>Đã có tài khoản? <a href="#/login"
 <div class="win"><div class="wtop"><i></i><i></i><i></i></div>${shot('savings')}</div></section>
 <section class="rv" style="display:flex;flex-direction:column;gap:26px"><div class="txt"><span class="eyb">Trải nghiệm người dùng</span><h2>Cùng xem trải nghiệm của các bạn nhé</h2></div>
 <div class="quotes${QUOTES.length===1?' one':''}">${QUOTES.map(q=>{const t=THEMES.find(x=>x.id===q.t);return `<figure class="qt" style="margin:0"><div class="bub"><div class="stars">★★★★★</div><p>${esc(q.q)}</p></div><figcaption class="who"><i class="av2" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${q.img?`<img src="${q.img}" alt="" onerror="this.remove()">`:''}${esc((q.n||q.w).split(' ').pop()[0])}</i><span><b>${esc(q.n||q.w)}</b>${q.n?`<small>${esc(q.w)}</small>`:''}</span></figcaption></figure>`}).join('')}</div></section>
-${w?`<section class="rv endcta"><div class="cta-row">${CTA()}<span>Đã có tài khoản? <a href="#/login" data-go="login">Đăng nhập</a></span></div></section>`:''}
+${w?`<section class="rv endcta"><div class="cta-row">${CTA()}${S.signed?'':HAVE}</div></section>`:''}
 <div class="mk-foot">© 2026 Sổ chi tiêu</div></div>`}
 function loginPage(){return `<div class="auth">${mkBody(false)}${authCard()}</div>`}
 /* the sign-in / sign-up card: floats on /login, sits in a popup on /welcome */
@@ -889,7 +893,7 @@ function authCard(x=''){const up=S.auth==='up';return `<form class="lgcard${up?'
 /* /welcome: the same card in a popup over the page, so a visitor signs in or up without leaving it; after success the app opens */
 function openAuthDlg(m){S.auth=m;closeAuthDlg();document.body.insertAdjacentHTML('beforeend',`<div class="adlg" id="adlg">${authCard(' inpop').replace('<form','<form').replace('<div class="lgbrand">','<button type="button" class="adx" data-adx title="Đóng">✕</button><div class="lgbrand">')}</div>`);$('#lg-u')?.focus()}
 function closeAuthDlg(){$('#adlg')?.remove()}
-function welcomePage(){return `<div class="auth">${mkBody(true)}</div>`}
+function welcomePage(){return `<div class="auth">${mkBody(true)}</div>${window===top?`<button class="wf-ctl" data-wfsign>Xem như: ${S.signed?'đã đăng nhập':'chưa đăng nhập'}</button>`:''}`}
 /* switch the card between sign in and sign up in place (no re-render, so the previews do not reload) */
 function setAuth(){const f=$('#lg'),up=S.auth==='up';if(!f)return;f.classList.toggle('up',up);$('.lg-more',f).inert=!up;
  $('#lg-t').textContent=up?'Tạo tài khoản':'Chào mừng trở lại';$('#lg-go').textContent=up?'Tạo tài khoản':'Đăng nhập';
@@ -1148,6 +1152,8 @@ document.addEventListener('click',e=>{
  $$('.help-q.open').forEach(x=>x.classList.toggle('open',false));
  if(el=t.closest('[data-adx]')||t.id==='adlg'){closeAuthDlg();return}
  if(S.route==='welcome'&&(el=t.closest('[data-gup],[data-go=login]'))){e.preventDefault();openAuthDlg(el.hasAttribute('data-gup')?'up':'in');return}
+ if(el=t.closest('[data-wfsign]')){const pg=$('#page'),y=pg.scrollTop;S.signed=!S.signed;render();pg.scrollTop=y;return}
+ if(el=t.closest('[data-open]')){applyTheme(S.uTheme||'teal');go('period');return}
  if(el=t.closest('[data-gup]')){S.auth='up';go('login');return}
  if(el=t.closest('[data-go]')){if(el.dataset.go==='settings')S.setPer=false;go(el.dataset.go);return}
  if(el=t.closest('[data-sper]')){const i=+el.dataset.sper;if(i===0){S.pk='oct';S.tab='exp';go('period')}else openPeriod(i);return}
@@ -1298,6 +1304,7 @@ S.route=ROUTE_OK[rt0]?rt0:'period';
 applyTheme(THEMES.some(t=>t.id===Q.get('theme'))?Q.get('theme'):'teal');
 if(BARE(S.route)&&!Q.get('theme')){S.uTheme=S.theme;applyTheme(LOGIN_THEME)}
 if(Q.get('auth')==='up')S.auth='up';
+if(Q.get('user')==='1')S.signed=true;
 if(PER[Q.get('pk')])S.pk=Q.get('pk');
 if(TABS.includes(Q.get('tab')))S.tab=Q.get('tab');
 S.col=Q.get('col')==='1';S.rail=Q.get('rail')!=='0';
