@@ -95,7 +95,7 @@ Class mapping for the mockup CSS (`wireframes-desktop.html`) → the app (`src/s
   - Backdrop: a light theme tint with a soft blur, NEVER dark (user: too much contrast).
   - Closes with ✕, a tap or click on the backdrop, Esc, and the phone back button; the page behind keeps its scroll.
   - Success opens the app: because `/welcome` now also renders for signed-in sessions, the page would stay on screen after the session changes, so BOTH sign-in and sign-up must `navigate('/', { replace: true })` after `signedIn(...)` (in `useAuthForm`, when the form lives in the welcome popup); the welcome page is not revisited. Sign-out still lands on `/` (8.0): the plain form on a phone, the landing page with the card on desktop.
-  - Creating an account from the popup while a session is active (a signed-in visitor pressing Tham gia truy cập sớm) works as a normal sign-up: on success the new account replaces the session on this device (the previous account is signed out; its data stays on the server). No warning is drawn (see "Open for the user").
+  - Creating an account from the popup while a session is active (a signed-in visitor pressing Tham gia truy cập sớm) works as a normal sign-up: on success the new account replaces the session on this device (the previous account is signed out; its data stays on the server). No warning is drawn (decided by the user, 09/11/2026).
   - Enter submits; on open the username is focused; errors and the "session expired" notice behave as on 8.0.
   - Sign-up rules, empty start and the "?" tip: P38.
 - **Changes:**
@@ -115,7 +115,8 @@ Confirmed by the user, 09/11/2026:
 - A signed-in visitor opening `#/welcome` sees the page: the join button stays (they can register another account) and a **Mở ứng dụng** link, styled like the Đăng nhập link, replaces Đăng nhập (changed 09/11/2026 from "redirect into the app", then from "Mở ứng dụng instead of the join button"); the check is the session state known at the first render (`boot()`), with the slower first paint and the offline error screen as accepted costs.
 - The closing block is only the button and the "Đã có tài khoản? Đăng nhập" line: no heading, no lead text, no invite-code hint.
 - The popup state lives in the URL (`?auth=in|up`), so the phone back button closes it and a campaign link can open it.
-Still open: (1) registering while signed in replaces the device's session without a warning; a one-line confirmation ("Tạo tài khoản mới sẽ đăng xuất tài khoản hiện tại") could be added if you want it. (2) The phone Giao diện (theme tiles) and Tiết kiệm blocks are built from the desktop ones (stacked); they are not drawn in the static frame `#s8-4b`.
+- Registering while signed in: the new account is signed in and the old one signed out on this device, with no warning (user, 09/11/2026).
+Still open: the phone Giao diện (theme tiles) and Tiết kiệm blocks are built from the desktop ones (stacked); they are not drawn in the static frame `#s8-4b`.
 
 ## Open for the user
 Decisions made while building the desktop layout, to confirm or reverse:
