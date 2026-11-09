@@ -475,12 +475,12 @@ table.list{width:100%;border-collapse:collapse}
 /* themes */
 .two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
 .txt{display:flex;flex-direction:column;gap:14px}
-.tgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 8px;padding:6px 6px 2px}
+.tgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 8px;padding:6px 6px 2px}
 @media(max-width:1200px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:561px) and (max-width:820px){.tgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* theme picker as on the phone 6.4: a round swatch split diagonally (light half, strong half), the name under it; the chosen one gets a ring and a bold name */
-.tt{display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px 2px;color:var(--mute);font-size:12px;line-height:1.25;text-align:center;border-radius:12px;transition:color .2s}
-.tt .sd{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 0 50%,var(--sw2) 50%);box-shadow:0 0 0 2px color-mix(in srgb,var(--sw2) 45%,#fff),0 6px 12px -6px rgba(15,23,42,.3);transition:transform .25s var(--ease),box-shadow .25s}
+.tt{display:flex;flex-direction:column;align-items:center;gap:11px;padding:4px 2px;color:var(--mute);font-size:12px;line-height:1.25;text-align:center;border-radius:12px;transition:color .2s}
+.tt .sd{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 0 50%,var(--sw2) 50%);box-shadow:0 0 0 2px color-mix(in srgb,var(--sw2) 45%,#fff),0 6px 12px -6px rgba(15,23,42,.3);transition:transform .25s var(--ease),box-shadow .25s}
 .tt span{text-wrap:balance}
 .tt:hover .sd{transform:translateY(-3px) scale(1.06)}
 .tt:hover{color:var(--ink)}
@@ -574,7 +574,7 @@ table.list{width:100%;border-collapse:collapse}
  .mk.wide .two.rev .win{order:2}
  .mk.wide .win,.mk.wide .win.l{transform:none}
  .mk.wide .tgrid{gap:16px 6px}
- .mk.wide .tt .sd{width:44px;height:44px}
+ .mk.wide .tt .sd{width:56px;height:56px}
  .mk.wide .quotes,.mk.wide .quotes.one{grid-template-columns:minmax(0,1fr)}
  .mk.wide .quotes.one .bub{font-size:14.5px;padding:20px 18px 18px}
  .lgcard label{gap:8px}
