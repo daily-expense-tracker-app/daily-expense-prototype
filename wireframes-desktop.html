@@ -642,7 +642,7 @@ table.list{width:100%;border-collapse:collapse}
 .pop{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px rgba(15,23,42,.18);padding:6px;min-width:240px;animation:pop2 .16s var(--ease) both}
 .daypop{min-width:0;width:260px;padding:8px 8px 6px}
 .daypop h4{margin:0 6px 6px;font-size:12.5px;color:var(--mute);font-weight:700}
-.daypop .dl{max-height:300px;overflow:auto}
+.daypop .dl{max-height:min(60vh,480px);overflow:auto}
 .daypop .dr{display:flex;align-items:center;padding:5px 6px;border-radius:8px;font-size:13px}
 .daypop .dr .bd{margin-right:8px}
 .daypop .dr span:not(.bd){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1294,7 +1294,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('mouseover',e=>{const d=e.target.closest('.cal .d.has');if(d)tipShow(e,dmy(d.dataset.day)+' · '+fmt(d.dataset.v));else if(!e.target.closest('.cal'))tipHide()});
 /* day detail (Thống kê calendar): a click on a day with entries opens a read-only list at the mouse; a click anywhere else (the light scrim) closes it */
 function dayPop(day,x,y){tipHide();const rows=P().exp.filter(r=>r.d===day&&(!livingOnly||r.t==='living'||r.t==='none'));if(!rows.length)return;
- const w=260,h=Math.min(rows.length*32,300)+46,l=layer(`<div class="pop daypop" style="left:${Math.max(8,Math.min(x+10,innerWidth-w-8))}px;top:${Math.max(8,Math.min(y+10,innerHeight-h-8))}px"><h4>${wd(day)} · ${dm(day)}</h4><div class="dl">${rows.map(r=>{const c=CATS[r.t];return `<div class="dr${r.t==='none'?' none':''}"><span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span><span>${esc(r.s||c.n)}</span><b class="${r.a>=LARGE?'hi':''}">−${fmt(r.a)}</b></div>`}).join('')}</div></div>`,true);return l}
+ const w=260,h=Math.min(rows.length*32,Math.min(innerHeight*.6,480))+46,l=layer(`<div class="pop daypop" style="left:${Math.max(8,Math.min(x+10,innerWidth-w-8))}px;top:${Math.max(8,Math.min(y+10,innerHeight-h-8))}px"><h4>${wd(day)} · ${dm(day)}</h4><div class="dl">${rows.map(r=>{const c=CATS[r.t];return `<div class="dr${r.t==='none'?' none':''}"><span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span><span>${esc(r.s||c.n)}</span><b class="${r.a>=LARGE?'hi':''}">−${fmt(r.a)}</b></div>`}).join('')}</div></div>`,true);return l}
 document.addEventListener('click',e=>{const d=e.target.closest('.cal .d.has');if(d)dayPop(d.dataset.day,e.clientX,e.clientY)});
 let tipEl;function tipShow(e,t){if(!tipEl){tipEl=document.createElement('div');tipEl.className='tip';document.body.append(tipEl)}tipEl.textContent=t;tipEl.style.display='';tipEl.style.left=e.clientX+12+'px';tipEl.style.top=e.clientY+14+'px'}
 function tipHide(){tipEl&&(tipEl.style.display='none')}
