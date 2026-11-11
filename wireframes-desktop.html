@@ -1116,7 +1116,7 @@ function settingsPage(){
  return `<div class="wrap pg"><div class="set"><nav class="snav">${S.setPer?'<button class="nav" data-jump="g1">Kỳ hiện tại</button>':''}<button class="nav" data-jump="g2">Giao diện</button><button class="nav" data-jump="g3">Tài khoản</button><button class="nav" data-jump="g4">Dữ liệu</button></nav>
  <div style="display:flex;flex-direction:column;gap:18px">
  ${S.setPer?`<div class="card p" id="g1"><h3>Cài đặt cho kỳ hiện tại <span class="chip" style="margin-left:auto">${p.name}</span></h3><div class="mute" style="font-size:13px;margin-bottom:4px">${p.range}</div>
-  ${row('Mức sinh hoạt tối đa mong đợi',`<span>${fmt(p.max)}</span>`,'max')}${row('Tô màu khoản chi lớn từ',`<span>${LARGE}</span>`,'large')}</div>`:''}
+  ${row('Tô màu khoản chi lớn từ',`<span>${LARGE}</span>`,'large')}</div>`:''}
  <div class="card p" id="g2"><h3>Giao diện</h3><div class="themes">${THEMES.map(t=>`<button class="th${S.theme===t.id?' on':''}" data-theme="${t.id}"><i style="background:linear-gradient(135deg,${t.g1},${t.g2})"></i>${t.n}</button>`).join('')}</div></div>
  <div class="card p" id="g3"><h3>Tài khoản</h3>${row('Tên đăng nhập',esc(S.user))}${row('Email',S.email?esc(S.email):'—','email')}<div class="srow"><span>Đổi mật khẩu</span><button class="btn sm" data-act="pw">Đổi</button></div><div class="srow"><button class="btn danger sm" data-act="signout">Đăng xuất</button></div></div>
  <div class="card p" id="g4"><h3>Dữ liệu</h3><div class="srow"><span>Xuất dữ liệu</span><span class="val">20/10/2026 <button class="btn sm" data-act="export">Xuất</button></span></div>
