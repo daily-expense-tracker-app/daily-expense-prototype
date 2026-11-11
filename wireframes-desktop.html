@@ -652,6 +652,18 @@ table.list{width:100%;border-collapse:collapse}
 .pop button.it{display:flex;align-items:center;width:100%;gap:10px;text-align:left;padding:8px 10px;border-radius:8px;transition:background .12s}
 .pop button.it:hover{background:var(--acc-l)}
 .pop button.it small{margin-left:auto;color:var(--mute)}
+.modal.cat{gap:14px;padding:20px 22px 22px}.modal.cat .mh{display:flex;align-items:center;justify-content:space-between}
+.hacts{display:flex;align-items:center;gap:10px}.hacts .ic{width:20px;height:20px}
+.hdel,.hx{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;transition:background .15s}
+.hdel{background:#ffe4e6;color:var(--exp)}.hdel:hover{background:#fecdd3}.hx{color:var(--mute)}.hx:hover{background:var(--acc-l)}
+.nmr{display:flex;align-items:flex-end;gap:10px}.nmr label{flex:1}.nmr .bd.lg{width:46px;height:46px;border-radius:14px;margin:0;font-size:22px;flex:none}.nmr .bd.lg .ic{width:24px;height:24px}
+.pk{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent;padding:3px;margin:-3px}
+.pk.sw{display:flex;flex-wrap:wrap;gap:8px;max-height:76px}.pk.sw button{width:28px;height:28px;border-radius:50%;flex:none;transition:transform .15s var(--ease)}.pk.sw button:hover{transform:scale(1.12)}
+.pk.sw button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.pk.emo{max-height:84px}
+.modal label.amtbox{flex-direction:row;align-items:center;gap:10px;display:flex;background:var(--acc-l);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--acc-d);min-height:52px}
+.amtbox em{font-style:normal;font-weight:500;opacity:.75}.amtbox:not(.empty) em{display:none}
+.amtbox input{margin-left:auto;width:50%;border:0;background:transparent;text-align:right;font:800 24px inherit;font-family:inherit;color:var(--acc-d);outline:none;min-width:0}
 .emo{display:flex;gap:6px;flex-wrap:wrap}
 .emo button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);font-size:17px;display:grid;place-items:center;color:var(--mute);transition:transform .15s var(--ease)}
 .emo button:hover{transform:scale(1.12)}
@@ -1222,17 +1234,28 @@ function act(a,el){
  else if(a==='import')importDlg();
 }
 function importDlg(){layer(`<div class="modal"><h2>Nhập dữ liệu ngày 07/11/2026?</h2><div class="mute">Dữ liệu hiện tại sẽ được thay bằng dữ liệu trong tệp.</div><div class="acts"><button class="btn" data-x>Hủy</button><button class="btn pri" data-ok>Nhập</button></div></div>`);$('[data-x]').onclick=closeLayer;$('[data-ok]').onclick=()=>{closeLayer();toast('Đã nhập dữ liệu')};$('[data-ok]').focus()}
+/* 5.6 as a dialog (same content as the phone sheet): delete beside ✕, colors and icons as two scrolling lines, an optional maximum (an amount makes a goal, empty a plain category); done is marked on the goal cards, not here */
+const PAL=[['#F97316','#C2410C','#FFEDD5'],['#3B82F6','#1D4ED8','#DBEAFE'],['#EC4899','#BE185D','#FCE7F3'],['#8B5CF6','#6D28D9','#EDE9FE'],['#22C55E','#15803D','#DCFCE7'],['#F59E0B','#B45309','#FEF3C7'],['#64748B','#475569','#F1F5F9'],['#6366F1','#4338CA','#E0E7FF'],['#F43F5E','#BE123C','#FFE4E6'],['#14B8A6','#0F766E','#CCFBF1'],['#06B6D4','#0E7490','#CFFAFE'],['#84CC16','#4D7C0F','#ECFCCB'],
+ ...['#FB7185','#D946EF','#A855F7','#0EA5E9','#10B981','#EAB308','#A16207','#78716C','#0F172A','#38BDF8','#F472B6','#FB923C'].map(s=>[s,`color-mix(in srgb,${s} 60%,#000)`,`color-mix(in srgb,${s} 18%,#fff)`])];
+const EXTRA_EMO=['🚗','🎮','🧴','🎓','🏥','🛒','📱','💻','🎵','🧳','🌱','🔧','💈','🍺','🧾','🐱'];
 function catDialog(k){
- const c=k?CATS[k]:{n:'',i:'✨',t:null};let ico=c.i,goal=!k||!!c.t;
+ const c=k?CATS[k]:{n:'',i:'✨',t:null,so:'#64748B'};let ico=c.i,col=PAL.findIndex(p=>p[0].toLowerCase()===(c.so||'').toLowerCase());if(col<0)col=6;
  const EM=Object.keys(CI);
- layer(`<form class="modal"><h2>${k?'Sửa danh mục':'Thêm danh mục'}</h2><label>Tên danh mục<input class="in" id="cn" value="${esc(c.n)}"></label><div><div style="font-size:13px;font-weight:600;margin-bottom:6px">Biểu tượng</div><div class="emo">${EM.map(e=>`<button type="button" data-e="${e}" class="${e===ico?'on':''}">${ic(CI[e])}</button>`).join('')}</div></div>
- <span class="sw${goal?' on':''}" id="cg"><i></i>Đặt làm mục tiêu</span><label id="ct" style="${goal?'':'display:none'}">Mục tiêu kỳ này<input class="in" inputmode="numeric" id="cv" value="${c.t||''}"></label>
- <div class="acts"><button type="button" class="btn" data-x>Hủy</button><button class="btn pri">Lưu</button></div></form>`);
- $('#cn').focus();$('[data-x]').onclick=closeLayer;
- $$('.emo button').forEach(b=>b.onclick=()=>{ico=b.dataset.e;$$('.emo button').forEach(x=>x.classList.toggle('on',x===b))});
- $('#cg').onclick=()=>{goal=!goal;$('#cg').classList.toggle('on',goal);$('#ct').style.display=goal?'':'none'};
- $('.modal').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim();if(!n)return;const t=goal?parseInt($('#cv').value.replace(/\D/g,''),10)||null:null;
-  if(k){Object.assign(CATS[k],{n,i:ico,t})}else{const id='c'+(++uid);CATS[id]={n,i:ico,c:'#0F766E',bg:'#CCFBF1',so:'#14B8A6',t};PER.oct.spent[id]=0;PER.sep.spent[id]=0;PER.oct.initC[id]=0;PER.sep.initC[id]=0}
+ const X=ic('close'),T=ic('trash');
+ layer(`<form class="modal cat"><div class="mh"><h2>${k?'Sửa danh mục':'Thêm danh mục'}</h2><span class="hacts">${k?`<button type="button" class="hdel" data-del title="Xóa danh mục">${T}</button>`:''}<button type="button" class="hx" data-x title="Đóng">${X}</button></span></div>
+ <div class="nmr"><span class="bd lg" id="pv"></span><label>Tên danh mục<input class="in" id="cn" value="${esc(c.n)}"></label></div>
+ <div class="pk sw">${PAL.map((p,n)=>`<button type="button" data-c="${n}" class="${n===col?'on':''}" style="background:${p[0]}"></button>`).join('')}</div>
+ <div class="pk emo">${EM.map(e=>`<button type="button" data-e="${e}" class="${e===ico?'on':''}">${ic(CI[e])}</button>`).join('')}${EXTRA_EMO.map(e=>`<button type="button" data-e="${e}" class="${e===ico?'on':''}">${e}</button>`).join('')}</div>
+ <label class="amtbox${c.t?'':' empty'}" id="ct"><span>Mức tối đa kỳ này<em> (không bắt buộc)</em></span><input inputmode="numeric" id="cv" value="${c.t?(+c.t).toLocaleString('vi-VN'):''}"></label>
+ <div class="acts"><button class="btn pri" style="flex:1">Lưu</button></div></form>`);
+ const paint=()=>{const p=PAL[col],pv=$('#pv');pv.style.background=p[2];pv.style.color=p[1];pv.innerHTML=catIc({i:ico,m:null})};
+ paint();$('#cn').focus();$('[data-x]').onclick=closeLayer;
+ const dl=$('[data-del]');if(dl)dl.onclick=()=>{closeLayer();document.querySelector(`[data-delcat="${k}"]`)?.click()};
+ $$('.emo button').forEach(b=>b.onclick=()=>{ico=b.dataset.e;$$('.emo button').forEach(x=>x.classList.toggle('on',x===b));paint()});
+ $$('.sw button').forEach(b=>b.onclick=()=>{col=+b.dataset.c;$$('.sw button').forEach(x=>x.classList.toggle('on',x===b));paint()});
+ $('#cv').oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,12);e.target.value=d?(+d).toLocaleString('vi-VN'):'';$('#ct').classList.toggle('empty',!d)};
+ $('.modal').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim();if(!n)return;const t=parseInt($('#cv').value.replace(/\D/g,''),10)||null,p=PAL[col];
+  if(k){Object.assign(CATS[k],{n,i:ico,t,c:p[1],bg:p[2],so:p[0]});if(!t)delete CATS[k].done}else{const id='c'+(++uid);CATS[id]={n,i:ico,c:p[1],bg:p[2],so:p[0],t};PER.oct.spent[id]=0;PER.sep.spent[id]=0;PER.oct.initC[id]=0;PER.sep.initC[id]=0}
   closeLayer();redrawGoals();toast('Đã lưu danh mục')};
 }
 // one click edits a cell (Danh mục opens the picker); Esc goes back to the selected cell.
