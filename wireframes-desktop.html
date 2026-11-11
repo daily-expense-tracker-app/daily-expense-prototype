@@ -5,7 +5,7 @@
      Shown as frames in wireframes.html (section "Desktop"); rules and decisions are in docs/screen-registry.md.
      Live: open #/welcome, #/period, #/periods, #/savings, #/settings or #/login. A frame picks its state with query params after the route:
        tab=exp|inc|goals|stats  pk=oct|sep (sep = past, read-only)  col=1 (sidebar collapsed)  rail=0 (goals panel hidden)
-       draft=1 (new row open)  ins=1 (row inserted between entries)  edit=1 (amount cell in edit)  hover=1 (hover state of the first row and day)
+       draft=1 (new row open)  ins=1 (row inserted between entries)  edit=1 (amount cell in edit)  hover=1 (hover state of the first row and day)  day=2026-10-24 (tab=stats: day detail open on that calendar day)
        dlg=newperiod|cat|ctx|pmenu  auth=up (8.1 sign-up card)  demo=1 (looping cursor demo, sign-in previews only)  theme=teal|sky|lav|peach|lime|ink  -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -640,6 +640,15 @@ table.list{width:100%;border-collapse:collapse}
 .pal li small{margin-left:auto;color:var(--mute)}
 .pal h6{margin:8px 12px 2px;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
 .pop{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px rgba(15,23,42,.18);padding:6px;min-width:240px;animation:pop2 .16s var(--ease) both}
+.daypop{min-width:0;width:260px;padding:8px 8px 6px}
+.daypop h4{margin:0 6px 6px;font-size:12.5px;color:var(--mute);font-weight:700}
+.daypop .dl{max-height:300px;overflow:auto}
+.daypop .dr{display:flex;align-items:center;padding:5px 6px;border-radius:8px;font-size:13px}
+.daypop .dr .bd{margin-right:8px}
+.daypop .dr span:not(.bd){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.daypop .dr.none span:not(.bd){color:var(--mute);font-style:italic}
+.daypop .dr b{margin-left:10px}
+.daypop .dr b.hi{color:var(--exp)}
 .pop button.it{display:flex;align-items:center;width:100%;gap:10px;text-align:left;padding:8px 10px;border-radius:8px;transition:background .12s}
 .pop button.it:hover{background:var(--acc-l)}
 .pop button.it small{margin-left:auto;color:var(--mute)}
@@ -1283,6 +1292,10 @@ document.addEventListener('keydown',e=>{
 });
 /* calendar tooltip (Thống kê) */
 document.addEventListener('mouseover',e=>{const d=e.target.closest('.cal .d.has');if(d)tipShow(e,dmy(d.dataset.day)+' · '+fmt(d.dataset.v));else if(!e.target.closest('.cal'))tipHide()});
+/* day detail (Thống kê calendar): a click on a day with entries opens a read-only list at the mouse; a click anywhere else (the light scrim) closes it */
+function dayPop(day,x,y){tipHide();const rows=P().exp.filter(r=>r.d===day&&(!livingOnly||r.t==='living'||r.t==='none'));if(!rows.length)return;
+ const w=260,h=Math.min(rows.length*32,300)+46,l=layer(`<div class="pop daypop" style="left:${Math.max(8,Math.min(x+10,innerWidth-w-8))}px;top:${Math.max(8,Math.min(y+10,innerHeight-h-8))}px"><h4>${wd(day)} · ${dm(day)}</h4><div class="dl">${rows.map(r=>{const c=CATS[r.t];return `<div class="dr${r.t==='none'?' none':''}"><span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span><span>${esc(r.s||c.n)}</span><b class="${r.a>=LARGE?'hi':''}">−${fmt(r.a)}</b></div>`}).join('')}</div></div>`,true);return l}
+document.addEventListener('click',e=>{const d=e.target.closest('.cal .d.has');if(d)dayPop(d.dataset.day,e.clientX,e.clientY)});
 let tipEl;function tipShow(e,t){if(!tipEl){tipEl=document.createElement('div');tipEl.className='tip';document.body.append(tipEl)}tipEl.textContent=t;tipEl.style.display='';tipEl.style.left=e.clientX+12+'px';tipEl.style.top=e.clientY+14+'px'}
 function tipHide(){tipEl&&(tipEl.style.display='none')}
 document.addEventListener('mousemove',e=>{if(e.target.closest('#sheetwrap'))insTrack(e);else if(S.ins)insHide()});
@@ -1324,6 +1337,7 @@ if(S.route==='welcome'&&Q.get('dlg')==='auth')openAuthDlg(S.auth==='up'?'up':'in
 if(Q.get('hover')==='1'){const tr=$$('tr.row')[2];tr&&insShowAt(tr,'above')}
 if(Q.get('ins')==='1'){const tr=$$('tr.row')[2];startDraftAt({id:+tr.dataset.id,where:'above',d:tr.dataset.d});S.draft.s='Gửi xe';S.draft.a='5';refresh()}
 if(Q.get('draft')==='1'){startDraft(TODAY);S.draft.s='Bún bò';S.draft.a='45';S.focusDraft='a';refresh()}
+if(Q.get('day')){const d=$(`.cal .d[data-day="${Q.get('day')}"]`);if(d){const r=d.getBoundingClientRect();dayPop(d.dataset.day,r.left+r.width*.6,r.top+r.height*.6)}}
 if(Q.get('edit')==='1'){const r=P().exp[P().exp.length-1];S.edit={id:r.id,col:'a'};refresh()}
 const dlg=Q.get('dlg');
 if(dlg==='newperiod')newPeriod();

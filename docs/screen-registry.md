@@ -18,7 +18,7 @@ The index of all screens, kept in step with the 2.0 web app (`daily-expense-ui/d
 | **5.0.** | Period Detail (the first page) | (period name) | Page, bottom bar (Ghi chép · ＋ · Mục tiêu) | `#s5-0m`, `#s5-0p` |
 | 5.1. | Logging | tab Ghi chép | Tab | `#s5-1`, `#s5-1b` |
 | 5.2. | Goals | tab Mục tiêu | Tab | `#s5-2`, `#s5-2b`, `#s5-2c` |
-| 5.3. | Statistics | Thống kê | Page (opened from the 5.0 summary card) | `#s5-3`, `#s5-3c`, `#s5-3b` |
+| 5.3. | Statistics | Thống kê | Page (opened from the 5.0 summary card) | `#s5-3`, `#s5-3c`, `#s5-3b`, `#s5-3t` (day detail, planned) |
 | 5.4. | Add / Edit Expense | Thêm / Sửa khoản chi | Sheet | `#s5-4`, `#s5-4d` (date picker, planned) |
 | 5.5. | Add Untracked Expense | Thêm khoản chi (Không DM) | Variant of 5.4 | `#s5-5` |
 | 5.6. | Add / Edit Category | Thêm / Sửa danh mục (switch Đặt làm mục tiêu) | Sheet | `#s5-6`, `#s5-6b`, `#s5-6c`, `#s5-6d` |
@@ -55,6 +55,7 @@ Live embeds of `wireframes-desktop.html` (1440 × 900 shown at 0.77); the state 
 | 5.9 Thu nhập tab | `#d5-9` | `period?tab=inc` |
 | 5.2 Mục tiêu tab | `#d5-2` | `period?tab=goals` |
 | 5.3 Thống kê tab | `#d5-3` | `period?tab=stats` |
+| 5.3 day detail (planned) | `#d5-3d` | `period?tab=stats&day=2026-10-24` |
 | 5.6 as a dialog | `#d5-6` | `period?tab=goals&dlg=cat` |
 | 2.0 + 4.0 Periods | `#d4-0` | `periods` |
 | 4.1 as a dialog | `#d4-1` | `periods?dlg=newperiod` |
@@ -75,6 +76,12 @@ Live embeds of `wireframes-desktop.html` (1440 × 900 shown at 0.77); the state 
 **UI baseline:** commit `a17cf29` of `daily-expense-ui` (09/11/2026). See what the UI changed since: `git log --oneline a17cf29..HEAD -- src docs/screens.md` in the UI repo. The `sync-wireframe` skill updates this line and the header of `wireframes.html`.
 
 Planned changes, one line each:
+- **5.3 Statistics: day detail on the calendar** (user feedback, 12/11/2026; frames `#s5-3t` phone, `#d5-3d` desktop; the `day=` query param of `wireframes-desktop.html` opens it for a frame). Clicking / tapping a calendar day that has entries shows that day's spending, read-only.
+  - **Content (user):** only the category icon, the item name and the amount per entry; no total, no edit, no tap on a row. Entries in the order they were logged (as on 5.1). An entry without a category shows "Không nguồn gốc" (name empty → the category name). Title = the day, e.g. "Thứ 2 · 26/10". Amount in red from the 6.0 "Tô màu khoản chi lớn từ" value (same rule as 5.1). Days without entries do nothing on click.
+  - **Desktop (user):** a small box at the mouse position (10px right / below the click, kept inside the window, width 260, max-height 300 then scrolls); a click anywhere else closes it and does nothing else (no second day opens on that click). Replaces nothing: the hover tooltip (date · total) stays and is hidden while the box is open.
+  - **Phone (user: "a pop up with a close button"):** I drew it as a bottom sheet (the app's existing sheet, ✕ top right, also closes by tapping the dimmed page or swiping down) instead of a centred dialog, because 5.4–5.7 already use sheets for the same kind of popup (assumption, not confirmed).
+  - **Chỉ tính sinh hoạt switch (assumption):** when on, the list only shows Sinh hoạt and Không nguồn gốc entries, so the rows add up to the number on the calendar day.
+  - **Sample data:** the wireframe only has entries for 22–26/10 (`docs/sample-data.md`), so only those days open the box in `wireframes-desktop.html`; the real app has them for every day.
 - **Desktop layout (≥ 1024px, mouse)** → built in the UI by P25–P31 (open decisions: ui-change-plan.md, "Open for the user"); kept as the record of the desktop rules (`wireframes-desktop.html`, frames `#d4-0` … `#d8-0` listed above; design made 07/11/2026 in a temp mockup with the user, promoted here). A responsive layout of the same app, NOT a separate UI: same routes, store, domain save functions, i18n texts, themes, Material icons (`Icon.tsx` paths) and palette; desktop-only code only lays out and calls the existing save functions. Rules, each decided by the user (07/11/2026; where a point was my recommendation, the user accepted it):
   - **When (recommendation accepted):** `(min-width: 1024px) and (pointer: fine)`; below it, and on touch devices of any size, the phone layout. Inside desktop, the goals panel is hidden below about 1100px width (mockup value).
   - **Shell:** no header bar (user: vertical space is scarce on desktop, avoid scrolling). Sidebar: app icon + name (click → the active period's 5.0), Ghi chép (→ 4.0), Tiết kiệm, Cài đặt, section "Kỳ": the 6 most recent periods as rows of ONE size on a thin vertical timeline (user, 07/11/2026: the big gradient card for the open period and the tiny rows below it looked unbalanced). Each row: a dot on the line, the name (13.5px, semi-bold, ellipsis if long) and below it the dates in small muted text ("01/09 – 30/09"; the open period shows "01/10 – nay"). The open period is the top row: a filled theme dot that pulses and its dates in the theme colour; the others have a hollow grey dot. The period on screen has a tinted background and theme-coloured name; hover tints the row, nudges it right and turns the dot theme-coloured. Then "Xem tất cả (n)" → 4.0; the user and sign-out, and under them a dedicated "Thu gọn" row (icon |‹ and text, like GitLab's "Collapse sidebar"; user, 07/11/2026: the arrow next to the app icon jumped under it when collapsed). Collapsed, the row keeps its place at the bottom, shows only the icon flipped to |› with the tooltip "Mở rộng". No savings fund in the sidebar (user: duplicate). No search box in the sidebar (user removed it). Collapsed sidebar: icons only; the list is replaced by one theme tile with a calendar icon and a small pulsing dot for the open period (user: period names and ranges are free, so a shortened name such as "10" does not work). `/menu` (2.0) is not used on desktop: its content is the sidebar and 4.0.
