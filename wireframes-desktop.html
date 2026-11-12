@@ -122,6 +122,8 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;background:#fff;border:1px s
 #page.fit{overflow:hidden;display:flex;flex-direction:column;padding-bottom:16px}
 .wrap{max-width:1480px;margin:auto;width:100%}
 #page.fit .wrap{max-width:none;flex:1;min-height:0;display:flex;flex-direction:column}
+/* list pages (4.0, 7.0): the last card reaches the bottom of the window, however few rows it has */
+/* cards are as tall as their content (user, 12/11/2026); the page background still fills the window */
 h1{font-size:24px;margin:0}
 .btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;transition:transform .15s,box-shadow .15s,border-color .15s,color .15s,background .15s;white-space:nowrap}
 .btn:hover{border-color:var(--acc);color:var(--acc-d);transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,42,.08)}
@@ -132,7 +134,8 @@ h1{font-size:24px;margin:0}
 .btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
 .btn.ico{padding:6px}
 .btn.on{background:var(--acc-l);border-color:var(--acc);color:var(--acc-d)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(15,23,42,.03);transition:box-shadow .2s,transform .2s var(--ease)}
+/* a clearer card edge than --line: the page is tinted by the theme and a tinted row at the edge (Tổng) must not melt into it (user, 12/11/2026) */
+.card{background:var(--card);border:1px solid #c2cdda;border-radius:var(--r);box-shadow:0 2px 6px rgba(15,23,42,.07);transition:box-shadow .2s,transform .2s var(--ease)}
 .card.p{padding:14px 16px}
 .card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
 .card h3 .btn{margin-left:auto}
@@ -151,7 +154,7 @@ h1{font-size:24px;margin:0}
 .tab.dis{opacity:.4;pointer-events:none}
 .tab .n{background:var(--acc-l);color:var(--acc-d);border-radius:99px;font-size:11px;padding:1px 7px}
 .ink{position:absolute;bottom:-1px;height:3px;border-radius:3px;background:var(--acc);transition:left .3s var(--ease),width .3s var(--ease)}
-.strip{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px;flex:none}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-bottom:10px;flex:none}.strip .s3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;min-width:0}
 .sc{padding:7px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px;transition:transform .2s var(--ease),box-shadow .2s}
 .sc:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.08)}
 .sc small{color:var(--mute);font-weight:600}
@@ -161,19 +164,21 @@ h1{font-size:24px;margin:0}
 .sc.main b{font-size:24px}
 .neg{color:var(--exp)}.pos{color:var(--inc)}
 #tabbody{flex:1;min-height:0;display:flex;flex-direction:column}
-#tabbody>*{flex:1;min-height:0}
+#tabbody>*{flex:1;min-height:0}#tabbody>.pp{flex:0 1 auto}
 .sbody{overflow:auto;padding:2px 4px 14px 2px}
-.pp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:stretch;transition:grid-template-columns .32s var(--ease),gap .32s var(--ease)}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);gap:14px;align-items:start;transition:grid-template-columns .32s var(--ease),gap .32s var(--ease)}
 .pp.nr{grid-template-columns:minmax(0,1fr) 0px;gap:0}
 
 /* sheet */
-#sheetcard{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#sheetcard{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
 .tool{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);flex:none}
 .find{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff;color:var(--mute);transition:border-color .15s,box-shadow .15s}
 .find input{border:0;outline:0;width:130px;background:none}
 .find:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-l)}
 .chips{display:flex;gap:6px;overflow:auto;flex:1;min-width:0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+/* category filter (5.1 desktop): one field that opens the list, so many categories never overflow the toolbar */
+.fsel{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;font-weight:600;white-space:nowrap;min-width:190px;transition:border-color .15s}.fsel:hover,.fsel.on{border-color:var(--acc)}.fsel .bd{width:22px;height:22px;margin:0}.fsel .dd{margin-left:auto;display:flex;color:var(--mute)}.fpick{min-width:240px;max-height:360px}.fpick .it small{margin-left:auto}.fpick .it .ck{margin-left:8px}.fpick .bd.all{background:#f1f5f9;color:var(--mute)}
 .fchip{padding:3px 10px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:600;background:#fff;white-space:nowrap;transition:transform .15s,border-color .15s,background .15s,color .15s}
 .fchip:hover{border-color:var(--acc);transform:translateY(-1px)}
 .fchip.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -271,15 +276,18 @@ tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
 .picker .it .bd{margin:0}
 .picker .it.on{background:var(--acc-l)}
 .picker .it .ck{margin-left:auto;color:var(--acc-d)}
-.sheet tfoot td{position:sticky;bottom:0;z-index:3;background:#f8fafc;border-top:1px solid var(--line);border-bottom:0;height:38px;font-size:14px}
-.sheet tfoot .tl{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+/* Tổng: a summary line, not another entry (user, 12/11/2026) */
+.sheet tfoot td{position:sticky;bottom:0;z-index:3;background:color-mix(in srgb,var(--acc) 9%,#fff);border-top:0;border-right-color:transparent;border-bottom:0;height:46px;font-size:14px}
+.sheet tfoot .tl{color:var(--ink);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px}.sheet tfoot td b{font-size:17px;font-weight:800}
+/* the last day before Tổng ends with a plain grid line; the tinted Tổng row sets it apart */
+.sheet tbody tr:last-child td,.sheet tbody tr:has(>td.day):not(:has(~tr>td.day))>td.day{border-bottom:1px solid var(--grid)}
 .empty{padding:50px;text-align:center;color:var(--mute)}
 .demo-hover .sheet tr.last td:not(.day){background:color-mix(in srgb,var(--acc) 6%,#fff)}
 .demo-hover .sheet tr.last .rowx{opacity:1;transform:translateY(-50%)}
 .demo-hover .sheet tr.last td.day .dt{display:none}
 
 /* rail */
-.rail{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;overflow:hidden;transition:opacity .22s}
+.rail{display:flex;flex-direction:column;gap:10px;min-height:0;max-height:100%;min-width:0;overflow:hidden;transition:opacity .22s}
 .pp.nr .rail{opacity:0;pointer-events:none}
 .lv .row,.gl .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
 .lbar,.gbar{height:9px;border-radius:99px;background:#e9eef3;overflow:hidden;display:flex;margin:6px 0 4px}
@@ -302,7 +310,7 @@ tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
 .gitem .row>.gchk{margin-top:3px}
 .card.lv .lbar+.mute{margin-top:8px}
 .over{color:var(--exp)}
-.addcat{flex:1;min-height:40px;margin-top:6px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;transition:.18s var(--ease)}
+.addcat{flex:none;min-height:40px;margin-top:6px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;transition:.18s var(--ease)}
 .addcat:hover{border-color:var(--acc);color:var(--acc-d);background:var(--acc-l)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
 .cal .h{font-size:11px;color:var(--mute);font-weight:700}
@@ -492,7 +500,18 @@ table.list{width:100%;border-collapse:collapse}
 /* savings */
 .wtag{display:inline-flex;align-items:center;gap:8px;font-weight:600}.wtag i{width:24px;height:24px;border-radius:8px;display:grid;place-items:center}
 .wlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.wlist>div{display:flex;justify-content:space-between;align-items:center}
-.wrow{padding:4px 6px;margin:0 -6px;border-radius:9px;cursor:pointer}.wrow:hover{background:color-mix(in srgb,var(--acc) 6%,#fff)}
+.wtab tr[data-wal]{cursor:pointer}.wtab tr[data-wal]:hover .gedit{opacity:1}/* Quỹ chung, the main wallet: an amber-tinted row with an accent edge and a bolder name */
+.wtab tr[data-wal="main"]>td{background:#fffbeb}.wtab tr[data-wal="main"]>td:first-child{box-shadow:inset 3px 0 0 #f59e0b}.wtab tr[data-wal="main"] .wtag{font-weight:800}.wtab tr[data-wal="main"] .wtag i{box-shadow:0 0 0 1.5px #f59e0b66}
+.wtab{table-layout:fixed}
+/* the table's outer cells use the card padding (16px), so its first and last columns line up with the total card above */
+.wtab tr>*:first-child{padding-left:16px}.wtab tr>*:last-child{padding-right:16px}
+.wgl{display:flex;align-items:center;gap:14px}.wgl .wgb{flex:1;height:8px;border-radius:9px;background:#e9eef3;overflow:hidden}.wgl .wgb i{display:block;height:100%;border-radius:9px}.wgl .pc{width:40px;text-align:right;font-size:13px}.wgl .ga{width:72px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.wcell{display:flex;align-items:center;white-space:nowrap}.wcell .wtog{margin-right:8px}.wcell .gedit{margin-left:6px;vertical-align:0}.wtog{display:inline-flex;vertical-align:middle;margin-right:6px;color:var(--mute);transition:transform .25s var(--ease)}.wtab tr.open .wtog{transform:rotate(90deg)}
+/* a wallet's history slides open under its row */
+.wtab tr.whist>td{padding:0!important;border:0!important;background:#f8fafc}.wh{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}.wh>div{overflow:hidden;min-height:0}.whist.open .wh{grid-template-rows:1fr}.wh table{margin:2px 0 8px;width:100%}.wh tr>td:first-child{padding-left:48px}.wtab .na{width:130px}.wtab .gc,.wh tr>td:nth-child(5){padding-left:40px}.wgl .wgb{min-width:56px}
+@media (max-width:1199px){.wtab .na{width:110px}.wtab .gc,.wh tr>td:nth-child(5){padding-left:20px}.wgl{gap:10px}.wgl .pc{width:34px}}.wh table{table-layout:fixed}.wh td{font-size:13px}.wh .hd8{display:inline-block;width:110px;color:var(--mute)}
+/* 7.0 total across the width: the total, then Hiện có and Tiết kiệm with their share, the bar under all three */
+.tot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px 28px;align-items:end}.tot h1{font-size:34px;margin:2px 0 0}.tot .wb{grid-column:1/-1;margin-top:4px}.tot .tp{display:flex;gap:10px;align-items:flex-start;padding-left:18px;border-left:1px solid var(--line)}.tot .tp .sw{width:12px;height:12px;border-radius:4px;flex:none}.tot .tp .lg{display:flex;align-items:center;gap:7px}.tot .tp div{display:flex;flex-direction:column;gap:2px}.tot .tp b{font-size:22px;font-weight:800}
 .stats{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .stats div{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px}
 .stats .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--acc-l);color:var(--acc-d)}
@@ -677,7 +696,7 @@ table.list{width:100%;border-collapse:collapse}
 .toast button{color:var(--g1);font-weight:700}
 .kr{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
 @media(max-width:1100px){.pp{grid-template-columns:1fr}.rail{display:none}.st{grid-template-columns:1fr}}
-@media(max-width:900px){.strip{grid-template-columns:1fr 1fr}.set{grid-template-columns:1fr}.snav{display:none}.auth{grid-template-columns:1fr}.hero{display:none}}
+@media(max-width:900px){.strip{grid-template-columns:3fr 1fr}.strip .s3{grid-template-columns:1fr 1fr 1fr}.set{grid-template-columns:1fr}.snav{display:none}.auth{grid-template-columns:1fr}.hero{display:none}}
 </style>
 </head>
 <body>
@@ -763,7 +782,7 @@ const CATS={
  fun:{n:'Giải trí',i:'🎬',c:'#0E7490',bg:'#CFFAFE',so:'#06B6D4'},
  none:{n:'Không nguồn gốc',i:'?',c:'#475569',bg:'#F1F5F9',so:'#64748B'}
 };
-const WAL={main:{n:'Quỹ chung',c:'#B45309',bg:'#FEF3C7'},car:{n:'Mua xe',c:'#1D4ED8',bg:'#DBEAFE'}};
+const WAL={main:{n:'Quỹ chung',c:'#B45309',bg:'#FEF3C7'},car:{n:'Mua xe',c:'#1D4ED8',bg:'#DBEAFE',g:10000},trip:{n:'Du lịch',c:'#0F766E',bg:'#CCFBF1',g:5000}};
 const walBal=w=>S.sav.filter(r=>r.w===w).reduce((a,r)=>a+(r.t==='wd'?-r.a:r.a),0);
 const walTag=w=>`<span class="wtag"><i style="background:${WAL[w].bg};color:${WAL[w].c}">${ic('pig','sm')}</i>${WAL[w].n}</span>`;
 const INC={inc:{n:'Thu nhập',i:'↓',m:'in',c:'#16a34a',bg:'#dcfce7',s:1},dep:{n:'Gửi tiết kiệm',i:'⇥',m:'pig',c:'#b45309',bg:'#fef3c7',s:-1},wd:{n:'Rút tiết kiệm',i:'⇤',m:'bank',c:'#2563eb',bg:'#dbeafe',s:1}};
@@ -937,7 +956,7 @@ function fitShots(){$$('.vp').forEach(v=>v.style.setProperty('--k',v.clientWidth
 /* ---------- 2.0 + 4.0 ---------- */
 function periodsPage(){
  const ys=[...new Set(S.periods.map(p=>p.y))].sort().reverse();let n=0;
- return `<div class="wrap pg"><div style="display:flex;align-items:center;gap:8px"><h1>Xin chào, <span id="nm" style="cursor:text;border-bottom:1px dashed var(--mute)">${esc(S.name)}</span></h1><button class="btn sm ico" data-act="rename" title="Đổi tên">${ic('pen','sm')}</button><button class="btn pri" style="margin-left:auto" data-act="newperiod">${ic('add')}Tạo kỳ mới</button></div>
+ return `<div class="wrap pg fill"><div style="display:flex;align-items:center;gap:8px"><h1>Xin chào, <span id="nm" style="cursor:text;border-bottom:1px dashed var(--mute)">${esc(S.name)}</span></h1><button class="btn sm ico" data-act="rename" title="Đổi tên">${ic('pen','sm')}</button><button class="btn pri" style="margin-left:auto" data-act="newperiod">${ic('add')}Tạo kỳ mới</button></div>
  <div style="height:14px"></div>
  <div class="card" style="overflow:hidden"><table class="list" style="table-layout:fixed"><colgroup><col><col style="width:210px"><col style="width:110px"><col style="width:110px"><col style="width:80px"><col style="width:290px"></colgroup><thead><tr><th>Kỳ</th><th>Thời gian</th><th class="r">Thu</th><th class="r">Chi</th><th class="r">Khoản</th><th></th></tr></thead><tbody>
  ${ys.map(y=>`<tr class="yr" data-year="${y}"><td colspan="6" class="year${S.shut[y]?' shut':''}">${ic('expand')}${y}</td></tr>${S.periods.filter(p=>p.y===y).map(p=>{const i=S.periods.indexOf(p);return `<tr class="p" style="--i:${n++}" data-i="${i}" data-y="${y}"${S.shut[y]?' hidden':''}><td><b>${esc(p.n)}</b> ${p.open?'<span class="chip">Đang mở</span>':''}</td><td class="mute">${p.r}</td><td class="r pos">+${fmt(p.thu)}</td><td class="r neg">−${fmt(p.chi)}</td><td class="r mute">${p.k}</td>
@@ -966,7 +985,7 @@ function periodPage(){
  <div class="strip" id="strip">${stripHTML()}</div><div id="tabbody">${tabBody()}</div></div>`;
 }
 function stripHTML(){const p=P(),d=delta(),thu=p.thu+incNet(),chi=p.chi+d,so=p.so-d+incNet();
- return `<div class="sc main"><small>Còn lại</small><b>${fmt(so-p.res)}</b></div><div class="sc"><small>Thu</small><b class="pos">+${fmt(thu)}</b></div><div class="sc"><small>Chi</small><b class="neg">−${fmt(chi)}</b></div><div class="sc"><small>Số dư</small><b>${fmt(so)}</b></div>`}
+ return `<div class="s3"><div class="sc main"><small>Còn lại</small><b>${fmt(so-p.res)}</b></div><div class="sc"><small>Thu</small><b class="pos">+${fmt(thu)}</b></div><div class="sc"><small>Chi</small><b class="neg">−${fmt(chi)}</b></div></div><div class="sc"><small>Số dư</small><b>${fmt(so)}</b></div>`}
 function tabBody(){
  if(S.tab==='goals')return `<div class="sbody">${goalsTab()}</div>`;
  if(S.tab==='stats')return `<div class="sbody">${statsTab()}</div>`;
@@ -975,7 +994,7 @@ function tabBody(){
 function toolbar(){
  const used=[...new Set(rows().map(r=>r.t))],T=S.tab==='inc'?INC:CATS;
  return `<div class="tool"><label class="find"><input id="q" placeholder="Lọc mô tả…" value="${esc(S.q)}"></label>
- <div class="chips"><button class="fchip${S.fc?'':' on'}" data-fc="">Tất cả</button>${used.map(c=>`<button class="fchip${S.fc===c?' on':''}" data-fc="${c}">${T[c].n}</button>`).join('')}</div>
+ <button class="fsel${S.fc?' on':''}" data-act="fcat">${S.fc&&T[S.fc]?`<span class="bd" style="background:${T[S.fc].bg};color:${T[S.fc].c}">${catIc(T[S.fc])}</span>${T[S.fc].n}`:`<span class="mute">${S.tab==='inc'?'Tất cả loại':'Tất cả danh mục'}</span>`}<span class="dd">${ic('drop','sm')}</span></button><span style="flex:1"></span>
  ${P().open?`<button class="btn pri sm" data-act="new">${ic('add','sm')}Thêm ${S.tab==='inc'?'khoản thu':'khoản chi'}</button>`:''}
  <button class="btn sm ico${S.rail?' on':''}" id="railbtn" data-act="rail" title="Ẩn / hiện mục tiêu">${ic('target')}</button></div>`;
 }
@@ -1118,15 +1137,22 @@ function statsTab(){
 
 /* ---------- 7.0 savings ---------- */
 function savingsPage(){
- const f=fundNow(),inn=S.sav.filter(r=>r.t==='dep').reduce((a,r)=>a+r.a,0),out=S.sav.filter(r=>r.t==='wd').reduce((a,r)=>a+r.a,0),so=PER.oct.so,tot=f+so;
- const tr=S.sav.filter(r=>r.t!=='base').slice().reverse(),base=S.sav.find(r=>r.t==='base');
- return `<div class="wrap pg"><div class="kpis" style="grid-template-columns:1.4fr 1fr 1.2fr">
- <div class="card p"><small class="mute">Tổng tài sản</small><h1 style="font-size:32px">${fmt(tot)}</h1><div class="wb"><i style="width:${so/tot*100}%;background:var(--acc)"></i><i style="flex:1;background:var(--amber)"></i></div><div class="sumlg"><div><span class="mute"><i style="background:var(--acc)"></i>Hiện có</span><b>${fmt(so)}</b></div><div><span class="mute"><i style="background:var(--amber)"></i>Tiết kiệm</span><b>${fmt(f)}</b></div></div></div>
- <div class="card p" style="cursor:pointer" data-go="period"><small class="mute">Kỳ đang theo dõi</small><h1 style="font-size:20px">Tháng 10/2026</h1><div class="mute">Số dư <b>${fmt(so)}</b></div></div>
- <div class="card p"><small class="mute">Ví tiết kiệm · ${fmt(f)}</small><div class="wlist">${Object.keys(WAL).map(w=>`<div class="wrow" title="Sửa ví">${walTag(w)}<b>${fmt(walBal(w))}</b></div>`).join('')}</div><button class="addcat" style="margin-top:6px">${ic('add')}&nbsp;Ví mới</button></div></div>
- <div class="card" style="overflow:hidden"><table class="list"><thead><tr><th style="width:130px">Ngày</th><th>Kỳ</th><th style="width:200px">Ví</th><th style="width:150px">Loại</th><th class="r" style="width:150px">Số tiền</th></tr></thead><tbody>
- ${tr.map((r,i)=>`<tr class="p" style="--i:${i}" data-svp="${r.per}"><td>${dmy(r.d)}</td><td>${esc(r.per)}</td><td>${walTag(r.w)}</td><td><span class="chip${r.t==='wd'?' grey':''}">${r.t==='wd'?'Rút ra':'Gửi vào'}</span></td><td class="r"><b class="${r.t==='wd'?'neg':'pos'}">${r.t==='wd'?'−':'+'}${fmt(r.a)}</b></td></tr>`).join('')}
- ${S.sav.filter(r=>r.t==='base').map(b=>`<tr><td>—</td><td class="mute">Số dư ban đầu</td><td>${walTag(b.w)}</td><td></td><td class="r"><span class="tgt" data-base>+${fmt(b.a)}</span></td></tr>`).join('')}</tbody></table></div></div>`;
+ // 7.0: the total (Hiện có + Tiết kiệm) across the width, then one row per wallet; a click slides that wallet's history open under its row (7.4 on the phone)
+ const f=fundNow(),so=PER.oct.so,tot=f+so,ow=S.openWal===undefined?(Q.get('w')||null):S.openWal,W=Object.keys(WAL);
+ const sum=(w,t)=>S.sav.filter(r=>r.w===w&&r.t===t).reduce((a,r)=>a+r.a,0);
+ const io=(v,sg,c)=>v?`<b class="${c}" style="font-weight:600">${sg}${fmt(v)}</b>`:'<span class="mute">0</span>';
+ const pc=v=>tot>0?Math.round(v/tot*100)+'%':'';
+ const goal=w=>{const g=WAL[w].g,b=walBal(w);if(!g)return '';const p=Math.max(0,Math.min(100,Math.floor(b/g*100)));return `<div class="wgl"><span class="wgb"><i style="width:${p}%;background:${b>=g?'var(--inc)':WAL[w].c}"></i></span><span class="pc mute">${p}%</span><b class="ga">${fmt(g)}</b></div>`};
+ // history rows use the wallet table's columns: date and period, then the amount under Gửi vào or Rút ra; the base under Số dư
+ const hist=w=>{const tr=S.sav.filter(r=>r.w===w&&r.t!=='base').slice().reverse(),b=S.sav.find(r=>r.w===w&&r.t==='base');
+  return `<tr class="whist${ow===w?' open':''}" data-whist="${w}"><td colspan="5"><div class="wh"><div><table class="list"><colgroup><col style="width:26%"><col class="na"><col class="na"><col class="na"><col></colgroup><tbody>${tr.map(r=>`<tr class="p" data-svp="${r.per}"><td><span class="hd8">${dmy(r.d)}</span>${esc(r.per)}</td><td class="r">${r.t==='dep'?`<b class="pos" style="font-weight:600">+${fmt(r.a)}</b>`:'<span class="mute">—</span>'}</td><td class="r">${r.t==='wd'?`<b class="neg" style="font-weight:600">−${fmt(r.a)}</b>`:'<span class="mute">—</span>'}</td><td></td><td></td></tr>`).join('')}${b?`<tr><td><span class="hd8">—</span><span class="mute">Số dư ban đầu</span></td><td class="r"><span class="mute">—</span></td><td class="r"><span class="mute">—</span></td><td class="r"><span class="tgt" data-base>${fmt(b.a)}</span></td><td></td></tr>`:''}${!tr.length&&!b?'<tr><td class="mute" colspan="5">Chưa có giao dịch</td></tr>':''}</tbody></table></div></div></td></tr>`};
+ return `<div class="wrap pg fill"><div class="card p tot"><div class="tl"><small class="mute">Tổng tài sản</small><h1>${fmt(tot)}</h1></div>
+ <div class="tp"><div><small class="mute lg"><span class="sw" style="background:var(--acc)"></span>Hiện có</small><b>${fmt(so)}</b><small class="mute">${pc(so)} · Số dư Tháng 10/2026</small></div></div>
+ <div class="tp"><div><small class="mute lg"><span class="sw" style="background:var(--amber)"></span>Tiết kiệm</small><b>${fmt(f)}</b><small class="mute">${pc(f)} · ${W.length} ví</small></div></div>
+ <div class="wb"><i style="width:${so/tot*100}%;background:var(--acc)"></i><i style="flex:1;background:var(--amber)"></i></div></div>
+ <div class="card" style="overflow:hidden;margin-top:16px"><table class="list wtab"><thead><tr><th style="width:26%">Ví tiết kiệm</th><th class="r na">Gửi vào</th><th class="r na">Rút ra</th><th class="r na">Số dư</th><th class="gc">Mục tiêu</th></tr></thead><tbody>
+ ${W.map(w=>`<tr class="p${ow===w?' open':''}" data-wal="${w}"><td><div class="wcell"><span class="wtog">${ic('chev','sm')}</span>${walTag(w)}${w!=='main'?`<button class="gedit" data-editwal="${w}" aria-label="Sửa ví">${ic('pen','sm')}</button>`:''}</div></td><td class="r">${io(sum(w,'dep'),'+','pos')}</td><td class="r">${io(sum(w,'wd'),'−','neg')}</td><td class="r"><b>${fmt(walBal(w))}</b></td><td class="gc">${goal(w)}</td></tr>${hist(w)}`).join('')}
+ <tr><td colspan="5"><button class="addcat" style="width:auto;padding:6px 12px">${ic('add')}&nbsp;Ví mới</button></td></tr></tbody></table></div></div>`;
 }
 /* ---------- 6.0 settings ---------- */
 function settingsPage(){
@@ -1191,7 +1217,9 @@ document.addEventListener('click',e=>{
  if(el=t.closest('[data-mth]')){applyTheme(el.dataset.mth);$$('[data-mth]').forEach(b=>b.classList.toggle('on',b===el));$$('.vp iframe').forEach(f=>f.src=f.src.replace(/theme=\w+/,'theme='+S.theme));return}
  if(el=t.closest('[data-tab]')){const k=el.dataset.tab,dir=Math.sign(TABS.indexOf(k)-TABS.indexOf(S.tab))||1;if(k===S.tab)return;S.tab=k;S.draft=null;S.edit=null;S.q='';S.fc=null;
   $$('.tab').forEach(b=>b.classList.toggle('on',b===el));moveInk();const tb=$('#tabbody');tb.innerHTML=tabBody();tb.style.setProperty('--dir',dir);tb.classList.remove('tin');void tb.offsetWidth;tb.classList.add('tin');mountPeriod();return}
- if(el=t.closest('[data-fc]')){S.fc=el.dataset.fc||null;$$('.fchip').forEach(b=>b.classList.toggle('on',(b.dataset.fc||null)===S.fc));refresh();return}
+ if(el=t.closest('[data-fc]')){S.fc=el.dataset.fc||null;closeLayer();const tb=$('.tool');if(tb){const n=document.createElement('div');n.innerHTML=toolbar();tb.replaceWith(n.firstElementChild)}refresh();return}
+ // the list: Tất cả, then the categories used in this period with their entry count, a check on the current one
+ if(el=t.closest('[data-act="fcat"]')){const T=S.tab==='inc'?INC:CATS,cnt={};rows().forEach(r=>cnt[r.t]=(cnt[r.t]||0)+1);const used=Object.keys(T).filter(k=>cnt[k]);pop(el,`<div class="picker fpick"><div class="pl"><button class="it" data-fc=""><span class="bd all">${ic('grid','sm')}</span>${S.tab==='inc'?'Tất cả loại':'Tất cả danh mục'}<small class="mute">${rows().length}</small>${S.fc?'':ic('check','sm ck')}</button>${used.map(k=>`<button class="it" data-fc="${k}"><span class="bd" style="background:${T[k].bg};color:${T[k].c}">${catIc(T[k])}</span>${T[k].n}<small class="mute">${cnt[k]}</small>${S.fc===k?ic('check','sm ck'):''}</button>`).join('')}</div></div>`);return}
  if(el=t.closest('[data-year]')){const y=el.dataset.year,sh=S.shut[y]=!S.shut[y];$('td.year',el).classList.toggle('shut',sh);$$(`tr.p[data-y="${y}"]`).forEach((r,i)=>{r.hidden=sh;if(!sh){r.style.setProperty('--i',i);r.style.animation='none';void r.offsetWidth;r.style.animation=''}});return}
  if(el=t.closest('[data-open]')){openPeriod(+el.dataset.open);return}
  if(el=t.closest('[data-edp]')){e.stopPropagation();newPeriod(+el.dataset.edp);return}
@@ -1209,6 +1237,8 @@ document.addEventListener('click',e=>{
  if(el=t.closest('[data-del]')){delRow(el.dataset.del);return}
 
  if(el=t.closest('[data-add]')){startDraft(el.dataset.add);return}
+ if(t.closest('[data-editwal]'))return; // 7.2 as a dialog: not drawn here
+ if(el=t.closest('[data-wal]')){const w=el.dataset.wal,open=!el.classList.contains('open');S.openWal=open?w:null;$$('.wtab tr[data-wal],.wtab tr.whist').forEach(x=>x.classList.toggle('open',open&&(x.dataset.wal===w||x.dataset.whist===w)));return}
  if(el=t.closest('[data-jump]')){$('#'+el.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'});return}
  if(el=t.closest('[data-theme]')){applyTheme(el.dataset.theme);const y=$('#page').scrollTop;render();$('#page').scrollTop=y;return}
  if(el=t.closest('[data-togdone]')){const c=CATS[el.dataset.togdone];c.done=!c.done;const sb=$('#tabbody .sbody');if(sb)sb.innerHTML=goalsTab();const rl=$('#rail');if(rl)rl.innerHTML=railHTML();return}
