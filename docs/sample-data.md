@@ -38,6 +38,8 @@ Creating "Tháng 11/2026" (start 01/11/2026) with "Tháng 10/2026" selected carr
 - **Incomes:** Thứ 3 · 01/09 "Còn lại từ tháng trước" +1.250 · Thứ 7 · 05/09 "Lương tháng 8" +21.750 · Thứ 7 · 05/09 "Gửi tiết kiệm" −3.000 (added after the salary, so listed first). Net Thu = 20.000.
 
 ## Savings (7.0, D50)
+**Wallets draft (12/11/2026, planned):** the same transfers split over two wallets: **Quỹ chung** (default, amber) = base 1.000 + 4.000 (05/07) − 2.000 (14/08) = **3.000**; **Mua xe** (user wallet, blue) = 3.000 (05/10/2026, Tháng 10/2026) = **3.000**. Total savings 6.000 and Tổng tài sản 16.500 are unchanged. 5.10 (Gửi vào, 05/10) puts 3.000 into Mua xe, which held 0 before; 5.10 (Rút ra) asks 8.000 from Quỹ chung (3.000) and shows the error. 7.3 deletes Mua xe: 1 transfer (3.000) moves to Quỹ chung.
+
 | Date | Period | Direction | Amount | Fund after |
 |---|---|---|---|---|
 | — | (none) | Số dư ban đầu (D52) | 1.000 | 1.000 |

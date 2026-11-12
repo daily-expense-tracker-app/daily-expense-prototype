@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <!-- Desktop layout (>= 1024px) of the Sổ chi tiêu web app: a responsive layout of the same app, not a separate UI.
-     Shown as frames in wireframes.html (section "Desktop"); rules and decisions are in docs/screen-registry.md.
+     Shown as frames at the end of each page of wireframes/ (the "Desktop" part); rules and decisions are in docs/screen-registry.md.
      Live: open #/welcome, #/period, #/periods, #/savings, #/settings or #/login. A frame picks its state with query params after the route:
        tab=exp|inc|goals|stats  pk=oct|sep (sep = past, read-only)  col=1 (sidebar collapsed)  rail=0 (goals panel hidden)
        draft=1 (new row open)  ins=1 (row inserted between entries)  edit=1 (amount cell in edit)  hover=1 (hover state of the first row and day)  day=2026-10-24 (tab=stats: day detail open on that calendar day)
@@ -490,6 +490,9 @@ table.list{width:100%;border-collapse:collapse}
 .tt.on{color:var(--ink);font-weight:700}
 .tt.on .sd{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sw2)}
 /* savings */
+.wtag{display:inline-flex;align-items:center;gap:8px;font-weight:600}.wtag i{width:24px;height:24px;border-radius:8px;display:grid;place-items:center}
+.wlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.wlist>div{display:flex;justify-content:space-between;align-items:center}
+.wrow{padding:4px 6px;margin:0 -6px;border-radius:9px;cursor:pointer}.wrow:hover{background:color-mix(in srgb,var(--acc) 6%,#fff)}
 .stats{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .stats div{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px}
 .stats .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--acc-l);color:var(--acc-d)}
@@ -760,6 +763,9 @@ const CATS={
  fun:{n:'Giải trí',i:'🎬',c:'#0E7490',bg:'#CFFAFE',so:'#06B6D4'},
  none:{n:'Không nguồn gốc',i:'?',c:'#475569',bg:'#F1F5F9',so:'#64748B'}
 };
+const WAL={main:{n:'Quỹ chung',c:'#B45309',bg:'#FEF3C7'},car:{n:'Mua xe',c:'#1D4ED8',bg:'#DBEAFE'}};
+const walBal=w=>S.sav.filter(r=>r.w===w).reduce((a,r)=>a+(r.t==='wd'?-r.a:r.a),0);
+const walTag=w=>`<span class="wtag"><i style="background:${WAL[w].bg};color:${WAL[w].c}">${ic('pig','sm')}</i>${WAL[w].n}</span>`;
 const INC={inc:{n:'Thu nhập',i:'↓',m:'in',c:'#16a34a',bg:'#dcfce7',s:1},dep:{n:'Gửi tiết kiệm',i:'⇥',m:'pig',c:'#b45309',bg:'#fef3c7',s:-1},wd:{n:'Rút tiết kiệm',i:'⇤',m:'bank',c:'#2563eb',bg:'#dbeafe',s:1}};
 const R=(d,t,s,a)=>({id:++uid,d:'2026-10-'+d,t,s,a});
 const PER={
@@ -768,11 +774,11 @@ const PER={
   exp:[R(22,'living','Ăn trưa',70),R(22,'shop','Tai nghe',200),R(23,'living','Đi chợ',92),R(23,'move','Đổ xăng',51),R(23,'living','Cà phê',35),R(23,'living','Ăn tối',132),
    R(24,'home','Tiền điện',646),R(24,'living','Ăn sáng',40),R(24,'none','',44),R(25,'health','Khám bệnh',318),R(25,'shop','Áo khoác',250),
    R(26,'living','Ăn trưa',60),R(26,'none','',16),R(26,'move','Đổ xăng',51),R(26,'living','Cà phê',35)],
-  inc:[R('01','inc','Còn lại từ tháng trước',1250),R('05','inc','Lương tháng 9',21750),R('05','dep','Gửi tiết kiệm',3000)]},
+  inc:[R('01','inc','Còn lại từ tháng trước',1250),R('05','inc','Lương tháng 9',21750),Object.assign(R('05','dep','Gửi tiết kiệm',3000),{w:'car'})]},
  sep:{id:'sep',start:'2026-09-01',name:'Tháng 9/2026',range:'01/09/2026 → 30/09/2026',open:false,thu:12000,chi:10750,so:1250,res:0,max:3800,
   spent:{living:2800,home:2700,family:2000,shop:1300,move:650,health:300,fun:0,none:500},
   exp:[{id:1,d:'2026-09-30',t:'living',s:'Đi chợ',a:92},{id:2,d:'2026-09-30',t:'home',s:'Tiền điện',a:646}],
-  inc:[{id:3,d:'2026-09-01',t:'inc',s:'Còn lại từ tháng trước',a:1250},{id:4,d:'2026-09-05',t:'inc',s:'Lương tháng 8',a:21750},{id:5,d:'2026-09-05',t:'dep',s:'Gửi tiết kiệm',a:3000}]}
+  inc:[{id:3,d:'2026-09-01',t:'inc',s:'Còn lại từ tháng trước',a:1250},{id:4,d:'2026-09-05',t:'inc',s:'Lương tháng 8',a:21750},{id:5,d:'2026-09-05',t:'dep',s:'Gửi tiết kiệm',a:3000,w:'main'}]}
 };
 const sumBy=(rows,f)=>rows.reduce((a,r)=>f(r)?a+r.a:a,0);
 Object.values(PER).forEach(p=>{p.exp0=sumBy(p.exp,()=>1);p.initC={};Object.keys(CATS).forEach(c=>p.initC[c]=sumBy(p.exp,r=>r.t===c));p.inc0=p.inc.reduce((a,r)=>a+INC[r.t].s*r.a,0)});
@@ -804,7 +810,7 @@ const THEMES=[
 /* ---------- state ---------- */
 const S={route:'period',pk:'oct',tab:'exp',q:'',fc:null,draft:null,edit:null,focus:null,undo:[],name:'Lan',theme:'teal',col:false,rail:true,
  periods:PERIODS,
- sav:[{d:'—',per:'(không có)',t:'base',a:1000},{d:'2026-07-05',per:'Kỳ lương 5/7 – 4/8',t:'dep',a:4000},{d:'2026-08-14',per:'Du lịch Đà Lạt',t:'wd',a:2000},{d:'2026-10-05',per:'Tháng 10/2026',t:'dep',a:3000}],
+ sav:[{d:'—',per:'(không có)',t:'base',a:1000,w:'main'},{d:'2026-07-05',per:'Kỳ lương 5/7 – 4/8',t:'dep',a:4000,w:'main'},{d:'2026-08-14',per:'Du lịch Đà Lạt',t:'wd',a:2000,w:'main'},{d:'2026-10-05',per:'Tháng 10/2026',t:'dep',a:3000,w:'car'}],
  savDraft:null,user:'luu.minh',email:null,shut:{},auth:'in'};
 const P=()=>PER[S.pk];
 const rows=()=>S.tab==='inc'?P().inc:P().exp;
@@ -1008,7 +1014,7 @@ function sheetHTML(){
 function badge(r){const T=S.tab==='inc'?INC:CATS,c=T[r.t];return `<span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span>${c.n}`}
 function cells(r,ro){
  const E=S.edit&&S.edit.id===r.id?S.edit.col:null,T=S.tab==='inc'?INC:CATS,tb=ro?-1:0;
- const desc=E==='s'?`<td class="c edit cd" data-id="${r.id}" data-col="s"><input class="cell-in fld" data-e value="${esc(r.s)}"></td>`:`<td class="c cd" tabindex="${tb}" data-id="${r.id}" data-col="s">${r.s?esc(r.s):`<span class="mute">${T[r.t].n}</span>`}</td>`;
+ const desc=E==='s'?`<td class="c edit cd" data-id="${r.id}" data-col="s"><input class="cell-in fld" data-e value="${esc(r.s)}"></td>`:`<td class="c cd" tabindex="${tb}" data-id="${r.id}" data-col="s">${r.w?walTag(r.w):r.s?esc(r.s):`<span class="mute">${T[r.t].n}</span>`}</td>`;
  const v=sign(r),hi=S.tab==='exp'&&r.a>=LARGE;
  const amt=E==='a'?`<td class="c edit r" data-id="${r.id}" data-col="a"><input class="cell-in fld r" data-e inputmode="numeric" value="${fmt(r.a)}"></td>`:`<td class="c r" tabindex="${tb}" data-id="${r.id}" data-col="a"><b class="${v<0?'neg':'pos'}" style="${S.tab==='exp'&&!hi?'color:var(--ink)':''}">${sgn(v)}</b></td>`;
  const tag=`<td class="c" tabindex="${tb}" data-id="${r.id}" data-col="t">${badge(r)}${ro?'':`<button class="rowx" data-del="${r.id}" title="Xóa dòng (Del)">${ic('close','sm')}</button>`}</td>`;
@@ -1068,7 +1074,7 @@ function draftPicker(q0){const b=$('[data-pick]');if(!b||!S.draft)return;openPic
 
 /* rail */
 function railHTML(){
- if(S.tab==='inc'){const f=fundNow();return `<div class="card p lv"><h3>Quỹ tiết kiệm</h3><div style="font-size:24px;font-weight:800">${fmt(f)}</div><div class="mute">Gửi +7.000 · Rút −2.000</div><button class="btn sm" style="margin-top:10px" data-go="savings">Mở Tiết kiệm ${ic('chev','sm')}</button></div>`}
+ if(S.tab==='inc'){const f=fundNow();return `<div class="card p lv"><h3>Ví tiết kiệm</h3><div style="font-size:24px;font-weight:800">${fmt(f)}</div><div class="mute">Gửi +7.000 · Rút −2.000</div><div class="wlist">${Object.keys(WAL).map(w=>`<div>${walTag(w)}<b>${fmt(walBal(w))}</b></div>`).join('')}</div><button class="btn sm" style="margin-top:10px" data-go="savings">Mở Tiết kiệm ${ic('chev','sm')}</button></div>`}
  const p=P(),cat=spentOf('living'),unt=spentOf('none'),living=cat+unt,scale=Math.max(p.max,living),over=living>p.max;
  const goals=Object.keys(CATS).filter(k=>k!=='living'&&k!=='none');
  return `<div class="card lv" data-cat="living"><h3 style="margin:0">Sinh hoạt</h3><div class="row"><span class="${over?'over':''}" style="font-size:20px">${fmt(living)}</span><small class="mute">/ ${p.open?`<span class="tgt" data-lmax>${fmt(p.max)}</span>`:fmt(p.max)}</small></div>
@@ -1114,13 +1120,13 @@ function statsTab(){
 function savingsPage(){
  const f=fundNow(),inn=S.sav.filter(r=>r.t==='dep').reduce((a,r)=>a+r.a,0),out=S.sav.filter(r=>r.t==='wd').reduce((a,r)=>a+r.a,0),so=PER.oct.so,tot=f+so;
  const tr=S.sav.filter(r=>r.t!=='base').slice().reverse(),base=S.sav.find(r=>r.t==='base');
- return `<div class="wrap pg"><div class="kpis" style="grid-template-columns:1.4fr 1fr 1fr">
+ return `<div class="wrap pg"><div class="kpis" style="grid-template-columns:1.4fr 1fr 1.2fr">
  <div class="card p"><small class="mute">Tổng tài sản</small><h1 style="font-size:32px">${fmt(tot)}</h1><div class="wb"><i style="width:${so/tot*100}%;background:var(--acc)"></i><i style="flex:1;background:var(--amber)"></i></div><div class="sumlg"><div><span class="mute"><i style="background:var(--acc)"></i>Hiện có</span><b>${fmt(so)}</b></div><div><span class="mute"><i style="background:var(--amber)"></i>Tiết kiệm</span><b>${fmt(f)}</b></div></div></div>
  <div class="card p" style="cursor:pointer" data-go="period"><small class="mute">Kỳ đang theo dõi</small><h1 style="font-size:20px">Tháng 10/2026</h1><div class="mute">Số dư <b>${fmt(so)}</b></div></div>
- <div class="card p"><small class="mute">Quỹ</small><h1 style="font-size:28px">${fmt(f)}</h1><div class="mute">Gửi +${fmt(inn)} · Rút −${fmt(out)}</div></div></div>
- <div class="card" style="overflow:hidden"><table class="list"><thead><tr><th style="width:130px">Ngày</th><th>Kỳ</th><th style="width:170px">Loại</th><th class="r" style="width:150px">Số tiền</th></tr></thead><tbody>
- ${tr.map((r,i)=>`<tr class="p" style="--i:${i}" data-svp="${r.per}"><td>${dmy(r.d)}</td><td>${esc(r.per)}</td><td><span class="chip${r.t==='wd'?' grey':''}">${r.t==='wd'?'Rút ra':'Gửi vào'}</span></td><td class="r"><b class="${r.t==='wd'?'neg':'pos'}">${r.t==='wd'?'−':'+'}${fmt(r.a)}</b></td></tr>`).join('')}
- <tr><td>—</td><td class="mute">Số dư ban đầu</td><td></td><td class="r"><span class="tgt" data-base>+${fmt(base.a)}</span></td></tr></tbody></table></div></div>`;
+ <div class="card p"><small class="mute">Ví tiết kiệm · ${fmt(f)}</small><div class="wlist">${Object.keys(WAL).map(w=>`<div class="wrow" title="Sửa ví">${walTag(w)}<b>${fmt(walBal(w))}</b></div>`).join('')}</div><button class="addcat" style="margin-top:6px">${ic('add')}&nbsp;Ví mới</button></div></div>
+ <div class="card" style="overflow:hidden"><table class="list"><thead><tr><th style="width:130px">Ngày</th><th>Kỳ</th><th style="width:200px">Ví</th><th style="width:150px">Loại</th><th class="r" style="width:150px">Số tiền</th></tr></thead><tbody>
+ ${tr.map((r,i)=>`<tr class="p" style="--i:${i}" data-svp="${r.per}"><td>${dmy(r.d)}</td><td>${esc(r.per)}</td><td>${walTag(r.w)}</td><td><span class="chip${r.t==='wd'?' grey':''}">${r.t==='wd'?'Rút ra':'Gửi vào'}</span></td><td class="r"><b class="${r.t==='wd'?'neg':'pos'}">${r.t==='wd'?'−':'+'}${fmt(r.a)}</b></td></tr>`).join('')}
+ ${S.sav.filter(r=>r.t==='base').map(b=>`<tr><td>—</td><td class="mute">Số dư ban đầu</td><td>${walTag(b.w)}</td><td></td><td class="r"><span class="tgt" data-base>+${fmt(b.a)}</span></td></tr>`).join('')}</tbody></table></div></div>`;
 }
 /* ---------- 6.0 settings ---------- */
 function settingsPage(){
@@ -1228,7 +1234,7 @@ function act(a,el){
  else if(a==='pmenu'){pop(el,`${P().open?'<button class="it" data-m="edit">Sửa kỳ</button>':''}<button class="it" data-m="set">Cài đặt cho kỳ này</button><button class="it" data-m="del" style="color:var(--exp)">Xóa kỳ</button>`,p=>{$$('[data-m]',p).forEach(b=>b.onclick=()=>{closeLayer();const m=b.dataset.m;if(m==='edit')newPeriod(0);else if(m==='set'){S.setPer=true;go('settings')}else confirmDlg('Xóa kỳ “'+esc(P().name)+'”?','Xóa',()=>toast('Mockup: không xóa dữ liệu mẫu'))})},true)}
  else if(a==='liv'){livingOnly=!livingOnly;$('#tabbody .sbody').innerHTML=statsTab()}
  else if(a==='newcat')catDialog();
- else if(a==='newsv'){S.savDraft={d:TODAY,t:'dep',a:''};render();$('[data-sf=a]')?.focus()}
+ else if(a==='newsv'){S.savDraft={d:TODAY,t:'dep',a:'',w:'main'};render();$('[data-sf=a]')?.focus()}
  else if(a==='pw'){layer(`<form class="modal"><h2>Đổi mật khẩu</h2><label>Mật khẩu hiện tại<input class="in" type="password" id="pw0"></label><label>Mật khẩu mới<input class="in" type="password"></label><label>Nhập lại<input class="in" type="password"></label><div class="acts"><button type="button" class="btn" data-x>Hủy</button><button class="btn pri">Đổi mật khẩu</button></div></form>`);$('#pw0').focus();$('[data-x]').onclick=closeLayer;$('.modal').onsubmit=e=>{e.preventDefault();closeLayer();toast('Đã đổi mật khẩu')}}
  else if(a==='signout')confirmDlg('Đăng xuất?','Đăng xuất',()=>go('login'));
  else if(a==='export')toast('Đã xuất sổ-chi-tieu.json');
@@ -1288,7 +1294,7 @@ document.addEventListener('keydown',e=>{
   if(t.id==='q'){S.q='';t.value='';t.blur();refresh();return}
   if(t.dataset?.sf&&S.savDraft){S.savDraft=null;render();return}
  }
- if(t.dataset?.sf&&e.key==='Enter'){e.preventDefault();const d=S.savDraft,a=parseInt(String(d.a).replace(/\D/g,''),10);if(a>0){if(d.t==='wd'&&a>fundNow()){toast('Quỹ chỉ còn '+fmt(fundNow()));return}S.sav.push({d:d.d,per:'Tháng 10/2026',t:d.t,a});S.savDraft=null;render();toast('Đã thêm giao dịch')}return}
+ if(t.dataset?.sf&&e.key==='Enter'){e.preventDefault();const d=S.savDraft,a=parseInt(String(d.a).replace(/\D/g,''),10);if(a>0){if(d.t==='wd'&&a>fundNow()){toast('Quỹ chỉ còn '+fmt(fundNow()));return}S.sav.push({d:d.d,per:'Tháng 10/2026',t:d.t,a,w:d.w||'main'});S.savDraft=null;render();toast('Đã thêm giao dịch')}return}
  if(t.dataset?.f&&S.draft){
   if(e.key==='Escape'){S.draft=null;refresh();return}
   if(t.dataset.f==='t'&&(e.key==='ArrowDown'||e.key===' ')){e.preventDefault();draftPicker();return}
@@ -1334,8 +1340,9 @@ addEventListener('resize',moveInk);addEventListener('resize',fitShots);
 
 // inside a frame of wireframes.html: no automatic focus until the user clicks or types in this frame, so loading frames never scrolls the page
 if(window!==top){let live=false;addEventListener('pointerdown',()=>live=true,true);addEventListener('keydown',()=>live=true,true);
- const f=HTMLElement.prototype.focus,sl=HTMLInputElement.prototype.select;
- HTMLElement.prototype.focus=function(){if(live)f.call(this,{preventScroll:true})};HTMLInputElement.prototype.select=function(){if(live)sl.call(this)}}
+ const f=HTMLElement.prototype.focus,sl=HTMLInputElement.prototype.select,si=Element.prototype.scrollIntoView;
+ HTMLElement.prototype.focus=function(){if(live)f.call(this,{preventScroll:true})};HTMLInputElement.prototype.select=function(){if(live)sl.call(this)};
+ Element.prototype.scrollIntoView=function(o){if(live)si.call(this,o)}}
 const ROUTE_OK={welcome:1,login:1,periods:1,period:1,savings:1,settings:1};
 const [rt0,qs0]=location.hash.replace('#/','').split('?'),Q=new URLSearchParams(qs0||'');
 S.route=ROUTE_OK[rt0]?rt0:'period';
