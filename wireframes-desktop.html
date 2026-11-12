@@ -297,9 +297,10 @@ tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
 .lv{transition:transform .2s var(--ease),box-shadow .2s}
 .gitem .row{font-weight:600;font-size:13.5px}
 .gitem .row small{font-weight:500;color:var(--mute)}
-.gitem.done{background:color-mix(in srgb,var(--acc) 7%,#fff)}
 .gchk{flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;color:#fff;display:inline-grid;place-items:center}.gchk.on{background:var(--acc);border-color:var(--acc)}.gchk .ic{width:12px;height:12px}
-.gbar.freed{background:repeating-linear-gradient(135deg,color-mix(in srgb,#22c55e 38%,transparent) 0 3px,color-mix(in srgb,#22c55e 12%,transparent) 3px 6px)}
+.gbar.freed{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--rc) 38%,transparent) 0 3px,color-mix(in srgb,var(--rc) 12%,transparent) 3px 6px)}
+.gitem .row>.gchk{margin-top:3px}
+.card.lv .lbar+.mute{margin-top:8px}
 .over{color:var(--exp)}
 .addcat{flex:1;min-height:40px;margin-top:6px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;transition:.18s var(--ease)}
 .addcat:hover{border-color:var(--acc);color:var(--acc-d);background:var(--acc-l)}
@@ -1073,7 +1074,7 @@ function railHTML(){
  return `<div class="card lv" data-cat="living"><h3 style="margin:0">Sinh hoạt</h3><div class="row"><span class="${over?'over':''}" style="font-size:20px">${fmt(living)}</span><small class="mute">/ ${p.open?`<span class="tgt" data-lmax>${fmt(p.max)}</span>`:fmt(p.max)}</small></div>
  <div class="lbar"><i style="width:${cat/scale*100}%;background:${over?'var(--exp)':'var(--acc)'}"></i><i style="width:${unt/scale*100}%;background:${over?'var(--exp)':'var(--g1)'};opacity:.55"></i></div><div class="mute" style="font-size:12.5px">${over?'Vượt '+fmt(living-p.max):'Còn '+fmt(p.max-living)} · không nguồn gốc ${fmt(unt)}</div></div>
  <div class="card gl"><h3>Mục tiêu</h3>${goals.map(k=>{const c=CATS[k],s=spentOf(k);
-  return `<div class="gitem${c.done?' done':''}" data-cat="${k}"><div class="row"><span class="lab">${c.t?`<button class="gchk${c.done?' on':''}" data-togdone="${k}" ${p.open?'':'disabled'}>${c.done?ic('check','sm'):''}</button>`:''}<span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span><span>${c.n}${p.open?`<button class="gedit" data-editcat="${k}">${ic('pen','sm')}</button>`:''}</span></span><span class="amt ${c.t&&s>c.t?'over':''}">${fmt(s)} ${c.t?`<small>/ ${p.open?`<span class="tgt" data-tgt="${k}">${fmt(c.t)}</span>`:fmt(c.t)}</small>`:''}</span></div>${c.t?`<div class="gbar${c.done&&s<c.t?' freed':''}"><i style="width:${Math.min(100,s/c.t*100)}%;background:${s>c.t?'var(--exp)':s===c.t||c.done?'var(--inc)':'var(--amber)'}"></i></div>`:''}</div>`}).join('')}
+  return `<div class="gitem${c.done?' done':''}" data-cat="${k}"><div class="row"><span class="lab"><span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span><span>${c.n}${p.open?`<button class="gedit" data-editcat="${k}">${ic('pen','sm')}</button>`:''}</span></span><span class="amt ${c.t&&s>c.t?'over':''}">${fmt(s)} ${c.t?`<small>/ ${p.open?`<span class="tgt" data-tgt="${k}">${fmt(c.t)}</span>`:fmt(c.t)}</small>`:''}</span>${c.t?`<button class="gchk${c.done?' on':''}" data-togdone="${k}" ${p.open?'':'disabled'}>${c.done?ic('check','sm'):''}</button>`:''}</div>${c.t?`<div class="gbar${c.done&&s<c.t?' freed':''}" style="--rc:${s>c.t?'var(--exp)':s===c.t?'var(--inc)':'var(--amber)'}"><i style="width:${Math.min(100,s/c.t*100)}%;background:${s>c.t?'var(--exp)':s===c.t?'var(--inc)':'var(--amber)'}"></i></div>`:''}</div>`}).join('')}
  ${p.open?`<button class="addcat" data-act="newcat">${ic('add')}&nbsp;Danh mục</button>`:''}</div>`;
 }
 function dayTotals(){const t={...CAL},live={};P().exp.forEach(r=>{live[r.d]=(live[r.d]||0)+r.a});for(let n=22;n<=26;n++)t[n]=live['2026-10-'+n]||0;return t}
@@ -1235,10 +1236,10 @@ function act(a,el){
 }
 function importDlg(){layer(`<div class="modal"><h2>Nhập dữ liệu ngày 07/11/2026?</h2><div class="mute">Dữ liệu hiện tại sẽ được thay bằng dữ liệu trong tệp.</div><div class="acts"><button class="btn" data-x>Hủy</button><button class="btn pri" data-ok>Nhập</button></div></div>`);$('[data-x]').onclick=closeLayer;$('[data-ok]').onclick=()=>{closeLayer();toast('Đã nhập dữ liệu')};$('[data-ok]').focus()}
 /* 5.6 as a dialog (same content as the phone sheet): delete beside ✕, colors and icons as two scrolling lines, an optional maximum (an amount makes a goal, empty a plain category); done is marked on the goal cards, not here */
-const PAL=[['#F97316','#C2410C','#FFEDD5'],['#3B82F6','#1D4ED8','#DBEAFE'],['#EC4899','#BE185D','#FCE7F3'],['#8B5CF6','#6D28D9','#EDE9FE'],['#22C55E','#15803D','#DCFCE7'],['#F59E0B','#B45309','#FEF3C7'],['#64748B','#475569','#F1F5F9'],['#6366F1','#4338CA','#E0E7FF'],['#F43F5E','#BE123C','#FFE4E6'],['#14B8A6','#0F766E','#CCFBF1'],['#06B6D4','#0E7490','#CFFAFE'],['#84CC16','#4D7C0F','#ECFCCB'],
- ...['#FB7185','#D946EF','#A855F7','#0EA5E9','#10B981','#EAB308','#A16207','#78716C','#0F172A','#38BDF8','#F472B6','#FB923C'].map(s=>[s,`color-mix(in srgb,${s} 60%,#000)`,`color-mix(in srgb,${s} 18%,#fff)`])];
+const PAL=[['#F97316','#C2410C','#FFEDD5'],['#3B82F6','#1D4ED8','#DBEAFE'],['#EC4899','#BE185D','#FCE7F3'],['#8B5CF6','#6D28D9','#EDE9FE'],['#22C55E','#15803D','#DCFCE7'],['#F59E0B','#B45309','#FEF3C7'],['#6366F1','#4338CA','#E0E7FF'],['#64748B','#475569','#F1F5F9'],['#F43F5E','#BE123C','#FFE4E6'],['#14B8A6','#0F766E','#CCFBF1'],['#06B6D4','#0E7490','#CFFAFE'],['#84CC16','#4D7C0F','#ECFCCB'],
+ ['#FB7185','#974450','#FEE5E9'],['#D946EF','#822A8F','#F8DEFC'],['#A855F7','#653394','#EFE0FE'],['#0EA5E9','#08638C','#D4EFFB'],['#10B981','#0A6F4D','#D4F2E8'],['#EAB308','#8C6B05','#FBF1D3'],['#A16207','#613B04','#EEE3D2'],['#78716C','#484441','#E7E5E5'],['#0F172A','#090E19','#D4D5D9'],['#38BDF8','#227195','#DBF3FE'],['#F472B6','#92446D','#FDE6F2'],['#FB923C','#975824','#FEEBDC']];
 function catDialog(k){
- const c=k?CATS[k]:{n:'',i:'✨',t:null,so:'#64748B'};let ico=c.i,col=PAL.findIndex(p=>p[0].toLowerCase()===(c.so||'').toLowerCase());if(col<0)col=6;
+ const c=k?CATS[k]:{n:'',i:'✨',t:null,so:'#64748B'};let ico=c.i,col=PAL.findIndex(p=>p[0].toLowerCase()===(c.so||'').toLowerCase());if(col<0)col=7;
  const EM=Object.keys(CI);
  const X=ic('close'),T=ic('trash');
  layer(`<form class="modal cat"><div class="mh"><h2>${k?'Sửa danh mục':'Thêm danh mục'}</h2><span class="hacts">${k?`<button type="button" class="hdel" data-del title="Xóa danh mục">${T}</button>`:''}<button type="button" class="hx" data-x title="Đóng">${X}</button></span></div>
