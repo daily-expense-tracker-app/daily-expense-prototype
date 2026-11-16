@@ -423,3 +423,5 @@ figure[id]{scroll-margin-top:64px}
 .lg-body.pill .input{border-radius:999px;padding:8px 16px;min-height:42px}
 .lg-body.pill .btn.pri.lg-pill{border-radius:999px;padding:12px;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
 .lg-link{text-align:center;color:var(--t-acc);font-weight:700;font-size:13px;margin-top:12px}
+
+.daybox.bare{padding:6px 8px}
