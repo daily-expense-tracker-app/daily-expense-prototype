@@ -409,3 +409,26 @@ figure[id]{scroll-margin-top:64px}
 .pages a{display:block;padding:14px 16px;background:#fff;border:1px solid #d6d3cd;border-radius:12px;color:var(--ink);text-decoration:none}
 .pages a:hover{border-color:var(--teal);box-shadow:0 4px 14px #0f172a14}
 .pages b{display:block;font-size:15px}.pages small{color:var(--mute)}
+
+/* 8.0 phone options A-C (proposal): footer art as on 2.0, floating card, curved top, light hero */
+.lg-art{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none;z-index:0}
+.lg-art .a1,.lg-art .a2,.lg-art .a3,.lg-art .fl{fill:var(--t-acc)}.lg-art .a1{opacity:.1}.lg-art .a2{opacity:.16}.lg-art .a3{opacity:.24}.lg-art .fl{opacity:.3}
+.lg-art .vine{fill:none;stroke:var(--t-acc);stroke-width:2.2;stroke-linecap:round;opacity:.3}.lg-art .cl{fill:var(--t-acc);opacity:.16}
+.lg>*:not(.lg-art){position:relative;z-index:1}
+.lg-head{color:#fff;text-align:center;flex:none;background:linear-gradient(160deg,#FDBA74,#F26B3A 50%,#B4431B)}
+.lg-head.a{padding:0 0 58px;border-radius:0 0 28px 28px}
+.lg-head.a .logo{width:52px;height:52px;font-size:26px;margin-top:6px;border-radius:17px}.lg-head.a .welcome-title{font-size:19px;margin-top:8px}
+.lg-sb{position:absolute !important;left:0;right:0;top:0;z-index:2;color:#ffffffb0}
+.lg-card{margin:-42px 18px 0;background:#fff;border-radius:20px;padding:16px 16px 16px;box-shadow:0 14px 30px -10px #b4431b55;z-index:2}
+.lg-card .btn.pri{margin-top:6px}
+.lg-alt{padding:0 18px 20px}.lg-alt .btn{background:#ffffffd9}
+.lg-head.b{border-radius:0;clip-path:ellipse(150% 100% at 50% 0);padding-bottom:36px}
+.lg-head.b .sb{color:#ffffffb0}.lg-clouds{position:absolute;left:0;top:0;width:100%;height:120px;pointer-events:none}
+.lg-body{padding-top:20px}.lg-body .btn{background:#ffffffd9}.lg-body .btn.pri{background:linear-gradient(135deg,#F26B3A,#B4431B)}
+.lg-hero{text-align:center;padding:0 0 4px;flex:none}
+.lg-glow{position:absolute;left:50%;top:26px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle,#F26B3A44,transparent 68%)}
+.lg-hero .logo.big{position:relative;width:76px;height:76px;font-size:38px;margin-top:14px;border:0;color:#fff;background:linear-gradient(135deg,#F26B3A,#B4431B);box-shadow:0 12px 24px -8px #b4431b88}
+.welcome-title.dark{color:var(--ink);font-size:20px;margin-top:14px;position:relative}.welcome-sub.dark{color:var(--mute);opacity:1;position:relative}
+.lg-body.pill .input{border-radius:999px;padding:8px 16px;min-height:42px}
+.lg-body.pill .btn.pri.lg-pill{border-radius:999px;padding:12px;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.lg-link{text-align:center;color:var(--t-acc);font-weight:700;font-size:13px;margin-top:12px}
