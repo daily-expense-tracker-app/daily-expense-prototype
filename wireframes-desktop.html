@@ -719,6 +719,7 @@ table.list{width:100%;border-collapse:collapse}
 .atool{display:flex;gap:12px;align-items:center}.atool .in{max-width:300px}.atool .sp{flex:1}
 .agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .card h3 .chip{margin-left:auto}
+.sorth{font:inherit;font-weight:700;color:inherit;padding:0}.sorth:hover{color:var(--acc-d)}
 .btn.ic-only{padding:6px 8px}.btn .ic.rd{color:var(--exp)}
 .srow .mono{font-size:14px}
 </style>
@@ -744,7 +745,7 @@ table.list{width:100%;border-collapse:collapse}
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M11.625 15.513q-.175-.063-.325-.213l-3.6-3.6q-.3-.3-.288-.7t.288-.7q.3-.3.713-.312t.712.287L11 12.15V5q0-.425.288-.712T12 4t.713.288T13 5v7.15l1.875-1.875q.3-.3.713-.288t.712.313q.275.3.288.7t-.288.7l-3.6 3.6q-.15.15-.325.213t-.375.062t-.375-.062M6 20q-.825 0-1.412-.587T4 18v-2q0-.425.288-.712T5 15t.713.288T6 16v2h12v-2q0-.425.288-.712T19 15t.713.288T20 16v2q0 .825-.587 1.413T18 20z"/></symbol>
 <symbol id="i-ul" viewBox="0 0 24 24"><path d="M6 20q-.825 0-1.412-.587T4 18v-2q0-.425.288-.712T5 15t.713.288T6 16v2h12v-2q0-.425.288-.712T19 15t.713.288T20 16v2q0 .825-.587 1.413T18 20zm5-12.15L9.125 9.725q-.3.3-.712.288T7.7 9.7q-.275-.3-.288-.7t.288-.7l3.6-3.6q.15-.15.325-.212T12 4.425t.375.063t.325.212l3.6 3.6q.3.3.288.7t-.288.7q-.3.3-.712.313t-.713-.288L13 7.85V15q0 .425-.288.713T12 16t-.712-.288T11 15z"/></symbol>
 <symbol id="i-imp" viewBox="0 0 24 24"><path d="M6 22q-.825 0-1.412-.587T4 20V4q0-.825.588-1.412T6 2h7.175q.4 0 .763.15t.637.425l4.85 4.85q.275.275.425.638t.15.762V13q0 .425-.288.713T19 14t-.712-.288T18 13V9h-4q-.425 0-.712-.288T13 8V4H6v16h8q.425 0 .713.288T15 21t-.288.713T14 22zm13-2.575v1.225q0 .425-.288.713T18 21.65t-.712-.287T17 20.65V17q0-.425.288-.712T18 16h3.65q.425 0 .713.288t.287.712t-.287.713t-.713.287H20.4l2.25 2.25q.275.275.275.688t-.275.712q-.3.3-.712.3t-.713-.3zM6 20V4z"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M7 21q-.825 0-1.412-.587T5 19V6q-.425 0-.712-.288T4 5t.288-.712T5 4h4q0-.425.288-.712T10 3h4q.425 0 .713.288T15 4h4q.425 0 .713.288T20 5t-.288.713T19 6v13q0 .825-.587 1.413T17 21zM17 6H7v13h10zm-6.287 10.713Q11 16.425 11 16V9q0-.425-.288-.712T10 8t-.712.288T9 9v7q0 .425.288.713T10 17t.713-.288m4 0Q15 16.426 15 16V9q0-.425-.288-.712T14 8t-.712.288T13 9v7q0 .425.288.713T14 17t.713-.288M7 6v13z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M7 19q-.425 0-.712-.288T6 18t.288-.712T7 17h6.1q1.575 0 2.738-1T17 13.5t-1.162-2.5t-2.738-1H6.8l1.9 1.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275L3.7 9.7q-.3-.3-.3-.7t.3-.7l3.8-3.8q.275-.275.7-.275t.7.275t.275.7t-.275.7L6.8 8h6.3q2.425 0 4.163 1.575T19 13.5t-1.737 3.925T13.1 19z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M7 21q-.825 0-1.412-.587T5 19V6q-.425 0-.712-.288T4 5t.288-.712T5 4h4q0-.425.288-.712T10 3h4q.425 0 .713.288T15 4h4q.425 0 .713.288T20 5t-.288.713T19 6v13q0 .825-.587 1.413T17 21zM17 6H7v13h10zm-6.287 10.713Q11 16.425 11 16V9q0-.425-.288-.712T10 8t-.712.288T9 9v7q0 .425.288.713T10 17t.713-.288m4 0Q15 16.426 15 16V9q0-.425-.288-.712T14 8t-.712.288T13 9v7q0 .425.288.713T14 17t.713-.288M7 6v13z"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 22q-.825 0-1.412-.587T4 20V10q0-.825.588-1.412T6 8h1V6q0-2.075 1.463-3.537T12 1t3.538 1.463T17 6v2h1q.825 0 1.413.588T20 10v10q0 .825-.587 1.413T18 22zm0-2h12V10H6zm7.413-3.588Q14 15.826 14 15t-.587-1.412T12 13t-1.412.588T10 15t.588 1.413T12 17t1.413-.587M9 8h6V6q0-1.25-.875-2.125T12 3t-2.125.875T9 6zM6 20V10z"/></symbol>
 <symbol id="i-logout" viewBox="0 0 24 24"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h6q.425 0 .713.288T12 4t-.288.713T11 5H5v14h6q.425 0 .713.288T12 20t-.288.713T11 21zm12.175-8H10q-.425 0-.712-.288T9 12t.288-.712T10 11h7.175L15.3 9.125q-.275-.275-.275-.675t.275-.7t.7-.313t.725.288L20.3 11.3q.3.3.3.7t-.3.7l-3.575 3.575q-.3.3-.712.288t-.713-.313q-.275-.3-.262-.712t.287-.688z"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><path d="M5.588 13.413Q5 12.825 5 12t.588-1.412T7 10t1.413.588T9 12t-.587 1.413T7 14t-1.412-.587M7 18q-2.5 0-4.25-1.75T1 12t1.75-4.25T7 6q1.675 0 3.038.825T12.2 9h8.375q.2 0 .388.075t.337.225l2 2q.15.15.212.325t.063.375t-.063.375t-.212.325l-3.175 3.175q-.125.125-.3.2t-.35.1t-.35-.025t-.325-.175L17.5 15l-1.425 1.075q-.125.1-.275.15t-.3.05t-.313-.05t-.287-.15L13.375 15H12.2q-.8 1.35-2.163 2.175T7 18m0-2q1.4 0 2.463-.85T10.875 13H14l1.45 1.025v.013v-.013L17.5 12.5l1.775 1.375L21.15 12h-.012h.012l-1-1v-.012V11h-9.275q-.35-1.3-1.412-2.15T7 8Q5.35 8 4.175 9.175T3 12t1.175 2.825T7 16"/></symbol>
@@ -1209,38 +1210,48 @@ function settingsPage(){
 
 /* ---------- 9.x admin ---------- */
 const ADM_DELAY=120; // hours: 5 days from the mark to the permanent deletion
-const ADM={tab:'users',sub:'admin',f:'',
- users:[{n:'an.pham',e:'an.pham@mail.vn',d:'03/11/2026',u:12,left:null},{n:'binh.le',e:'',d:'14/11/2026',u:0,left:null},{n:'chi.vo',e:'chi.vo@mail.vn',d:'20/10/2026',u:31,left:86}],
+const ADM={tab:'users',sub:'admin',f:'',q:'',sort:'new',
+ users:[{n:'an.pham',e:'an.pham@mail.vn',d:'03/11/2026',u:12,left:null},{n:'binh.le',e:'',d:'14/11/2026',u:0,left:null},{n:'chi.vo',e:'chi.vo@mail.vn',d:'20/10/2026',u:31,left:86},{n:'dung.ho',e:'',d:'02/10/2026',u:4,left:null},{n:'em.ly',e:'em.ly@mail.vn',d:'25/09/2026',u:57,left:null}],
  codes:[{c:'K7QM-2PXR',by:null,use:null},{c:'H4WB-9TNC',by:null,use:null},{c:'8GCA-1HXN',by:null,use:'chi.vo'},{c:'3ZD8-EF6J',by:'an.pham',use:null},{c:'RT2K-M8VQ',by:'an.pham',use:'binh.le'},{c:'6PJW-V2KD',by:'chi.vo',use:null}]};
+const SORTS={new:'Mới nhất',az:'A → Z',za:'Z → A'};
 const leftTxt=h=>h>=24?`${Math.floor(h/24)} ngày ${h%24} giờ`:`${h} giờ`;
 const trashBtn=(attr,title)=>`<button class="btn sm ic-only" ${attr} title="${title}">${ic('trash','rd')}</button>`;
-function adminUsers(){return `<div class="card p"><table class="atbl"><thead><tr><th>Tên đăng nhập</th><th>Email</th><th>Tạo ngày</th><th class="r">Lần lưu</th><th></th></tr></thead><tbody>${ADM.users.map(u=>`<tr class="${u.left!=null?'mkd':''}"><td><b>${esc(u.n)}</b></td><td class="dim2">${u.e?esc(u.e):'—'}</td><td class="dim2">${u.d}</td><td class="r num">${u.u}</td><td class="r">${u.left!=null
-  ?`<div class="ccd"><span class="tag w">Chờ xóa</span><div class="pbar"><i style="width:${Math.round((ADM_DELAY-u.left)/ADM_DELAY*100)}%"></i></div><small>Còn ${leftTxt(u.left)}</small><button class="btn sm" data-aundo="${esc(u.n)}">Hoàn tác</button></div>`
-  :trashBtn(`data-adel="${esc(u.n)}"`,'Xóa tài khoản')}</td></tr>`).join('')}</tbody></table></div>`}
+const admUsers=()=>{const q=ADM.q.trim().toLowerCase();let l=ADM.users.filter(u=>!q||u.n.includes(q));
+ if(ADM.sort==='az')l=[...l].sort((x,y)=>x.n.localeCompare(y.n));else if(ADM.sort==='za')l=[...l].sort((x,y)=>y.n.localeCompare(x.n));return l};
+function adminRows(){const l=admUsers();return l.length?l.map(u=>`<tr class="${u.left!=null?'mkd':''}"><td><b>${esc(u.n)}</b></td><td class="dim2">${u.e?esc(u.e):'—'}</td><td class="dim2">${u.d}</td><td class="r num">${u.u}</td><td class="r">${u.left!=null
+  ?`<div class="ccd"><span class="tag w">Sẽ bị xóa sau ${leftTxt(u.left)}</span><div class="pbar"><i style="width:${Math.round((ADM_DELAY-u.left)/ADM_DELAY*100)}%"></i></div><button class="btn sm ic-only" data-aundo="${esc(u.n)}" title="Hoàn tác">${ic('undo')}</button></div>`
+  :trashBtn(`data-adel="${esc(u.n)}"`,'Xóa tài khoản')}</td></tr>`).join(''):'<tr><td colspan="5" class="dim2">—</td></tr>'}
+function adminUsers(){const arrow=ADM.sort==='az'?' ↑':ADM.sort==='za'?' ↓':'';
+ return `<div class="atool"><input class="in" id="uq" placeholder="Tìm tên đăng nhập" value="${esc(ADM.q)}" autocomplete="off"></div><div class="card p"><table class="atbl"><thead><tr><th><button class="sorth" data-asort>Tên đăng nhập${arrow}</button></th><th>Email</th><th>Tạo ngày</th><th class="r">Lần lưu</th><th></th></tr></thead><tbody id="urows">${adminRows()}</tbody></table></div>`}
 function adminOwn(){const mine=ADM.codes.filter(c=>!c.by),un=mine.filter(c=>!c.use),used=mine.filter(c=>c.use);
  return `<div class="agrid"><div class="card p"><h3>Chưa dùng · ${un.length}</h3>${un.map(c=>`<div class="srow"><span class="mono">${c.c}</span>${trashBtn(`data-adc="${c.c}"`,'Xóa mã')}</div>`).join('')}</div>
  <div class="card p"><h3>Đã dùng · ${used.length}</h3>${used.map(c=>`<div class="srow"><span class="mono">${c.c}</span><span class="dim2">→ ${esc(c.use)}</span></div>`).join('')}</div></div>`}
 function adminGroups(){const f=ADM.f.trim().toLowerCase(),by={};ADM.codes.filter(c=>c.by&&(!f||c.by.includes(f))).forEach(c=>(by[c.by]=by[c.by]||[]).push(c));
  const ns=Object.keys(by).sort();
- return ns.length?ns.map(n=>`<div class="card p"><h3>${esc(n)}<span class="chip">${by[n].length} mã</span></h3>${by[n].map(c=>`<div class="srow"><span class="mono">${c.c}</span><span class="dim2">${c.use?'→ '+esc(c.use):'Chưa dùng'}</span></div>`).join('')}</div>`).join(''):''}
+ return ns.length?ns.map(n=>`<div class="card p"><h3>${esc(n)}<span class="chip">${by[n].length} mã</span></h3>${by[n].map(c=>`<div class="srow"><span class="mono">${c.c}</span><span class="dim2">${c.use?'→ '+esc(c.use):'—'}</span></div>`).join('')}</div>`).join(''):''}
 function adminInvites(){return ADM.sub==='admin'?`<div class="atool"><span class="sp"></span><button class="btn pri" data-anew>${ic('add','sm')}Tạo mã mời</button></div>${adminOwn()}`
  :`<div class="atool"><input class="in" id="afilter" placeholder="Lọc theo tên người dùng" value="${esc(ADM.f)}" autocomplete="off"></div><div class="agrid" id="alist">${adminGroups()}</div>`}
 function adminSettings(){return `<div class="card p" style="max-width:560px"><h3>Tài khoản</h3><div class="srow"><span>Tên đăng nhập</span><span class="val">admin</span></div><div class="srow"><span>Đổi mật khẩu</span><button class="btn sm" data-act="pw">Đổi</button></div><div class="srow"><button class="btn danger sm" data-act="signout">Đăng xuất</button></div></div>`}
-function adminPage(){const T={users:'Người dùng',invites:'Mã mời',settings:'Cài đặt'};
- return `<div class="wrap pg"><div class="adm"><div class="ahead"><h2>${T[ADM.tab]}</h2>${ADM.tab==='invites'?`<div class="aseg"><button class="${ADM.sub==='admin'?'on':''}" data-asub="admin">Quản trị</button><button class="${ADM.sub==='users'?'on':''}" data-asub="users">Người dùng</button></div>`:''}</div><div id="admmain" style="display:flex;flex-direction:column;gap:16px">${adminBody()}</div></div></div>`}
+const ADM_T={users:'Người dùng',invites:'Mã mời',settings:'Cài đặt'};
+const adminHead=()=>`<h2>${ADM_T[ADM.tab]}</h2>${ADM.tab==='invites'?`<div class="aseg"><button class="${ADM.sub==='admin'?'on':''}" data-asub="admin">Quản trị</button><button class="${ADM.sub==='users'?'on':''}" data-asub="users">Người dùng</button></div>`:''}`;
+function adminPage(){return `<div class="wrap pg"><div class="adm"><div class="ahead" id="admhead">${adminHead()}</div><div id="admmain" style="display:flex;flex-direction:column;gap:16px">${adminBody()}</div></div></div>`}
 function adminBody(){return ADM.tab==='users'?adminUsers():ADM.tab==='invites'?adminInvites():adminSettings()}
-function adminRedraw(){render()}
+/* a click changes only the part of the page that changed: the page, the sidebar frame and the scroll position stay */
+function adminRedraw(){const h=$('#admhead'),m=$('#admmain');if(!h||!m){render();return}h.innerHTML=adminHead();m.innerHTML=adminBody();renderAdminSide()}
 function delUser(n){confirmDlg('Xóa tài khoản “'+esc(n)+'”?','Xóa',()=>{ADM.users.find(u=>u.n===n).left=ADM_DELAY;adminRedraw();toast('Đã đánh dấu xóa')})}
 function delCode(c){confirmDlg('Xóa mã '+c+'?','Xóa',()=>{ADM.codes=ADM.codes.filter(x=>x.c!==c);adminRedraw();toast('Đã xóa mã')})}
 document.addEventListener('click',e=>{let el;const t=e.target;if(S.route!=='admin')return;
- if(el=t.closest('[data-atab]')){ADM.tab=el.dataset.atab;render();return}
- if(el=t.closest('[data-asub]')){ADM.sub=el.dataset.asub;render();return}
+ if(el=t.closest('[data-atab]')){ADM.tab=el.dataset.atab;adminRedraw();return}
+ if(el=t.closest('[data-asub]')){ADM.sub=el.dataset.asub;adminRedraw();return}
+ if(el=t.closest('[data-asort]')){ADM.sort={new:'az',az:'za',za:'new'}[ADM.sort];adminRedraw();return}
  if(el=t.closest('[data-adel]')){delUser(el.dataset.adel);return}
  if(el=t.closest('[data-aundo]')){ADM.users.find(u=>u.n===el.dataset.aundo).left=null;adminRedraw();toast('Đã hoàn tác');return}
  if(el=t.closest('[data-anew]')){const A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',r=n=>[...Array(n)].map(()=>A[Math.random()*A.length|0]).join('');ADM.codes.unshift({c:r(4)+'-'+r(4),by:null,use:null});adminRedraw();toast('Đã tạo mã mời');return}
  if(el=t.closest('[data-adc]')){delCode(el.dataset.adc);return}
 });
-document.addEventListener('input',e=>{if(e.target.id==='afilter'){ADM.f=e.target.value;const l=$('#alist');if(l)l.innerHTML=adminGroups()}});
+document.addEventListener('input',e=>{const id=e.target.id;
+ if(id==='afilter'){ADM.f=e.target.value;const l=$('#alist');if(l)l.innerHTML=adminGroups()}
+ if(id==='uq'){ADM.q=e.target.value;const l=$('#urows');if(l)l.innerHTML=adminRows()}});
 
 /* ---------- sheet actions ---------- */
 /* insert line: within 8px of a row border (outside the day column) a line with ⊕ appears; its click opens a new row there.
@@ -1454,6 +1465,8 @@ if(PEACH(S.route)&&!Q.get('theme')){S.uTheme=S.theme;applyTheme(LOGIN_THEME)}
 if(['users','invites','settings'].includes(Q.get('tab')))ADM.tab=Q.get('tab');
 if(Q.get('f'))ADM.f=Q.get('f');
 if(Q.get('sub')==='users')ADM.sub='users';
+if(['az','za'].includes(Q.get('sort')))ADM.sort=Q.get('sort');
+if(Q.get('q'))ADM.q=Q.get('q');
 if(Q.get('auth')==='up')S.auth='up';
 if(Q.get('user')==='1')S.signed=true;
 if(PER[Q.get('pk')])S.pk=Q.get('pk');
