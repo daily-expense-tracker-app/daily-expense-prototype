@@ -426,3 +426,13 @@ figure[id]{scroll-margin-top:64px}
 
 .daybox.bare{padding:6px 8px}
 .daybox.sbox{padding-top:13px}
+
+/* 9.x admin: deletion countdown bar, invite code, two-line row */
+.mono{font-family:ui-monospace,Consolas,monospace;font-weight:800;letter-spacing:.04em;font-size:13px}
+.set .row.two{align-items:center}.row .rsub{display:block;font-size:10.5px;font-weight:500;color:var(--mute);margin-top:1px}
+.set .row.pb{flex-direction:column;align-items:stretch;gap:5px}.row.pb .l{display:flex;justify-content:space-between;font-size:12px}
+.pbar{height:7px;border-radius:99px;background:#e5e7eb;overflow:hidden}.pbar i{display:block;height:100%;background:var(--exp);border-radius:99px}
+.chip-st.mute{background:#e9eef3;color:#475569}.chip-st.warn{background:#fee2e2;color:#b91c1c}
+.row .val.mut,.row .mut{color:var(--mute);font-weight:600}.row .val .mi{width:16px;height:16px;vertical-align:-3px}.row .val .del{color:var(--exp)}
+.input .ph{color:var(--mute)}
+.theme-peach .btn.pri{background:linear-gradient(135deg,#F26B3A,#B4431B);box-shadow:0 6px 14px #f26b3a44}
