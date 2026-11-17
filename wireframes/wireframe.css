@@ -436,3 +436,11 @@ figure[id]{scroll-margin-top:64px}
 .row .val.mut,.row .mut{color:var(--mute);font-weight:600}.row .val .mi{width:16px;height:16px;vertical-align:-3px}.row .val .del{color:var(--exp)}
 .input .ph{color:var(--mute)}
 .theme-peach .btn.pri{background:linear-gradient(135deg,#F26B3A,#B4431B);box-shadow:0 6px 14px #f26b3a44}
+/* 9.1 compact user list: one username per row, details expand under it; 9.2 inner tabs */
+.set .row.u{padding:8px 0}.set .row.u b{font-size:13px}
+.row .chv{transition:transform .15s;color:var(--mute)}.row .chv.open{transform:rotate(90deg)}
+.xp{margin:0 0 6px 4px;padding:0 0 0 10px;border-left:2px solid color-mix(in srgb,var(--t-acc) 35%,transparent)}
+.xp .row{padding:7px 0;font-size:12.5px}
+.seg.sub{background:none;border-radius:0;padding:0;border-bottom:1.5px solid var(--border);margin:0 0 10px}
+.seg.sub span{border-radius:0;padding:6px 0;margin-bottom:-1.5px;border-bottom:2.5px solid transparent}
+.seg.sub .on{background:none;box-shadow:none;border-bottom-color:var(--t-acc);color:var(--t-acc)}
