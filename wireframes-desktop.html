@@ -719,6 +719,10 @@ table.list{width:100%;border-collapse:collapse}
 .atool{display:flex;gap:12px;align-items:center}.atool .in{max-width:300px}.atool .sp{flex:1}
 .agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .card h3 .chip{margin-left:auto}
+.pbw{position:relative;width:170px;padding:7px 0}.pbw .pbar{width:100%!important}
+.pbw:hover::after,.pbw.show::after{content:attr(data-tip);white-space:pre;position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);background:#0f172a;color:#fff;font-size:12.5px;line-height:1.55;padding:7px 11px;border-radius:9px;z-index:6;box-shadow:0 8px 20px rgba(15,23,42,.3);pointer-events:none}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 4px 2px}
+.pager .btn[disabled]{opacity:.4;pointer-events:none}
 .sorth{font:inherit;font-weight:700;color:inherit;padding:0}.sorth:hover{color:var(--acc-d)}
 .btn.ic-only{padding:6px 8px}.btn .ic.rd{color:var(--exp)}
 .srow .mono{font-size:14px}
@@ -1209,19 +1213,30 @@ function settingsPage(){
 
 
 /* ---------- 9.x admin ---------- */
-const ADM_DELAY=120; // hours: 5 days from the mark to the permanent deletion
-const ADM={tab:'users',q:'',sort:'new',
- users:[{n:'an.pham',e:'an.pham@mail.vn',d:'03/11/2026',u:12,left:null},{n:'binh.le',e:'',d:'14/11/2026',u:0,left:null},{n:'chi.vo',e:'chi.vo@mail.vn',d:'20/10/2026',u:31,left:86},{n:'dung.ho',e:'',d:'02/10/2026',u:4,left:null},{n:'em.ly',e:'em.ly@mail.vn',d:'25/09/2026',u:57,left:null}]};
+const ADM_DELAY=7200; // minutes: 5 days from the mark to the permanent deletion
+const ADM_NOW=new Date(2026,10,30,11,8); // the mockup's fixed "now": 30/11/2026 11:08
+const ADM_PG=10; // rows per page, both tables
+const au=(n,e,d,u,left=null)=>({n,e,d,u,left});
+const ADM={tab:'users',q:'',sort:'new',pp:1,up:1,tip:false,
+ users:[au('binh.le','','28/11/2026',0),au('an.pham','an.pham@mail.vn','25/11/2026',12),au('quynh.dang','quynh.dang@mail.vn','22/11/2026',3),au('phuc.ho','','19/11/2026',8),au('oanh.le','oanh.le@mail.vn','15/11/2026',21),au('nam.bui','','11/11/2026',0),au('minh.tran','minh.tran@mail.vn','06/11/2026',44),au('lan.pham','','01/11/2026',17),au('khanh.do','khanh.do@mail.vn','27/10/2026',5),au('hoa.nguyen','hoa.nguyen@mail.vn','20/10/2026',63),au('giang.vu','','14/10/2026',9),au('em.ly','em.ly@mail.vn','25/09/2026',57),au('dung.ho','','02/10/2026',4,3300),au('chi.vo','chi.vo@mail.vn','20/10/2026',31,192),au('son.ta','son.ta@mail.vn','10/09/2026',26),au('thao.vu','','01/09/2026',2)]};
 const SORTS={new:'Mới nhất',az:'A → Z',za:'Z → A'};
-const leftTxt=h=>h>=24?`${Math.floor(h/24)} ngày ${h%24} giờ`:`${h} giờ`;
+const p2=n=>String(n).padStart(2,'0');
+const admLeft=m=>{const d=Math.floor(m/1440),h=Math.floor(m%1440/60),i=m%60;return[d&&d+' ngày',h&&h+' tiếng',i&&i+' phút'].filter(Boolean).join(' ')||'0 phút'};
+const admAt=m=>{const t=new Date(ADM_NOW.getTime()+m*60000);return `${p2(t.getHours())}:${p2(t.getMinutes())}, ${p2(t.getDate())}/${p2(t.getMonth()+1)}/${t.getFullYear()}`};
 const trashBtn=(attr,title)=>`<button class="btn sm ic-only" ${attr} title="${title}">${ic('trash','rd')}</button>`;
-const admUsers=()=>{const q=ADM.q.trim().toLowerCase();let l=ADM.users.filter(u=>!q||u.n.includes(q));
- if(ADM.sort==='az')l=[...l].sort((x,y)=>x.n.localeCompare(y.n));else if(ADM.sort==='za')l=[...l].sort((x,y)=>y.n.localeCompare(x.n));return l};
-function adminRows(){const l=admUsers();return l.length?l.map(u=>`<tr class="${u.left!=null?'mkd':''}"><td><b>${esc(u.n)}</b></td><td class="dim2">${u.e?esc(u.e):'—'}</td><td class="dim2">${u.d}</td><td class="r num">${u.u}</td><td class="r">${u.left!=null
-  ?`<div class="ccd"><span class="tag w">Sẽ bị xóa sau ${leftTxt(u.left)}</span><div class="pbar"><i style="width:${Math.round((ADM_DELAY-u.left)/ADM_DELAY*100)}%"></i></div><button class="btn sm ic-only" data-aundo="${esc(u.n)}" title="Hoàn tác">${ic('undo')}</button></div>`
-  :trashBtn(`data-adel="${esc(u.n)}"`,'Xóa tài khoản')}</td></tr>`).join(''):'<tr><td colspan="5" class="dim2">—</td></tr>'}
-function adminUsers(){const arrow=ADM.sort==='az'?' ↑':ADM.sort==='za'?' ↓':'';
- return `<div class="atool"><input class="in" id="uq" placeholder="Tìm tên đăng nhập" value="${esc(ADM.q)}" autocomplete="off"></div><div class="card p"><table class="atbl"><thead><tr><th><button class="sorth" data-asort>Tên đăng nhập${arrow}</button></th><th>Email</th><th>Tạo ngày</th><th class="r">Lần lưu</th><th></th></tr></thead><tbody id="urows">${adminRows()}</tbody></table></div>`}
+function admFiltered(){const q=ADM.q.trim().toLowerCase();return ADM.users.filter(u=>!q||u.n.includes(q))}
+function admPending(){return admFiltered().filter(u=>u.left!=null).sort((x,y)=>x.left-y.left)}
+function admRest(){let l=admFiltered().filter(u=>u.left==null);
+ if(ADM.sort==='az')l=[...l].sort((x,y)=>x.n.localeCompare(y.n));else if(ADM.sort==='za')l=[...l].sort((x,y)=>y.n.localeCompare(x.n));return l}
+function admPager(key,total){const n=Math.max(1,Math.ceil(total/ADM_PG));if(n<2)return '';const cur=Math.min(ADM[key],n);
+ return `<div class="pager"><span class="dim2">Trang ${cur} / ${n}</span><button class="btn sm ic-only" data-apg="${key}:-1" ${cur<=1?'disabled':''} title="Trang trước"><span style="display:flex;transform:rotate(180deg)">${ic('chev')}</span></button><button class="btn sm ic-only" data-apg="${key}:1" ${cur>=n?'disabled':''} title="Trang sau">${ic('chev')}</button></div>`}
+const admPage=(key,l)=>{const n=Math.max(1,Math.ceil(l.length/ADM_PG));ADM[key]=Math.min(ADM[key],n);return l.slice((ADM[key]-1)*ADM_PG,ADM[key]*ADM_PG)};
+function adminTables(){const pend=admPending(),rest=admRest();let h='';
+ if(pend.length){h+=`<div class="card p"><h3>Danh sách người dùng sẽ bị xóa<span class="chip">${pend.length}</span></h3><table class="atbl"><thead><tr><th>Tên đăng nhập</th><th>Email</th><th class="r">Lần lưu</th><th>Trạng thái xóa</th></tr></thead><tbody>${admPage('pp',pend).map((u,i)=>`<tr class="mkd"><td><b>${esc(u.n)}</b></td><td class="dim2">${u.e?esc(u.e):'—'}</td><td class="r num">${u.u}</td><td><div class="ccd"><div class="pbw${ADM.tip&&i===0?' show':''}" data-tip="Sẽ bị xóa vào: ${admAt(u.left)}&#10;Còn lại: ${admLeft(u.left)}"><div class="pbar"><i style="width:${Math.round((ADM_DELAY-u.left)/ADM_DELAY*100)}%"></i></div></div><button class="btn sm ic-only" data-aundo="${esc(u.n)}" title="Hoàn tác">${ic('undo')}</button></div></td></tr>`).join('')}</tbody></table>${admPager('pp',pend.length)}</div>`}
+ const arrow=ADM.sort==='az'?' ↑':ADM.sort==='za'?' ↓':'';
+ h+=`<div class="card p"><h3>Danh sách người dùng<span class="chip">${rest.length}</span></h3><table class="atbl"><thead><tr><th><button class="sorth" data-asort>Tên đăng nhập${arrow}</button></th><th>Email</th><th class="r">Lần lưu</th><th>Tham gia vào</th><th></th></tr></thead><tbody>${rest.length?admPage('up',rest).map(u=>`<tr><td><b>${esc(u.n)}</b></td><td class="dim2">${u.e?esc(u.e):'—'}</td><td class="r num">${u.u}</td><td class="dim2">${u.d}</td><td class="r">${trashBtn(`data-adel="${esc(u.n)}"`,'Xóa tài khoản')}</td></tr>`).join(''):'<tr><td colspan="5" class="dim2">—</td></tr>'}</tbody></table>${admPager('up',rest.length)}</div>`;
+ return h}
+function adminUsers(){return `<div class="atool"><input class="in" id="uq" placeholder="Tìm tên đăng nhập" value="${esc(ADM.q)}" autocomplete="off"></div><div id="utables" style="display:flex;flex-direction:column;gap:16px">${adminTables()}</div>`}
 function adminSettings(){return `<div class="card p" style="max-width:560px"><h3>Tài khoản</h3><div class="srow"><span>Tên đăng nhập</span><span class="val">admin</span></div><div class="srow"><span>Đổi mật khẩu</span><button class="btn sm" data-act="pw">Đổi</button></div><div class="srow"><button class="btn danger sm" data-act="signout">Đăng xuất</button></div></div>`}
 const ADM_T={users:'Người dùng',settings:'Cài đặt'};
 const adminHead=()=>`<h2>${ADM_T[ADM.tab]}</h2>`;
@@ -1229,15 +1244,17 @@ function adminPage(){return `<div class="wrap pg"><div class="adm"><div class="a
 function adminBody(){return ADM.tab==='users'?adminUsers():adminSettings()}
 /* a click changes only the part of the page that changed: the page, the sidebar frame and the scroll position stay */
 function adminRedraw(){const h=$('#admhead'),m=$('#admmain');if(!h||!m){render();return}h.innerHTML=adminHead();m.innerHTML=adminBody();renderAdminSide()}
-function delUser(n){confirmDlg('Xóa tài khoản “'+esc(n)+'”?','Xóa',()=>{ADM.users.find(u=>u.n===n).left=ADM_DELAY;adminRedraw();toast('Đã đánh dấu xóa')})}
+function adminTables2(){const t=$('#utables');if(t)t.innerHTML=adminTables()}
+function delUser(n){confirmDlg('Xóa tài khoản “'+esc(n)+'”?','Xóa',()=>{ADM.users.find(u=>u.n===n).left=ADM_DELAY;adminTables2();toast('Đã đánh dấu xóa')})}
 document.addEventListener('click',e=>{let el;const t=e.target;if(S.route!=='admin')return;
  if(el=t.closest('[data-atab]')){ADM.tab=el.dataset.atab;adminRedraw();return}
- if(el=t.closest('[data-asort]')){ADM.sort={new:'az',az:'za',za:'new'}[ADM.sort];adminRedraw();return}
+ if(el=t.closest('[data-asort]')){ADM.sort={new:'az',az:'za',za:'new'}[ADM.sort];ADM.up=1;adminTables2();return}
+ if(el=t.closest('[data-apg]')){const[k,d]=el.dataset.apg.split(':');ADM[k]+=+d;adminTables2();return}
  if(el=t.closest('[data-adel]')){delUser(el.dataset.adel);return}
- if(el=t.closest('[data-aundo]')){ADM.users.find(u=>u.n===el.dataset.aundo).left=null;adminRedraw();toast('Đã hoàn tác');return}
+ if(el=t.closest('[data-aundo]')){ADM.users.find(u=>u.n===el.dataset.aundo).left=null;adminTables2();toast('Đã hoàn tác');return}
 });
 document.addEventListener('input',e=>{const id=e.target.id;
- if(id==='uq'){ADM.q=e.target.value;const l=$('#urows');if(l)l.innerHTML=adminRows()}});
+ if(id==='uq'){ADM.q=e.target.value;ADM.pp=ADM.up=1;adminTables2()}});
 
 /* ---------- sheet actions ---------- */
 /* insert line: within 8px of a row border (outside the day column) a line with ⊕ appears; its click opens a new row there.
@@ -1453,6 +1470,8 @@ if(PEACH(S.route)&&!Q.get('theme')){S.uTheme=S.theme;applyTheme(LOGIN_THEME)}
 if(['users','settings'].includes(Q.get('tab')))ADM.tab=Q.get('tab');
 if(['az','za'].includes(Q.get('sort')))ADM.sort=Q.get('sort');
 if(Q.get('q'))ADM.q=Q.get('q');
+if(+Q.get('up')>1)ADM.up=+Q.get('up');
+if(Q.get('tip')==='1')ADM.tip=true;
 if(Q.get('auth')==='up')S.auth='up';
 if(Q.get('user')==='1')S.signed=true;
 if(PER[Q.get('pk')])S.pk=Q.get('pk');
