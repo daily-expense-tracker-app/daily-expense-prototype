@@ -890,7 +890,6 @@ function renderAdminSide(){
  const on=k=>ADM.tab===k?' on':'',tt=l=>S.col?` title="${esc(l)}"`:'';
  $('#side').innerHTML=`<div class="brandrow"><button class="brand" data-atab="users"><div class="logo">₫</div><span>Sổ chi tiêu</span></button></div>
  <button class="nav${on('users')}" data-atab="users" ${tt('Người dùng')}>${ic('listv')}<span>Người dùng</span></button>
- <button class="nav${on('invites')}" data-atab="invites" ${tt('Mã mời')}>${ic('key')}<span>Mã mời</span></button>
  <button class="nav${on('settings')}" data-atab="settings" ${tt('Cài đặt')}>${ic('gear')}<span>Cài đặt</span></button>
  <div class="spacer"></div>
  <div class="me"><div class="av">A</div><div class="ml"><b>admin</b><small>Quản trị</small></div><button class="nav ico" data-act="signout" title="Đăng xuất">${ic('logout')}</button></div>
@@ -1211,9 +1210,8 @@ function settingsPage(){
 
 /* ---------- 9.x admin ---------- */
 const ADM_DELAY=120; // hours: 5 days from the mark to the permanent deletion
-const ADM={tab:'users',sub:'admin',f:'',q:'',sort:'new',
- users:[{n:'an.pham',e:'an.pham@mail.vn',d:'03/11/2026',u:12,left:null},{n:'binh.le',e:'',d:'14/11/2026',u:0,left:null},{n:'chi.vo',e:'chi.vo@mail.vn',d:'20/10/2026',u:31,left:86},{n:'dung.ho',e:'',d:'02/10/2026',u:4,left:null},{n:'em.ly',e:'em.ly@mail.vn',d:'25/09/2026',u:57,left:null}],
- codes:[{c:'K7QM-2PXR',by:null,use:null},{c:'H4WB-9TNC',by:null,use:null},{c:'8GCA-1HXN',by:null,use:'chi.vo'},{c:'3ZD8-EF6J',by:'an.pham',use:null},{c:'RT2K-M8VQ',by:'an.pham',use:'binh.le'},{c:'6PJW-V2KD',by:'chi.vo',use:null}]};
+const ADM={tab:'users',q:'',sort:'new',
+ users:[{n:'an.pham',e:'an.pham@mail.vn',d:'03/11/2026',u:12,left:null},{n:'binh.le',e:'',d:'14/11/2026',u:0,left:null},{n:'chi.vo',e:'chi.vo@mail.vn',d:'20/10/2026',u:31,left:86},{n:'dung.ho',e:'',d:'02/10/2026',u:4,left:null},{n:'em.ly',e:'em.ly@mail.vn',d:'25/09/2026',u:57,left:null}]};
 const SORTS={new:'Mới nhất',az:'A → Z',za:'Z → A'};
 const leftTxt=h=>h>=24?`${Math.floor(h/24)} ngày ${h%24} giờ`:`${h} giờ`;
 const trashBtn=(attr,title)=>`<button class="btn sm ic-only" ${attr} title="${title}">${ic('trash','rd')}</button>`;
@@ -1224,34 +1222,21 @@ function adminRows(){const l=admUsers();return l.length?l.map(u=>`<tr class="${u
   :trashBtn(`data-adel="${esc(u.n)}"`,'Xóa tài khoản')}</td></tr>`).join(''):'<tr><td colspan="5" class="dim2">—</td></tr>'}
 function adminUsers(){const arrow=ADM.sort==='az'?' ↑':ADM.sort==='za'?' ↓':'';
  return `<div class="atool"><input class="in" id="uq" placeholder="Tìm tên đăng nhập" value="${esc(ADM.q)}" autocomplete="off"></div><div class="card p"><table class="atbl"><thead><tr><th><button class="sorth" data-asort>Tên đăng nhập${arrow}</button></th><th>Email</th><th>Tạo ngày</th><th class="r">Lần lưu</th><th></th></tr></thead><tbody id="urows">${adminRows()}</tbody></table></div>`}
-function adminOwn(){const mine=ADM.codes.filter(c=>!c.by),un=mine.filter(c=>!c.use),used=mine.filter(c=>c.use);
- return `<div class="agrid"><div class="card p"><h3>Chưa dùng · ${un.length}</h3>${un.map(c=>`<div class="srow"><span class="mono">${c.c}</span>${trashBtn(`data-adc="${c.c}"`,'Xóa mã')}</div>`).join('')}</div>
- <div class="card p"><h3>Đã dùng · ${used.length}</h3>${used.map(c=>`<div class="srow"><span class="mono">${c.c}</span><span class="dim2">→ ${esc(c.use)}</span></div>`).join('')}</div></div>`}
-function adminGroups(){const f=ADM.f.trim().toLowerCase(),by={};ADM.codes.filter(c=>c.by&&(!f||c.by.includes(f))).forEach(c=>(by[c.by]=by[c.by]||[]).push(c));
- const ns=Object.keys(by).sort();
- return ns.length?ns.map(n=>`<div class="card p"><h3>${esc(n)}<span class="chip">${by[n].length} mã</span></h3>${by[n].map(c=>`<div class="srow"><span class="mono">${c.c}</span><span class="dim2">${c.use?'→ '+esc(c.use):'—'}</span></div>`).join('')}</div>`).join(''):''}
-function adminInvites(){return ADM.sub==='admin'?`<div class="atool"><span class="sp"></span><button class="btn pri" data-anew>${ic('add','sm')}Tạo mã mời</button></div>${adminOwn()}`
- :`<div class="atool"><input class="in" id="afilter" placeholder="Lọc theo tên người dùng" value="${esc(ADM.f)}" autocomplete="off"></div><div class="agrid" id="alist">${adminGroups()}</div>`}
 function adminSettings(){return `<div class="card p" style="max-width:560px"><h3>Tài khoản</h3><div class="srow"><span>Tên đăng nhập</span><span class="val">admin</span></div><div class="srow"><span>Đổi mật khẩu</span><button class="btn sm" data-act="pw">Đổi</button></div><div class="srow"><button class="btn danger sm" data-act="signout">Đăng xuất</button></div></div>`}
-const ADM_T={users:'Người dùng',invites:'Mã mời',settings:'Cài đặt'};
-const adminHead=()=>`<h2>${ADM_T[ADM.tab]}</h2>${ADM.tab==='invites'?`<div class="aseg"><button class="${ADM.sub==='admin'?'on':''}" data-asub="admin">Quản trị</button><button class="${ADM.sub==='users'?'on':''}" data-asub="users">Người dùng</button></div>`:''}`;
+const ADM_T={users:'Người dùng',settings:'Cài đặt'};
+const adminHead=()=>`<h2>${ADM_T[ADM.tab]}</h2>`;
 function adminPage(){return `<div class="wrap pg"><div class="adm"><div class="ahead" id="admhead">${adminHead()}</div><div id="admmain" style="display:flex;flex-direction:column;gap:16px">${adminBody()}</div></div></div>`}
-function adminBody(){return ADM.tab==='users'?adminUsers():ADM.tab==='invites'?adminInvites():adminSettings()}
+function adminBody(){return ADM.tab==='users'?adminUsers():adminSettings()}
 /* a click changes only the part of the page that changed: the page, the sidebar frame and the scroll position stay */
 function adminRedraw(){const h=$('#admhead'),m=$('#admmain');if(!h||!m){render();return}h.innerHTML=adminHead();m.innerHTML=adminBody();renderAdminSide()}
 function delUser(n){confirmDlg('Xóa tài khoản “'+esc(n)+'”?','Xóa',()=>{ADM.users.find(u=>u.n===n).left=ADM_DELAY;adminRedraw();toast('Đã đánh dấu xóa')})}
-function delCode(c){confirmDlg('Xóa mã '+c+'?','Xóa',()=>{ADM.codes=ADM.codes.filter(x=>x.c!==c);adminRedraw();toast('Đã xóa mã')})}
 document.addEventListener('click',e=>{let el;const t=e.target;if(S.route!=='admin')return;
  if(el=t.closest('[data-atab]')){ADM.tab=el.dataset.atab;adminRedraw();return}
- if(el=t.closest('[data-asub]')){ADM.sub=el.dataset.asub;adminRedraw();return}
  if(el=t.closest('[data-asort]')){ADM.sort={new:'az',az:'za',za:'new'}[ADM.sort];adminRedraw();return}
  if(el=t.closest('[data-adel]')){delUser(el.dataset.adel);return}
  if(el=t.closest('[data-aundo]')){ADM.users.find(u=>u.n===el.dataset.aundo).left=null;adminRedraw();toast('Đã hoàn tác');return}
- if(el=t.closest('[data-anew]')){const A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',r=n=>[...Array(n)].map(()=>A[Math.random()*A.length|0]).join('');ADM.codes.unshift({c:r(4)+'-'+r(4),by:null,use:null});adminRedraw();toast('Đã tạo mã mời');return}
- if(el=t.closest('[data-adc]')){delCode(el.dataset.adc);return}
 });
 document.addEventListener('input',e=>{const id=e.target.id;
- if(id==='afilter'){ADM.f=e.target.value;const l=$('#alist');if(l)l.innerHTML=adminGroups()}
  if(id==='uq'){ADM.q=e.target.value;const l=$('#urows');if(l)l.innerHTML=adminRows()}});
 
 /* ---------- sheet actions ---------- */
@@ -1465,9 +1450,7 @@ const [rt0,qs0]=location.hash.replace('#/','').split('?'),Q=new URLSearchParams(
 S.route=ROUTE_OK[rt0]?rt0:'period';
 applyTheme(THEMES.some(t=>t.id===Q.get('theme'))?Q.get('theme'):'teal');
 if(PEACH(S.route)&&!Q.get('theme')){S.uTheme=S.theme;applyTheme(LOGIN_THEME)}
-if(['users','invites','settings'].includes(Q.get('tab')))ADM.tab=Q.get('tab');
-if(Q.get('f'))ADM.f=Q.get('f');
-if(Q.get('sub')==='users')ADM.sub='users';
+if(['users','settings'].includes(Q.get('tab')))ADM.tab=Q.get('tab');
 if(['az','za'].includes(Q.get('sort')))ADM.sort=Q.get('sort');
 if(Q.get('q'))ADM.q=Q.get('q');
 if(Q.get('auth')==='up')S.auth='up';
@@ -1493,7 +1476,6 @@ if(Q.get('day')){const d=$(`.cal .d[data-day="${Q.get('day')}"]`);if(d){const r=
 if(Q.get('edit')==='1'){const r=P().exp[P().exp.length-1];S.edit={id:r.id,col:'a'};refresh()}
 const dlg=Q.get('dlg');
 if(dlg==='deluser')delUser('an.pham');
-if(dlg==='delcode')delCode('K7QM-2PXR');
 if(dlg==='newperiod')newPeriod();
 if(Q.get('per')==='1'&&S.route==='settings'){S.setPer=true;render()}
 if(dlg==='cat')catDialog('health');
