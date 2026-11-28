@@ -455,3 +455,9 @@ figure[id]{scroll-margin-top:64px}
 .undo{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--t-acc-l);color:var(--t-acc);flex:none}.undo .mi{width:18px;height:18px}
 
 .input .eye{margin-left:auto;color:var(--mute);display:flex}.input .eye .mi{width:16px;height:16px}
+/* 9.1 phone: one card per user, two sections with a count chip */
+.set-grp .cnt{margin-left:8px;vertical-align:1px}
+.ucard{margin-bottom:8px}.ucard .row.u{padding:4px 0}.ucard .xp{margin-top:4px;border-top:1px solid var(--border);padding-top:2px}
+.ucard .pbx{padding:2px 0 4px}
+.pgm{display:flex;align-items:center;justify-content:flex-end;gap:7px;font-size:11.5px;color:var(--mute);padding:2px 2px 6px}
+.pgb{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);background:#fff;color:var(--t-acc);display:grid;place-items:center}.pgb .mi{width:16px;height:16px}.pgb.off{opacity:.4}
