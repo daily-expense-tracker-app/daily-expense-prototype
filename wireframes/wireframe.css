@@ -475,5 +475,7 @@ figure[id]{scroll-margin-top:64px}
 .pvp-brand{display:flex;align-items:center;justify-content:flex-start;gap:7px;font-weight:800;font-size:12px}.pvp-brand .logo{width:24px;height:24px;font-size:12px;border-radius:7px;margin:0;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#F26B3A,#B4431B);color:#fff}
 .pvp h1{font-size:19px;line-height:1.15;margin:16px 0 2px}.pvp-upd{color:var(--mute);font-size:9.5px;margin:0 0 10px}
 .pvp h2{font-size:12px;margin:12px 0 4px}.pvp p{margin:0 0 6px}.pvp ul{margin:0;padding-left:14px}.pvp li{margin:0 0 4px}
-.pvs,.pvs-h,.pvs-d{display:block;height:6px;border-radius:3px;background:#0f172a1f;margin:0 0 5px}.pvs-h{width:46%;height:8px;margin:12px 0 7px;background:#0f172a40}.pvs-d{width:34%;height:5px;margin:2px 0 12px}
+.pvp h1+p{color:var(--mute);font-size:9.5px;margin:0 0 10px}.pvp p,.pvp li{text-align:justify}
+.pvp a{color:#B4431B;font-weight:700;text-decoration:none}
+.pvp-end{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
 .pvp-back{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:#B4431B}
