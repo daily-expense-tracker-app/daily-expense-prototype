@@ -1,6 +1,6 @@
 # UI change plan
 
-Based on: UI commit `5dc2cda` (daily-expense-ui) · 2026-11-17
+Based on: UI commit `7e25204` (daily-expense-ui) · 2026-11-29
 How to use: implement the items in the suggested order; each is independent unless it names a dependency. When an item is done, tell the user, so the next run of the skill marks it implemented and removes it from the wireframe's planned list.
 **Wireframe structure (changed 12/11/2026):** the wireframe is no longer one page. `wireframes.html` is an entry page with a menu; the frames are in `wireframes/<page>.html` (start, period, goals, stats, savings, periods, settings, system), each page with its phone frames first and its desktop frames after. Frame anchors are unchanged; refer to a frame as `wireframes/<page>.html#<anchor>` (e.g. `wireframes/savings.html#s7-4`). Old links `wireframes.html#<anchor>` still forward to the right page. References already in the UI repo stay as they are.
 Sizes: phone frames are the app scaled by 0.77 (`wireframe px / 0.77`); the values below are already app px. The desktop page `wireframes-desktop.html` is drawn at the app's real size (1440 × 900), so its CSS values are app px as they are.
@@ -8,7 +8,7 @@ Theme tokens: the desktop mockup uses its own variable names; in the app use the
 Rules behind every item: `docs/screen-registry.md` → "Baseline and planned changes" (the user's decisions with reasons). Read the entry an item names.
 
 ## Order and dependencies
-No open item: P43–P50 were built in the UI (see Implemented). The next items come from new wireframe changes (the admin page 9.x is a draft for approval, see the registry).
+No open item: P43–P50 were built in the UI (see Implemented). The admin page 9.x was built in the UI by `0d1396c` (ticket #12). The next items come from new wireframe changes.
 
 ## Open for the user
 Decisions made while building the desktop layout, to confirm or reverse:

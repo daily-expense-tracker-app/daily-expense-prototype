@@ -4,7 +4,7 @@
   // which page holds a frame: by screen number (s5-6b → 5.6), so new variants of a screen need no change here
   var BY_NUM = { '8.0': 'start', '8.1': 'start', '8.4': 'start', '5.0': 'period', '5.1': 'period', '5.4': 'period', '5.5': 'period',
     '5.9': 'period', '5.2': 'goals', '5.6': 'goals', '5.7': 'goals', '5.3': 'stats', '5.10': 'savings', '7': 'savings',
-    '2': 'periods', '4': 'periods', '6': 'settings', '8.2': 'settings', '8.3': 'settings', '8.5': 'settings', '9': 'admin' };
+    '2': 'periods', '4': 'periods', '6': 'settings', '8.2': 'settings', '8.3': 'settings', '9': 'admin' };
   var OTHER = { toast: 'period', upd: 'system', 'err-boot': 'system', 'err-crash': 'system' };
   function pageOf(id) {
     if (OTHER[id]) return OTHER[id];

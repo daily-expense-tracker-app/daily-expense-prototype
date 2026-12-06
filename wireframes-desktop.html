@@ -154,7 +154,7 @@ h1{font-size:24px;margin:0}
 .tab.dis{opacity:.4;pointer-events:none}
 .tab .n{background:var(--acc-l);color:var(--acc-d);border-radius:99px;font-size:11px;padding:1px 7px}
 .ink{position:absolute;bottom:-1px;height:3px;border-radius:3px;background:var(--acc);transition:left .3s var(--ease),width .3s var(--ease)}
-.strip{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-bottom:10px;flex:none}.strip .s3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;min-width:0}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;margin-bottom:10px;flex:none}.strip .s3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;min-width:0}
 .sc{padding:7px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px;transition:transform .2s var(--ease),box-shadow .2s}
 .sc:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.08)}
 .sc small{color:var(--mute);font-weight:600}
@@ -166,7 +166,7 @@ h1{font-size:24px;margin:0}
 #tabbody{flex:1;min-height:0;display:flex;flex-direction:column}
 #tabbody>*{flex:1;min-height:0}#tabbody>.pp{flex:0 1 auto}
 .sbody{overflow:auto;padding:2px 4px 14px 2px}
-.pp{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);gap:14px;align-items:start;transition:grid-template-columns .32s var(--ease),gap .32s var(--ease)}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:minmax(0,1fr);gap:14px;align-items:start;transition:grid-template-columns .32s var(--ease),gap .32s var(--ease)}
 .pp.nr{grid-template-columns:minmax(0,1fr) 0px;gap:0}
 
 /* sheet */
@@ -226,6 +226,12 @@ td.day:hover .dtile{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,
 .rowx{position:absolute;right:6px;top:50%;transform:translateY(-50%) scale(.6);width:24px;height:24px;border-radius:7px;color:var(--mute);background:#fff;border:1px solid var(--line);display:grid;place-items:center;opacity:0;transition:.16s var(--ease)}
 tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
 .rowx:hover{background:#ffe4e6;color:var(--exp);border-color:#fecdd3}
+/* drag a row by its grip (left of Mô tả, on hover) onto another day's rows: only its date changes */
+.sheet td.c.cd:not(.edit){padding-left:16px}
+.grip{position:absolute;left:0;top:50%;transform:translateY(-50%);width:12px;height:24px;display:grid;place-items:center;color:var(--mute);cursor:grab;opacity:0;transition:opacity .16s}.grip .ic{width:14px;height:14px}
+tr.row:hover .grip{opacity:1}.grip:hover{color:var(--acc)}
+.sheet tr.row.dragging td:not(.day){opacity:.45}
+.sheet tr.row.dropto td{background:var(--acc-l)}
 .sheet tr.ghost td{border-right:0;height:32px;color:var(--mute);cursor:pointer;background:transparent;border-bottom:1px dashed transparent;transition:background .18s,color .18s,border-color .18s}
 .sheet tr.ghost .gh{transition:.2s var(--ease);display:flex;align-items:center;gap:8px;font-weight:600}
 .sheet tr.ghost td{border-bottom:1px dashed color-mix(in srgb,var(--acc) 35%,#fff)}
@@ -618,11 +624,6 @@ table.list{width:100%;border-collapse:collapse}
 .lgbrand{display:flex;align-items:center;gap:10px}
 .lgbrand span{display:flex;flex-direction:column;font-weight:800;font-size:15px;line-height:1.2}
 .lgbrand small{font-weight:600;font-size:11px;color:var(--mute)}
-.help-q{position:relative;display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border-radius:50%;border:1px solid var(--mute);font-size:10px;font-weight:700;line-height:1;cursor:help}
-/* the tip opens on hover (mouse), keyboard focus and tap (a click toggles .open; a title never shows on a phone) */
-.help-q.open:after,.help-q:focus-visible:after{content:attr(data-tip);position:absolute;left:-8px;bottom:calc(100% + 9px);width:min(230px,64vw);padding:9px 11px;border-radius:10px;background:var(--ink);color:#fff;font-weight:500;font-size:12px;line-height:1.4;text-align:left;letter-spacing:0;box-shadow:0 10px 24px -8px rgba(15,23,42,.4);z-index:30;pointer-events:none}
-@media(hover:hover){.help-q:hover:after{content:attr(data-tip);position:absolute;left:-8px;bottom:calc(100% + 9px);width:min(230px,64vw);padding:9px 11px;border-radius:10px;background:var(--ink);color:#fff;font-weight:500;font-size:12px;line-height:1.4;text-align:left;letter-spacing:0;box-shadow:0 10px 24px -8px rgba(15,23,42,.4);z-index:30;pointer-events:none}}
-@media(max-width:820px){.help-q{width:24px;height:24px;font-size:13px;margin-left:8px}}
 .lgcard label{display:flex;flex-direction:column;gap:7px}
 .lgcard label .lt{display:flex;align-items:center;min-height:20px}
 .lgcard .sub{color:var(--mute);margin:-6px 0 4px}
@@ -740,6 +741,7 @@ table.list{width:100%;border-collapse:collapse}
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M12.6 12L8.7 8.1q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.6 4.6q.15.15.213.325t.062.375t-.062.375t-.213.325l-4.6 4.6q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7z"/></symbol>
 <symbol id="i-drop" viewBox="0 0 24 24"><path d="M11.475 14.475L7.85 10.85q-.075-.075-.112-.162T7.7 10.5q0-.2.138-.35T8.2 10h7.6q.225 0 .363.15t.137.35q0 .05-.15.35l-3.625 3.625q-.125.125-.25.175T12 14.7t-.275-.05t-.25-.175"/></symbol>
 <symbol id="i-expand" viewBox="0 0 24 24"><path d="M12 14.95q-.2 0-.375-.062t-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213T12 14.95"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 20q-.825 0-1.412-.587T7 18t.588-1.412T9 16t1.413.588T11 18t-.587 1.413T9 20m6 0q-.825 0-1.412-.587T13 18t.588-1.412T15 16t1.413.588T17 18t-.587 1.413T15 20m-6-6q-.825 0-1.412-.587T7 12t.588-1.412T9 10t1.413.588T11 12t-.587 1.413T9 14m6 0q-.825 0-1.412-.587T13 12t.588-1.412T15 10t1.413.588T17 12t-.587 1.413T15 14M9 8q-.825 0-1.412-.587T7 6t.588-1.412T9 4t1.413.588T11 6t-.587 1.413T9 8m6 0q-.825 0-1.412-.587T13 6t.588-1.412T15 4t1.413.588T17 6t-.587 1.413T15 8"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m12 13.4l-4.9 4.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7l4.9-4.9l-4.9-4.9q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.9 4.9l4.9-4.9q.275-.275.7-.275t.7.275t.275.7t-.275.7L13.4 12l4.9 4.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275z"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 14q-.425 0-.712-.288T4 13t.288-.712T5 12h5q.425 0 .713.288T11 13t-.288.713T10 14zm0-4q-.425 0-.712-.288T4 9t.288-.712T5 8h9q.425 0 .713.288T15 9t-.288.713T14 10zm0-4q-.425 0-.712-.288T4 5t.288-.712T5 4h9q.425 0 .713.288T15 5t-.288.713T14 6zm8 13v-1.65q0-.2.075-.387t.225-.338l5.225-5.2q.225-.225.5-.325t.55-.1q.3 0 .575.113t.5.337l.925.925q.2.225.313.5t.112.55t-.1.563t-.325.512l-5.2 5.2q-.15.15-.337.225T15.65 20H14q-.425 0-.712-.287T13 19m6.575-4.6l.925-.975l-.925-.925l-.95.95zM14.5 18.5h.95l3.025-3.05l-.45-.475l-.475-.45l-3.05 3.025zm0 0v-.95l3.05-3.025l.925.925l-3.025 3.05z"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><path d="M8.1 21.213q-1.825-.788-3.175-2.138T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2q.425 0 .713.288T13 3v7.275q.45.275.725.713T14 12q0 .825-.587 1.413T12 14t-1.412-.587T10 12q0-.575.275-1.025t.725-.7v-2.15q-1.3.35-2.15 1.413T8 12q0 1.65 1.175 2.825T12 16t2.825-1.175T16 12q0-.65-.187-1.2T15.3 9.75q-.25-.35-.225-.775t.3-.7q.3-.3.713-.3t.662.35q.575.775.913 1.7T18 12q0 2.5-1.75 4.25T12 18t-4.25-1.75T6 12q0-2.25 1.425-3.912T11 6.075V4.05q-2.975.375-4.988 2.625T4 12q0 3.35 2.325 5.675T12 20t5.675-2.325T20 12q0-1.45-.475-2.738t-1.35-2.337q-.275-.325-.275-.75t.3-.725t.713-.287t.687.337q1.125 1.325 1.763 2.975T22 12q0 2.075-.788 3.9t-2.137 3.175t-3.175 2.138T12 22t-3.9-.788"/></symbol>
@@ -979,7 +981,7 @@ function authCard(x=''){const up=S.auth==='up';return `<form class="lgcard${up?'
 <h3 id="lg-t">${up?'Tạo tài khoản':'Chào mừng trở lại'}</h3>
 <label>Tên đăng nhập<input id="lg-u" class="in" value="${up?'':'luu.minh'}" autocomplete="${up?'off':'username'}"></label>
 <label>Mật khẩu<span class=\"pwx\"><input id="lg-p" class="in" type="password" value="${up?'':'••••••••'}" autocomplete="${up?'new-password':'current-password'}"><i class=\"pweye\">${ic('eye')}</i></span></label>
-<div class="lg-more"${up?'':' inert'}><div><label>Nhập lại mật khẩu<span class=\"pwx\"><input class="in" type="password" autocomplete="new-password"><i class=\"pweye\">${ic('eye')}</i></span></label><label><span class="lt">Mã mời<span class="help-q" tabindex="0" role="button" aria-label="Mã mời là gì?" data-tip="Mã mời là mã được cấp bởi quản trị viên, dành cho người dùng truy cập sớm.">?</span></span><input class="in" placeholder="XXXX-XXXX" autocomplete="off"></label></div></div>
+<div class="lg-more"${up?'':' inert'}><div><label>Nhập lại mật khẩu<span class=\"pwx\"><input class="in" type="password" autocomplete="new-password"><i class=\"pweye\">${ic('eye')}</i></span></label></div></div>
 <button class="btn pri" id="lg-go">${up?'Tạo tài khoản':'Đăng nhập'}</button>
 <div class="or" id="lg-or">${up?'Đã có tài khoản?':'Chưa có tài khoản?'}</div>
 <button type="button" class="btn alt" id="lg-sw" data-au="${up?'in':'up'}">${up?'Đăng nhập':'Tạo tài khoản mới'}</button></form>`}
@@ -1077,7 +1079,7 @@ function sheetHTML(){
 function badge(r){const T=S.tab==='inc'?INC:CATS,c=T[r.t];return `<span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span>${c.n}`}
 function cells(r,ro){
  const E=S.edit&&S.edit.id===r.id?S.edit.col:null,T=S.tab==='inc'?INC:CATS,tb=ro?-1:0;
- const desc=E==='s'?`<td class="c edit cd" data-id="${r.id}" data-col="s"><input class="cell-in fld" data-e value="${esc(r.s)}"></td>`:`<td class="c cd" tabindex="${tb}" data-id="${r.id}" data-col="s">${r.w?walTag(r.w):r.s?esc(r.s):`<span class="mute">${T[r.t].n}</span>`}</td>`;
+ const desc=E==='s'?`<td class="c edit cd" data-id="${r.id}" data-col="s"><input class="cell-in fld" data-e value="${esc(r.s)}"></td>`:`<td class="c cd" tabindex="${tb}" data-id="${r.id}" data-col="s">${ro?'':`<span class="grip" draggable="true" data-grip="${r.id}" title="Kéo sang ngày khác">${ic('grip')}</span>`}${r.w?walTag(r.w):r.s?esc(r.s):`<span class="mute">${T[r.t].n}</span>`}</td>`;
  const v=sign(r),hi=S.tab==='exp'&&r.a>=LARGE;
  const amt=E==='a'?`<td class="c edit r" data-id="${r.id}" data-col="a"><input class="cell-in fld r" data-e inputmode="numeric" value="${fmt(r.a)}"></td>`:`<td class="c r" tabindex="${tb}" data-id="${r.id}" data-col="a"><b class="${v<0?'neg':'pos'}" style="${S.tab==='exp'&&!hi?'color:var(--ink)':''}">${sgn(v)}</b></td>`;
  const tag=`<td class="c" tabindex="${tb}" data-id="${r.id}" data-col="t">${badge(r)}${ro?'':`<button class="rowx" data-del="${r.id}" title="Xóa dòng (Del)">${ic('close','sm')}</button>`}</td>`;
@@ -1201,13 +1203,12 @@ function savingsPage(){
 function settingsPage(){
  const p=PER.oct;
  const row=(l,v,a)=>`<div class="srow"><span>${l}</span><span class="val ${a?'edit':''}" ${a?`data-sedit="${a}"`:''}>${v}</span></div>`;
- return `<div class="wrap pg"><div class="set"><nav class="snav">${S.setPer?'<button class="nav" data-jump="g1">Kỳ hiện tại</button>':''}<button class="nav" data-jump="g2">Giao diện</button><button class="nav" data-jump="g3">Tài khoản</button><button class="nav" data-jump="g3b">Mã mời</button><button class="nav" data-jump="g4">Dữ liệu</button></nav>
+ return `<div class="wrap pg"><div class="set"><nav class="snav">${S.setPer?'<button class="nav" data-jump="g1">Kỳ hiện tại</button>':''}<button class="nav" data-jump="g2">Giao diện</button><button class="nav" data-jump="g3">Tài khoản</button><button class="nav" data-jump="g4">Dữ liệu</button></nav>
  <div style="display:flex;flex-direction:column;gap:18px">
  ${S.setPer?`<div class="card p" id="g1"><h3>Cài đặt cho kỳ hiện tại <span class="chip" style="margin-left:auto">${p.name}</span></h3><div class="mute" style="font-size:13px;margin-bottom:4px">${p.range}</div>
   ${row('Tô màu khoản chi lớn từ',`<span>${LARGE}</span>`,'large')}</div>`:''}
  <div class="card p" id="g2"><h3>Giao diện</h3><div class="themes">${THEMES.map(t=>`<button class="th${S.theme===t.id?' on':''}" data-theme="${t.id}"><i style="background:linear-gradient(135deg,${t.g1},${t.g2})"></i>${t.n}</button>`).join('')}</div></div>
  <div class="card p" id="g3"><h3>Tài khoản</h3>${row('Tên đăng nhập',esc(S.user))}${row('Email',S.email?esc(S.email):'—','email')}<div class="srow"><span>Đổi mật khẩu</span><button class="btn sm" data-act="pw">Đổi</button></div><div class="srow"><button class="btn danger sm" data-act="signout">Đăng xuất</button></div></div>
- <div class="card p" id="g3b"><h3>Mã mời · 3/5</h3>${['K7QM-2PXR','H4WB-9TNC','3ZD8-EF6J'].map(c=>`<div class="srow"><span class="mono">${c}</span><button class="btn sm" data-act="copycode">Sao chép</button></div>`).join('')}<div class="srow"><span class="mono">RT2K-M8VQ</span><span class="val">binh.le</span></div><div class="srow"><span class="mono">8GCA-1HXN</span><span class="val">chi.vo</span></div><div class="srow"><span></span><button class="btn pri sm" data-act="newcode">Tạo mã mời</button></div></div>
  <div class="card p" id="g4"><h3>Dữ liệu</h3><div class="srow"><span>Xuất dữ liệu</span><span class="val">20/10/2026 <button class="btn sm" data-act="export">Xuất</button></span></div>
   <div class="drop" id="drop" style="margin-top:8px"><b>Nhập dữ liệu</b><div style="margin:4px 0 10px">Kéo tệp .json vào đây hoặc</div><button class="btn sm" data-act="import">Chọn tệp</button></div></div>
  <div class="mute" style="text-align:center;font-size:12px">2.1.2</div></div></div></div>`;
@@ -1293,8 +1294,6 @@ function ctxMenu(e,id){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const t=e.target;let el;
- if(el=t.closest('.help-q')){e.preventDefault();const o=el.classList.contains('open');$$('.help-q.open').forEach(x=>x.classList.toggle('open',false));if(!o)el.classList.add('open');return}
- $$('.help-q.open').forEach(x=>x.classList.toggle('open',false));
  if(el=t.closest('[data-adx]')||t.id==='adlg'){closeAuthDlg();return}
  if(S.route==='welcome'&&(el=t.closest('[data-gup],[data-go=login]'))){e.preventDefault();openAuthDlg(el.hasAttribute('data-gup')?'up':'in');return}
  if(el=t.closest('[data-wfsign]')){const pg=$('#page'),y=pg.scrollTop;S.signed=!S.signed;render();pg.scrollTop=y;return}
@@ -1356,8 +1355,6 @@ function act(a,el){
  else if(a==='newsv'){S.savDraft={d:TODAY,t:'dep',a:'',w:'main'};render();$('[data-sf=a]')?.focus()}
  else if(a==='pw'){layer(`<form class="modal"><h2>Đổi mật khẩu</h2><label>Mật khẩu hiện tại<span class=\"pwx\"><input class="in" type="password" id="pw0"><i class=\"pweye\">${ic('eye')}</i></span></label><label>Mật khẩu mới<span class=\"pwx\"><input class="in" type="password"><i class=\"pweye\">${ic('eye')}</i></span></label><label>Nhập lại<span class=\"pwx\"><input class="in" type="password"><i class=\"pweye\">${ic('eye')}</i></span></label><div class="acts"><button type="button" class="btn" data-x>Hủy</button><button class="btn pri">Đổi mật khẩu</button></div></form>`);$('#pw0').focus();$('[data-x]').onclick=closeLayer;$('.modal').onsubmit=e=>{e.preventDefault();closeLayer();toast('Đã đổi mật khẩu')}}
  else if(a==='signout')confirmDlg('Đăng xuất?','Đăng xuất',()=>go('login'));
- else if(a==='copycode')toast('Đã sao chép');
- else if(a==='newcode')toast('Đã tạo mã mời');
  else if(a==='export')toast('Đã xuất sổ-chi-tieu.json');
  else if(a==='import')importDlg();
 }
@@ -1393,7 +1390,7 @@ document.addEventListener('mousedown',e=>{const t=e.target,w=t.closest('#sheetwr
  e.preventDefault();e.stopPropagation();S.draft=null;refresh();swallow=true;addEventListener('mouseup',()=>setTimeout(()=>swallow=false,0),{once:true})},true);
 document.addEventListener('click',e=>{if(swallow){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('mousedown',e=>{const td=e.target.closest('td.c[data-id]');
- if(!td||e.button!==0||td.classList.contains('edit')||e.target.closest('[data-del]')||S.route!=='period'||!P().open)return;
+ if(!td||e.button!==0||td.classList.contains('edit')||e.target.closest('[data-del],.grip')||S.route!=='period'||!P().open)return;
  e.preventDefault();const id=+td.dataset.id,col=td.dataset.col;
  if(S.edit){const inp=$('.cell-in');if(inp)commitEdit(inp.value)}
  S.edit={id,col,caret:true};S.focus=null;refresh()});
@@ -1456,6 +1453,12 @@ document.addEventListener('mousemove',e=>{
  $$('.cal .d').forEach(d=>d.classList.toggle('hl',+d.dataset.day.slice(8)===n));
 });
 document.addEventListener('mouseout',e=>{if(e.target.closest('#gh')){$('#gx')&&($('#gx').style.display='none');tipHide();$$('.cal .d.hl').forEach(d=>d.classList.remove('hl'))}});
+// drag a row onto another day (LogSheet.tsx): the rows of the day under the pointer light up; a drop changes the date only
+let drg=null;
+document.addEventListener('dragstart',e=>{const g=e.target.closest?.('[data-grip]');if(!g)return;drg={id:+g.dataset.grip,over:null};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',g.dataset.grip);const tr=g.closest('tr');e.dataTransfer.setDragImage(tr,0,18);tr.classList.add('dragging')});
+document.addEventListener('dragover',e=>{if(!drg)return;const tr=e.target.closest?.('tr.row[data-d]');if(!tr||tr.dataset.id==='draft')return;e.preventDefault();if(drg.over!==tr.dataset.d){drg.over=tr.dataset.d;$$('tr.row').forEach(x=>x.classList.toggle('dropto',x.dataset.d===drg.over))}});
+document.addEventListener('drop',e=>{if(!drg)return;e.preventDefault();const r=rows().find(x=>x.id===drg.id),d=drg.over;drg=null;if(r&&d&&r.d!==d)snap(),r.d=d;refresh()});
+document.addEventListener('dragend',()=>{if(drg){drg=null;refresh()}});
 ['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{const dz=e.target.closest('#drop');if(!dz)return;e.preventDefault();dz.classList.toggle('over',ev==='dragover');if(ev==='drop'){dz.classList.remove('over');importDlg()}}));
 addEventListener('resize',moveInk);addEventListener('resize',fitShots);
 
