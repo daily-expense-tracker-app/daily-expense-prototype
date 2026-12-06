@@ -468,3 +468,12 @@ figure[id]{scroll-margin-top:64px}
 .pbx .pbw2{flex:1;position:relative;padding:8px 0}.pbw2 .pbar{height:8px}
 .tipb{position:absolute;left:0;bottom:calc(100% - 2px);background:#0f172a;color:#fff;font-size:11px;line-height:1.5;padding:6px 9px;border-radius:7px;white-space:nowrap;z-index:4;box-shadow:0 6px 16px #0f172a55}
 .tipb::after{content:"";position:absolute;left:18px;top:100%;border:5px solid transparent;border-top-color:#0f172a}
+
+/* 8.6 privacy page (phone frames) and the small privacy link on 8.0 / 8.1 */
+.lg-pv{text-align:center;color:var(--mute);font-size:10px;margin-top:10px}
+.pvp{padding:4px 14px 14px;font-size:10.5px;line-height:1.5;overflow:hidden}
+.pvp-brand{display:flex;align-items:center;justify-content:flex-start;gap:7px;font-weight:800;font-size:12px}.pvp-brand .logo{width:24px;height:24px;font-size:12px;border-radius:7px;margin:0;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#F26B3A,#B4431B);color:#fff}
+.pvp h1{font-size:19px;line-height:1.15;margin:16px 0 2px}.pvp-upd{color:var(--mute);font-size:9.5px;margin:0 0 10px}
+.pvp h2{font-size:12px;margin:12px 0 4px}.pvp p{margin:0 0 6px}.pvp ul{margin:0;padding-left:14px}.pvp li{margin:0 0 4px}
+.pvs,.pvs-h,.pvs-d{display:block;height:6px;border-radius:3px;background:#0f172a1f;margin:0 0 5px}.pvs-h{width:46%;height:8px;margin:12px 0 7px;background:#0f172a40}.pvs-d{width:34%;height:5px;margin:2px 0 12px}
+.pvp-back{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:#B4431B}
