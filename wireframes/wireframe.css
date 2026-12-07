@@ -471,11 +471,15 @@ figure[id]{scroll-margin-top:64px}
 
 /* 8.6 privacy page (phone frames) and the small privacy link on 8.0 / 8.1 */
 .lg-pv{text-align:center;color:var(--mute);font-size:10px;margin-top:10px}
-.pvp{padding:4px 14px 14px;font-size:10.5px;line-height:1.5;overflow:hidden}
-.pvp-brand{display:flex;align-items:center;justify-content:flex-start;gap:7px;font-weight:800;font-size:12px}.pvp-brand .logo{width:24px;height:24px;font-size:12px;border-radius:7px;margin:0;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#F26B3A,#B4431B);color:#fff}
-.pvp h1{font-size:19px;line-height:1.15;margin:16px 0 2px}.pvp-upd{color:var(--mute);font-size:9.5px;margin:0 0 10px}
-.pvp h2{font-size:12px;margin:12px 0 4px}.pvp p{margin:0 0 6px}.pvp ul{margin:0;padding-left:14px}.pvp li{margin:0 0 4px}
-.pvp h1+p{color:var(--mute);font-size:9.5px;margin:0 0 10px}.pvp p,.pvp li{text-align:justify}
-.pvp a{color:#B4431B;font-weight:700;text-decoration:none}
+.pvp{padding:4px 8px 12px;font-size:10.5px;line-height:1.5;overflow:hidden}
+.pvp-brand{display:flex;align-items:center;justify-content:flex-start;gap:7px;font-weight:800;font-size:12px;margin-left:6px}.pvp-brand .logo{width:24px;height:24px;font-size:12px;border-radius:7px;margin:0;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#F26B3A,#B4431B);color:#fff}
+/* 8.6 the policy as a sheet of paper: white, serif (Times New Roman), justified */
+.pvp-paper{margin-top:10px;background:#fff;color:#1c1c1c;border:1px solid #0000000f;border-radius:3px;box-shadow:0 1px 2px #0000000d,0 10px 24px -12px #5a280a38;padding:20px 14px 18px;font-family:"Times New Roman","Noto Serif",Times,serif;font-size:11.5px;line-height:1.6}
+.pvp-paper h1{font-family:inherit;text-align:center;text-transform:uppercase;font-size:13.5px;letter-spacing:.03em;line-height:1.3;margin:0 0 3px}
+.pvp-paper h1+p{text-align:center;font-style:italic;color:#666;font-size:10px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #e6e6e6}
+.pvp-paper h2{font-family:inherit;font-size:12.5px;margin:14px 0 5px}.pvp-paper p{margin:0 0 7px}.pvp-paper ul{margin:0 0 7px;padding-left:15px}.pvp-paper li{margin:0 0 4px}
+.pvp-paper p,.pvp-paper li{text-align:justify}.pvp-paper h1+p{text-align:center}
+.pvp-paper a{color:#B4431B;text-decoration:underline}
 .pvp-end{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
-.pvp-back{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:#B4431B}
+.pvp-back{margin-top:12px;font-weight:700;color:#B4431B;text-align:center}
+.set-pv{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:11px;color:var(--mute)}
