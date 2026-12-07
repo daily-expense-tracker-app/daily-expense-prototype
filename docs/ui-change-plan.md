@@ -1,4 +1,6 @@
-# UI change plan
+# UI change plan (archive)
+
+**Closed 2026-12-08.** No new items: the skills that wrote and built this plan were retired. New work is planned per Trello ticket in `daily-expense-wiki/plans/` (skill `plan-tickets`) and built by the `implement` skill, which draws the wireframe first. This file stays as the record of P1–P50, which registry entries link to.
 
 Based on: UI commit `7e25204` (daily-expense-ui) · 2026-11-29
 How to use: implement the items in the suggested order; each is independent unless it names a dependency. When an item is done, tell the user, so the next run of the skill marks it implemented and removes it from the wireframe's planned list.
