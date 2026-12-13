@@ -505,3 +505,14 @@ figure[id]{scroll-margin-top:64px}
 .pa-head{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:2px}.pa-head .pa-ic{width:30px;height:30px;border-radius:9px;font-size:15px;margin:0;flex:none}
 .pa-head b{font-size:14px;white-space:nowrap}.pa-head{gap:8px}.pa-head .pa-ic{width:26px;height:26px;font-size:13px;border-radius:8px}
 .pa-card{text-align:left}.pa-card .pa-head,.pa-card .pa-chk{justify-content:flex-start}.pa-card .pa-chk{margin:6px 0 8px}
+/* 5.6 (ticket #19 follow-up): amount first, label inside every box (C1), colour and icon in the Biểu tượng sheet */
+.n56 .amt-box{margin:0 0 12px}.n56 .goal-head{margin-bottom:8px}.n56 .btn.pri{margin-top:4px}
+.ico.pick{position:relative}
+.ico .badge{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center}
+.ico .badge .mi{width:11px;height:11px;color:var(--mute)}
+.input.ta{align-items:flex-start;min-height:58px}
+.dim.top{z-index:2}.sheet.stack56{z-index:3;padding-bottom:16px}.stack56 .pk.sw{max-height:none;margin:4px -3px 10px}.stack56 .pk.ic.all{max-height:none}
+.n56 .lin{display:flex;flex-direction:column;align-items:stretch;gap:1px;min-height:48px;padding:6px 10px}
+.n56 .lin .s{font-size:10px;color:var(--mute)}.n56 .input.lin .v{font-size:13px;min-height:16px}
+.n56 .amt-box.lin{padding:6px 12px}.n56 .amt-box.lin .n{margin-left:0;text-align:right;line-height:1.1;min-height:26px}
+.n56 .input.ta.lin{min-height:66px}.n56 .goal-head:has(.lin){align-items:center;margin-bottom:10px}.n56 .goal-head:has(.lin) .ico{margin-bottom:0}
