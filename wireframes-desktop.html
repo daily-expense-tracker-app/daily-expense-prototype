@@ -1409,7 +1409,7 @@ function catDialog(k){
  <div class="nmr"><span class="bd lg" id="pv"></span><label>Tên danh mục<input class="in" id="cn" value="${esc(c.n)}"></label></div>
  <div class="pk sw">${PAL.map((p,n)=>`<button type="button" data-c="${n}" class="${n===col?'on':''}" style="background:${p[0]}"></button>`).join('')}</div>
  <div class="pk emo">${EM.map(e=>`<button type="button" data-e="${e}" class="${e===ico?'on':''}">${ic(CI[e])}</button>`).join('')}</div>
- <label class="amtbox${c.t?'':' empty'}" id="ct"><span>Mức tối đa kỳ này<em> (không bắt buộc)</em></span><input inputmode="numeric" id="cv" value="${c.t?(+c.t).toLocaleString('vi-VN'):''}"></label>
+ <label class="amtbox${c.t?'':' empty'}" id="ct"><span>Số tiền</span><input inputmode="numeric" id="cv" value="${c.t?(+c.t).toLocaleString('vi-VN'):''}"></label>
  <div class="acts"><button class="btn pri" style="flex:1">Lưu</button></div></form>`);
  const paint=()=>{const p=PAL[col],pv=$('#pv');pv.style.background=p[2];pv.style.color=p[1];pv.innerHTML=catIc({i:ico,m:null})};
  paint();$('#cn').focus();$('[data-x]').onclick=closeLayer;
