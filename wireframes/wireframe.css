@@ -60,7 +60,7 @@ figcaption>b:first-child{display:block;font-size:13.5px;margin-bottom:2px}
 .hd-acts{display:flex;align-items:center;gap:10px}.hd-acts .mi{width:17px;height:17px}
 .hd-del{width:28px;height:28px;border-radius:9px;background:#ffe4e6;color:var(--exp)!important;display:grid;place-items:center}
 .hd-x{width:28px;height:28px;display:grid;place-items:center;color:var(--mute)}
-.pk{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent;padding:3px 3px 3px 3px;margin:2px -3px}
+.pk{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent;padding:5px;margin:0 -5px} /* 5px: room for the 4px ring of the chosen colour */
 .pk.sw{display:flex;flex-wrap:wrap;gap:6px;max-height:60px}.pk.sw i{width:22px;height:22px;border-radius:50%;flex:none}.pk.sw i.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
 .pk.ic{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:66px;font-size:16px;text-align:center}.pk.ic span{padding:3px 0;border-radius:7px;line-height:19px}
 .pk.ic .on{background:var(--t-acc-l);box-shadow:inset 0 0 0 2px var(--t-acc)}.pk.ic .mi{width:19px;height:19px;color:#334155}
@@ -247,7 +247,7 @@ figcaption>b:first-child{display:block;font-size:13.5px;margin-bottom:2px}
 .amt-box .n{margin-left:auto;font-size:24px;font-weight:800;color:var(--t-acc)}
 .amt-box.empty .n{display:block;height:33px}
 /* 5.6: more air between the parts of the sheet now that it is shorter */
-.g56 .goal-head{margin-bottom:12px}.g56 .pk.sw{margin:4px -3px 12px}.g56 .pk.ic{margin:0 -3px 16px}.g56 .amt-box{margin:0 0 14px}.g56 .btn.pri{margin-top:2px}
+.g56 .goal-head{margin-bottom:12px}.g56 .pk.sw{margin:2px -5px 10px}.g56 .pk.ic{margin:-2px -5px 14px}.g56 .amt-box{margin:0 0 14px}.g56 .btn.pri{margin-top:2px}
 .amt-box.green{background:#dcfce7}.amt-box.green .n,.amt-box.green .sign{color:#15803d}
 .amt-box.amber{background:#fef9c3}.amt-box.amber .n{color:#a16207}
 .amt-box .sign{font-size:18px;font-weight:800;width:28px;height:28px;border-radius:50%;background:#ffffffb0;display:flex;align-items:center;justify-content:center;margin-left:6px}
@@ -511,8 +511,12 @@ figure[id]{scroll-margin-top:64px}
 .ico .badge{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center}
 .ico .badge .mi{width:11px;height:11px;color:var(--mute)}
 .input.ta{align-items:flex-start;min-height:58px}
-.dim.top{z-index:2}.sheet.stack56{z-index:3;padding-bottom:16px}.stack56 .pk.sw{max-height:none;margin:4px -3px 10px}.stack56 .pk.ic.all{max-height:none}
+.dim.top{z-index:2}.sheet.stack56{z-index:3;padding-bottom:16px}.stack56 .pk.sw{max-height:none;margin:2px -5px 8px}.stack56 .pk.ic.all{max-height:none}
 .n56 .lin{display:flex;flex-direction:column;align-items:stretch;gap:1px;min-height:48px;padding:6px 10px}
 .n56 .lin .s{font-size:10px;color:var(--mute)}.n56 .input.lin .v{font-size:13px;min-height:16px}
 .n56 .amt-box.lin{padding:6px 12px}.n56 .amt-box.lin .n{margin-left:0;text-align:right;line-height:1.1;min-height:26px}
 .n56 .input.ta.lin{min-height:66px}.n56 .goal-head:has(.lin){align-items:center;margin-bottom:10px}.n56 .goal-head:has(.lin) .ico{margin-bottom:0}
+/* 5.4 proposals (Mô tả under Số tiền, Danh mục as a field with a list) */
+.input .cic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none}.input .cic .mi{width:15px;height:15px}
+.input .cnone{color:var(--mute)}
+.sheet.stack54{z-index:3}
