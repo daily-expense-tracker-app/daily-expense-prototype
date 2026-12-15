@@ -184,6 +184,7 @@ figcaption>b:first-child{display:block;font-size:13.5px;margin-bottom:2px}
 .goal{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:7px 10px;margin-bottom:6px}
 .goal.done{opacity:.72}
 .goal .l{display:flex;align-items:center;gap:8px;min-width:0}
+.cat-note{display:inline-flex;flex:none;margin-left:4px;color:var(--mute,#64748b);vertical-align:-2px}.cat-note .mi{width:11px;height:11px}.goal .l>.cat-note{margin-left:-4px}
 .gbar{height:7px;border-radius:5px;background:#f1f5f9;overflow:hidden;margin:5px 0 2px}
 .gbar i{display:block;height:100%;border-radius:5px}
 .over{color:var(--exp);background:#ffe4e6;border-radius:6px;padding:0 5px}
