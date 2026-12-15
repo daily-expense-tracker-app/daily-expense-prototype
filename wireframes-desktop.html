@@ -1404,13 +1404,13 @@ const PAL=[['#F97316','#C2410C','#FFEDD5'],['#3B82F6','#1D4ED8','#DBEAFE'],['#EC
 function catDialog(k){
  const c=k?CATS[k]:{n:'',i:'✨',t:null,so:'#64748B'};let ico=c.i,col=PAL.findIndex(p=>p[0].toLowerCase()===(c.so||'').toLowerCase());if(col<0)col=7;
  const EM=Object.keys(CI);
- const X=ic('close'),T=ic('trash');
- layer(`<form class="modal cat"><div class="mh"><h2>${k?'Sửa danh mục':'Thêm danh mục'}</h2><span class="hacts">${k?`<button type="button" class="hdel" data-del title="Xóa danh mục">${T}</button>`:''}<button type="button" class="hx" data-x title="Đóng">${X}</button></span></div>
+ const X=ic('close');
+ layer(`<form class="modal cat"><div class="mh"><h2>${k?'Sửa danh mục':'Thêm danh mục'}</h2><span class="hacts"><button type="button" class="hx" data-x title="Đóng">${X}</button></span></div>
  <div class="nmr"><span class="bd lg" id="pv"></span><label>Tên danh mục<input class="in" id="cn" value="${esc(c.n)}"></label></div>
  <div class="pk sw">${PAL.map((p,n)=>`<button type="button" data-c="${n}" class="${n===col?'on':''}" style="background:${p[0]}"></button>`).join('')}</div>
  <div class="pk emo">${EM.map(e=>`<button type="button" data-e="${e}" class="${e===ico?'on':''}">${ic(CI[e])}</button>`).join('')}</div>
  <label class="amtbox${c.t?'':' empty'}" id="ct"><span>Số tiền</span><input inputmode="numeric" id="cv" value="${c.t?(+c.t).toLocaleString('vi-VN'):''}"></label>
- <div class="acts"><button class="btn pri" style="flex:1">Lưu</button></div></form>`);
+ <div class="acts">${k?'<button type="button" class="btn danger" data-del style="flex:0 0 34%">Xóa</button>':''}<button class="btn pri" style="flex:1">Lưu</button></div></form>`);
  const paint=()=>{const p=PAL[col],pv=$('#pv');pv.style.background=p[2];pv.style.color=p[1];pv.innerHTML=catIc({i:ico,m:null})};
  paint();$('#cn').focus();$('[data-x]').onclick=closeLayer;
  const dl=$('[data-del]');if(dl)dl.onclick=()=>{closeLayer();document.querySelector(`[data-delcat="${k}"]`)?.click()};
