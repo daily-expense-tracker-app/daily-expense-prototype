@@ -526,3 +526,30 @@ figure[id]{scroll-margin-top:64px}
 .s54n .lin .v.row{display:flex;align-items:center;gap:6px}.s54n .lin .v.row .caret{margin-left:auto}
 .s54n .lin.cfull{flex-direction:row;align-items:center;gap:8px;padding:5px 10px 5px 5px}.s54n .lin.cfull .cic{width:36px;height:36px;border-radius:9px}.s54n .lin.cfull .cic .mi{width:20px;height:20px}
 .s54n .lin.cfull .cc{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.s54n .lin.cfull .caret{margin-left:auto}
+.rel-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px}.rel-h b{color:var(--t-acc)}.rel-h span{color:var(--mute);font-size:11px}
+.rel-l{margin:3px 0 0;padding-left:16px;font-size:11.5px;line-height:1.45}.rel-l li+li{margin-top:2px}
+.daybox.rel{padding:8px 10px}
+/* 6.6 history and the update notice (#upd, #upd-b) */
+.dialog.upd{left:12px;right:12px;top:195px;padding:16px 12px}
+.upd-hd{display:flex;align-items:center;gap:11px}.upd-hd b{display:block;font-size:13.5px;font-weight:600;color:#1e293b;letter-spacing:-.1px;white-space:nowrap}
+.upd-hd .lg{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--t-fab-c),var(--t-acc))}
+.upd-hd .sub{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;margin-top:3px}
+.upd-hd .v{background:var(--t-acc);color:#fff;border-radius:99px;padding:1px 8px;font:700 11.5px/1.5 ui-monospace,Consolas,monospace}
+.dialog.upd{overflow:hidden}.upd-top{position:relative;margin:-16px -12px 0;padding:18px 12px 12px}.upd-hd{position:relative}
+.upd-link{display:inline-flex;align-items:center;gap:4px;padding:2px 5px 2px 8px;border-radius:99px;background:#fff;color:var(--t-acc);font-size:11.5px;font-weight:700;white-space:nowrap;text-decoration:none;border:1.5px solid color-mix(in srgb,var(--t-acc) 45%,#fff);box-shadow:0 3px 7px -3px color-mix(in srgb,var(--t-acc) 70%,transparent)}
+.upd-link .mi{width:13px;height:13px;flex:none}.upd-link .nudge{animation:updgo 1.4s ease-in-out infinite}@keyframes updgo{50%{transform:translateX(2px)}}@media(prefers-reduced-motion:reduce){.upd-link .nudge{animation:none}}
+.dialog.upd>:not(.upd-bg){position:relative}
+.upd-bg{position:absolute;inset:0;pointer-events:none;fill:var(--t-acc)}.upd-bg svg{position:absolute}
+.upd-bg .hills{left:0;bottom:0;width:100%;height:68%}.upd-bg .clouds{top:3px;right:6px;width:92px}
+.upd-bg .bloom{bottom:0;width:24px}.upd-bg .left{left:2px}.upd-bg .right{right:2px}
+.upd-bg .a1{opacity:.06}.upd-bg .a2{opacity:.08}.upd-bg .a3{opacity:.11}.upd-bg .cl{opacity:.13}.upd-bg .fl{opacity:.25}.upd-bg .vine{fill:none;stroke:var(--t-acc);stroke-width:2.2;stroke-linecap:round;opacity:.2}
+.upd-pol{background:var(--t-acc-l);border-radius:12px;padding:10px 8px;margin-top:13px}
+.upd-pol .t{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700}.upd-pol .t .mi{width:18px;height:18px;flex:none;color:var(--t-acc)}
+.upd-pol .pa-chk{white-space:nowrap;gap:6px;font-size:11px;margin:8px 0 0}.upd-pol .pa-chk u{color:var(--t-acc)}
+.dialog.upd .btn.off{opacity:1;background:color-mix(in srgb,var(--t-acc) 35%,#fff);box-shadow:none}
+.dialog.upd .btn.solo{margin-top:14px}.dialog.upd .pa-btns{margin-top:12px}.dialog.upd .pa-btns .btn{display:flex;justify-content:center;margin:0}
+.dialog.upd{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.phone{--t-fab-c:#14b8a6}.phone.theme-lime,.phone.theme-mint,.phone.theme-sky,.phone.theme-lavender,.phone.theme-peach,.phone.theme-ink{--t-fab-c:var(--t-fab)}
+.dialog.upd .upd-pol .pa-chk{font-size:10.2px;gap:5px}
+/* the app paints peach primary buttons with --t-pri; the orange override in wireframe.css is for the sign-in pages */
+.phone.theme-peach .dialog.upd .btn.pri{background:var(--t-pri)}
