@@ -3,7 +3,7 @@
 <head>
 <!-- Desktop layout (>= 1024px) of the Sổ chi tiêu web app: a responsive layout of the same app, not a separate UI.
      Shown as frames at the end of each page of wireframes/ (the "Desktop" part); rules and decisions are in docs/screen-registry.md.
-     Live: open #/welcome, #/period, #/periods, #/savings, #/settings or #/login. A frame picks its state with query params after the route:
+     Live: open #/welcome, #/period, #/periods, #/savings, #/settings, #/about, #/changelog or #/login. A frame picks its state with query params after the route:
        tab=exp|inc|goals|stats  pk=oct|sep (sep = past, read-only)  col=1 (sidebar collapsed)  rail=0 (goals panel hidden)
        draft=1 (new row open)  ins=1 (row inserted between entries)  edit=1 (amount cell in edit)  hover=1 (hover state of the first row and day)  day=2026-10-24 (tab=stats: day detail open on that calendar day)
        dlg=newperiod|cat|ctx|pmenu  auth=up (8.1 sign-up card)  demo=1 (looping cursor demo, sign-in previews only)  theme=teal|sky|lav|peach|lime|ink  -->
@@ -582,7 +582,6 @@ table.list{width:100%;border-collapse:collapse}
 .pv article p,.pv article li{text-align:justify}.pv article h1+p{text-align:center}
 .pv article a{color:#B4431B;text-decoration:underline;text-underline-offset:2px}
 .pv-in{padding-top:6px}.pv-in article{margin-top:0}
-.set-pv{display:inline-block;color:var(--mute);text-decoration:none;margin-bottom:6px}.set-pv:hover{text-decoration:underline}
 .pv-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.pv-back{font-weight:700;font-size:16px;white-space:nowrap}.pv-back a{color:var(--t-acc,#B4431B);text-decoration:none}.pv-back a:hover{text-decoration:underline}
 @media(max-width:820px){.pv{padding:14px 10px 28px}.pv-top{padding:0 8px}.pv article{margin-top:14px;padding:30px 20px 28px;font-size:16px;line-height:1.65}.pv article h1{font-size:19px}.pv article h1+p{font-size:13.5px;margin-bottom:22px;padding-bottom:18px}.pv article h2{font-size:16.5px;margin-top:24px}.pv article ul{padding-left:20px}}
 
@@ -762,6 +761,12 @@ table.list{width:100%;border-collapse:collapse}
 .btn.ic-only{padding:6px 8px}.btn .ic.rd{color:var(--exp)}
 .srow .mono{font-size:14px}
 .pwx{position:relative;display:block}.pwx .in{padding-right:40px}.pweye{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--mute);display:flex;pointer-events:none}
+/* 6.5 Thông tin */
+.about{max-width:720px;display:flex;flex-direction:column;gap:14px}
+.about a.srow{color:inherit;text-decoration:none}.about a.srow:hover{color:var(--acc-d)}
+.about .rel{padding:12px 4px;border-bottom:1px solid var(--grid)}.about .rel:last-child{border:0}
+.rel-h{display:flex;justify-content:space-between;align-items:baseline}.rel-h b{color:var(--acc-d)}.rel-h span{color:var(--mute);font-size:12.5px}
+.rel ul{margin:6px 0 0;padding-left:20px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -792,7 +797,7 @@ table.list{width:100%;border-collapse:collapse}
 <symbol id="i-key" viewBox="0 0 24 24"><path d="M5.588 13.413Q5 12.825 5 12t.588-1.412T7 10t1.413.588T9 12t-.587 1.413T7 14t-1.412-.587M7 18q-2.5 0-4.25-1.75T1 12t1.75-4.25T7 6q1.675 0 3.038.825T12.2 9h8.375q.2 0 .388.075t.337.225l2 2q.15.15.212.325t.063.375t-.063.375t-.212.325l-3.175 3.175q-.125.125-.3.2t-.35.1t-.35-.025t-.325-.175L17.5 15l-1.425 1.075q-.125.1-.275.15t-.3.05t-.313-.05t-.287-.15L13.375 15H12.2q-.8 1.35-2.163 2.175T7 18m0-2q1.4 0 2.463-.85T10.875 13H14l1.45 1.025v.013v-.013L17.5 12.5l1.775 1.375L21.15 12h-.012h.012l-1-1v-.012V11h-9.275q-.35-1.3-1.412-2.15T7 8Q5.35 8 4.175 9.175T3 12t1.175 2.825T7 16"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m9.55 15.15l8.475-8.475q.3-.3.7-.3t.7.3t.3.713t-.3.712l-9.175 9.2q-.3.3-.7.3t-.7-.3L4.55 13q-.3-.3-.288-.712t.313-.713t.713-.3t.712.3z"/></symbol>
 <symbol id="i-carry" viewBox="0 0 24 24"><path d="m6.8 13l2.9 2.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-4.6-4.6q-.15-.15-.213-.325T3.426 12t.063-.375t.212-.325l4.6-4.6q.275-.275.7-.275t.7.275t.275.7t-.275.7L6.8 11H19V8q0-.425.288-.712T20 7t.713.288T21 8v3q0 .825-.587 1.413T19 13z"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.825 22q-.675 0-1.162-.45t-.588-1.1L8.85 18.8q-.325-.125-.612-.3t-.563-.375l-1.55.65q-.625.275-1.25.05t-.975-.8l-1.175-2.05q-.35-.575-.2-1.225t.675-1.075l1.325-1Q4.5 12.5 4.5 12.337v-.675q0-.162.025-.337l-1.325-1Q2.675 9.9 2.525 9.25t.2-1.225L3.9 5.975q.35-.575.975-.8t1.25.05l1.55.65q.275-.2.575-.375t.6-.3l.225-1.65q.1-.65.588-1.1T10.825 2h2.35q.675 0 1.163.45t.587 1.1l.225 1.65q.325.125.613.3t.562.375l1.55-.65q.625-.275 1.25-.05t.975.8l1.175 2.05q.35.575.2 1.225t-.675 1.075l-1.325 1q.025.175.025.338v.674q0 .163-.05.338l1.325 1q.525.425.675 1.075t-.2 1.225l-1.2 2.05q-.35.575-.975.8t-1.25-.05l-1.5-.65q-.275.2-.575.375t-.6.3l-.225 1.65q-.1.65-.587 1.1t-1.163.45zM11 20h1.975l.35-2.65q.775-.2 1.438-.587t1.212-.938l2.475 1.025l.975-1.7l-2.15-1.625q.125-.35.175-.737T17.5 12t-.05-.787t-.175-.738l2.15-1.625l-.975-1.7l-2.475 1.05q-.55-.575-1.212-.962t-1.438-.588L13 4h-1.975l-.35 2.65q-.775.2-1.437.588t-1.213.937L5.55 7.15l-.975 1.7l2.15 1.6q-.125.375-.175.75t-.05.8q0 .4.05.775t.175.75l-2.15 1.625l.975 1.7l2.475-1.05q.55.575 1.213.963t1.437.587zm1.05-4.5q1.45 0 2.475-1.025T15.55 12t-1.025-2.475T12.05 8.5q-1.475 0-2.487 1.025T8.55 12t1.013 2.475T12.05 15.5M12 12"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.825 22q-.675 0-1.162-.45t-.588-1.1L8.85 18.8q-.325-.125-.612-.3t-.563-.375l-1.55.65q-.625.275-1.25.05t-.975-.8l-1.175-2.05q-.35-.575-.2-1.225t.675-1.075l1.325-1Q4.5 12.5 4.5 12.337v-.675q0-.162.025-.337l-1.325-1Q2.675 9.9 2.525 9.25t.2-1.225L3.9 5.975q.35-.575.975-.8t1.25.05l1.55.65q.275-.2.575-.375t.6-.3l.225-1.65q.1-.65.588-1.1T10.825 2h2.35q.675 0 1.163.45t.587 1.1l.225 1.65q.325.125.613.3t.562.375l1.55-.65q.625-.275 1.25-.05t.975.8l1.175 2.05q.35.575.2 1.225t-.675 1.075l-1.325 1q.025.175.025.338v.674q0 .163-.05.338l1.325 1q.525.425.675 1.075t-.2 1.225l-1.2 2.05q-.35.575-.975.8t-1.25-.05l-1.5-.65q-.275.2-.575.375t-.6.3l-.225 1.65q-.1.65-.587 1.1t-1.163.45zM11 20h1.975l.35-2.65q.775-.2 1.438-.587t1.212-.938l2.475 1.025l.975-1.7l-2.15-1.625q.125-.35.175-.737T17.5 12t-.05-.787t-.175-.738l2.15-1.625l-.975-1.7l-2.475 1.05q-.55-.575-1.212-.962t-1.438-.588L13 4h-1.975l-.35 2.65q-.775.2-1.437.588t-1.213.937L5.55 7.15l-.975 1.7l2.15 1.6q-.125.375-.175.75t-.05.8q0 .4.05.775t.175.75l-2.15 1.625l.975 1.7l2.475-1.05q.55.575 1.213.963t1.437.587zm1.05-4.5q1.45 0 2.475-1.025T15.55 12t-1.025-2.475T12.05 8.5q-1.475 0-2.487 1.025T8.55 12t1.013 2.475T12.05 15.5M12 12"/></symbol>
 <symbol id="i-q" viewBox="0 0 24 24"><path d="M14.6 8.075q0-1.075-.712-1.725T12 5.7q-.725 0-1.312.313t-1.013.912q-.4.575-1.088.663T7.4 7.225q-.35-.325-.387-.8t.237-.9q.8-1.2 2.038-1.862T12 3q2.425 0 3.938 1.375t1.512 3.6q0 1.125-.475 2.025t-1.75 2.125q-.925.875-1.25 1.363T13.55 14.6q-.1.6-.513 1t-.987.4t-.987-.387t-.413-.963q0-.975.425-1.787T12.5 11.15q1.275-1.125 1.688-1.737t.412-1.338M12 22q-.825 0-1.412-.587T10 20t.588-1.412T12 18t1.413.588T14 20t-.587 1.413T12 22"/></symbol>
 <symbol id="i-c_food" viewBox="0 0 24 24"><path d="M8 20.25q-2.45-.95-4.225-2.812T2 13q0-.425.288-.712T3 12h1V4.9q0-.375.25-.65t.625-.325l16.3-1.825q.35-.05.588.175T22 2.85q0 .275-.2.487t-.475.238L10.5 4.8v1.7h10.75q.325 0 .538.212T22 7.25t-.213.538T21.25 8H10.5v4H21q.425 0 .713.288T22 13q0 2.575-1.775 4.438T16 20.25V21q0 .425-.288.713T15 22H9q-.425 0-.712-.288T8 21zM8 6.5h1V4.975l-1 .1zm-2.5 0h1V5.25l-1 .1zM8 12h1V8H8zm-2.5 0h1V8h-1z"/></symbol>
 <symbol id="i-c_home" viewBox="0 0 24 24"><path d="M4 19v-9q0-.475.213-.9t.587-.7l6-4.5q.525-.4 1.2-.4t1.2.4l6 4.5q.375.275.588.7T20 10v9q0 .825-.588 1.413T18 21h-3q-.425 0-.712-.288T14 20v-5q0-.425-.288-.712T13 14h-2q-.425 0-.712.288T10 15v5q0 .425-.288.713T9 21H6q-.825 0-1.412-.587T4 19"/></symbol>
@@ -951,6 +956,7 @@ function renderSide(){
  <button class="pmini${S.route==='period'&&S.pk==='oct'?' on':''}" data-sper="0"${tt(S.periods[0].n)}>${ic('cal')}<i class="live"></i></button>
  <button class="nav sub more" data-go="periods"><span>Xem tất cả (${S.periods.length}) ›</span></button>
  <div class="spacer"></div>
+ <button class="nav${S.route==='about'||S.route==='changelog'||(S.route==='privacy'&&S.pvApp)?' on':''}" data-go="about" ${tt('Thông tin')}>${ic('info')}<span>Thông tin</span></button>
  <div class="me"><div class="av">${esc(S.name[0])}</div><div class="ml"><b>${esc(S.name)}</b><small>${esc(S.user)}</small></div><button class="nav ico" data-act="signout" title="Đăng xuất">${ic('logout')}</button></div>
  <button class="nav colrow" data-act="colside"${S.col?' title="Mở rộng"':''}><i class="cbi">${ic('back','sm')}</i><span>Thu gọn</span></button>`;
 }
@@ -965,7 +971,7 @@ function render(){
  $('#shell').classList.toggle('bare',NOSIDE(S.route));$('#shell').classList.toggle('col',S.col);
  renderSide();
  const pg=$('#page');pg.scrollTop=0;pg.classList.toggle('fit',S.route==='period');
- pg.innerHTML=({privacy:privacyPage,welcome:welcomePage,login:loginPage,periods:periodsPage,period:periodPage,savings:savingsPage,settings:settingsPage,admin:adminPage})[S.route]();
+ pg.innerHTML=({privacy:privacyPage,welcome:welcomePage,login:loginPage,periods:periodsPage,period:periodPage,savings:savingsPage,settings:settingsPage,about:aboutPage,changelog:changelogPage,admin:adminPage})[S.route]();
  if(S.route==='period')mountPeriod();
  if(BARE(S.route)){mountLogin();$('#lg-u')?.focus()}
 }
@@ -1250,10 +1256,20 @@ function settingsPage(){
  <div class="card p" id="g2"><h3>Giao diện</h3><div class="themes">${THEMES.map(t=>`<button class="th${S.theme===t.id?' on':''}" data-theme="${t.id}"><i style="background:linear-gradient(135deg,${t.g1},${t.g2})"></i>${t.n}</button>`).join('')}</div></div>
  <div class="card p" id="g3"><h3>Tài khoản</h3>${row('Tên đăng nhập',esc(S.user))}${row('Email',S.email?esc(S.email):'—','email')}<div class="srow"><span>Đổi mật khẩu</span><button class="btn sm" data-act="pw">Đổi</button></div><div class="srow"><button class="btn danger sm" data-act="signout">Đăng xuất</button></div></div>
  <div class="card p" id="g4"><h3>Dữ liệu</h3><div class="srow"><span>Xuất dữ liệu</span><span class="val">20/10/2026 <button class="btn sm" data-act="export">Xuất</button></span></div>
-  <div class="drop" id="drop" style="margin-top:8px"><b>Nhập dữ liệu</b><div style="margin:4px 0 10px">Kéo tệp .json vào đây hoặc</div><button class="btn sm" data-act="import">Chọn tệp</button></div></div>
- <div class="mute" style="text-align:center;font-size:12px"><a class="set-pv" href="#/privacy" data-go="privacy" data-inapp>Chính sách quyền riêng tư</a><div>2.1.2</div></div></div></div></div>`;
+  <div class="drop" id="drop" style="margin-top:8px"><b>Nhập dữ liệu</b><div style="margin:4px 0 10px">Kéo tệp .json vào đây hoặc</div><button class="btn sm" data-act="import">Chọn tệp</button></div></div></div></div></div>`;
 }
 
+
+/* ---------- 6.5 about ---------- */
+const RELEASES=[["2.3.5", "19/12/2026", ["Thêm trang Thông tin và Lịch sử cập nhật.", "Cải thiện giao diện người dùng."]]];
+function aboutPage(){return `<div class="wrap pg about"><h1>Thông tin</h1>
+ <div class="card p">
+  <div class="srow"><span>Tên ứng dụng</span><span class="val">Sổ chi tiêu</span></div>
+  <div class="srow"><span>Phiên bản</span><span class="val">2.3.5</span></div>
+  <a class="srow" href="#/changelog" data-go="changelog"><span>Lịch sử cập nhật</span><span class="val">›</span></a>
+  <a class="srow" href="#/privacy" data-go="privacy" data-inapp><span>Chính sách quyền riêng tư</span><span class="val">›</span></a></div></div>`}
+function changelogPage(){return `<div class="wrap pg about"><h1>Lịch sử cập nhật</h1>
+ <div class="card p">${RELEASES.map(([v,d,x])=>`<div class="rel"><div class="rel-h"><b>${v}</b><span>${d}</span></div><ul>${x.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div></div>`}
 
 /* ---------- 9.x admin ---------- */
 const ADM_DELAY=7200; // minutes: 5 days from the mark to the permanent deletion
@@ -1507,7 +1523,7 @@ if(window!==top){let live=false;addEventListener('pointerdown',()=>live=true,tru
  const f=HTMLElement.prototype.focus,sl=HTMLInputElement.prototype.select,si=Element.prototype.scrollIntoView;
  HTMLElement.prototype.focus=function(){if(live)f.call(this,{preventScroll:true})};HTMLInputElement.prototype.select=function(){if(live)sl.call(this)};
  Element.prototype.scrollIntoView=function(o){if(live)si.call(this,o)}}
-const ROUTE_OK={privacy:1,welcome:1,login:1,periods:1,period:1,savings:1,settings:1,admin:1};
+const ROUTE_OK={privacy:1,welcome:1,login:1,periods:1,period:1,savings:1,settings:1,about:1,changelog:1,admin:1};
 const [rt0,qs0]=location.hash.replace('#/','').split('?'),Q=new URLSearchParams(qs0||'');
 S.route=ROUTE_OK[rt0]?rt0:'period';
 applyTheme(THEMES.some(t=>t.id===Q.get('theme'))?Q.get('theme'):'teal');
