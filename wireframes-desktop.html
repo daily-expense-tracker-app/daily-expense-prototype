@@ -4,7 +4,7 @@
 <!-- Desktop layout (>= 1024px) of the Sổ chi tiêu web app: a responsive layout of the same app, not a separate UI.
      Shown as frames at the end of each page of wireframes/ (the "Desktop" part); rules and decisions are in docs/screen-registry.md.
      Live: open #/welcome, #/period, #/periods, #/savings, #/settings, #/about, #/changelog or #/login. A frame picks its state with query params after the route:
-       tab=exp|inc|goals|stats  pk=oct|sep (sep = past, read-only)  col=1 (sidebar collapsed)  rail=0 (goals panel hidden)
+       trash=1 (#24 trash view)  dlg=empty (#24 Dọn thùng rác)  tab=exp|inc|goals|stats  pk=oct|sep (sep = past, read-only)  col=1 (sidebar collapsed)
        draft=1 (new row open)  ins=1 (row inserted between entries)  edit=1 (amount cell in edit)  hover=1 (hover state of the first row and day)  day=2026-10-24 (tab=stats: day detail open on that calendar day)
        dlg=newperiod|cat|ctx|pmenu  auth=up (8.1 sign-up card)  demo=1 (looping cursor demo, sign-in previews only)  theme=teal|sky|lav|peach|lime|ink  -->
 <meta charset="utf-8">
@@ -225,6 +225,15 @@ td.day:hover .dtile{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,
 .sheet tr.row:hover .bd{transform:scale(1.15) rotate(-6deg)}
 .rowx{position:absolute;right:6px;top:50%;transform:translateY(-50%) scale(.6);width:24px;height:24px;border-radius:7px;color:var(--mute);background:#fff;border:1px solid var(--line);display:grid;place-items:center;opacity:0;transition:.16s var(--ease)}
 tr.row:hover .rowx{opacity:1;transform:translateY(-50%)}
+.rsx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;color:var(--acc-d);background:#fff;border:1px solid color-mix(in srgb,var(--acc) 40%,#fff);display:grid;place-items:center;transition:.16s var(--ease)}.rsx:hover{background:var(--acc-l);border-color:var(--acc)}
+.sheet.trash td.c:not(.day){color:var(--mute)}.sheet.trash td.c b{color:var(--mute)!important}.sheet.trash .bd{opacity:.6}
+.tcount{font-size:11px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:999px;background:#e2e8f0;color:var(--ink);margin-left:2px}.btn.on .tcount{background:var(--acc);color:#fff}
+.btn.trashbtn{display:inline-flex;align-items:center;gap:2px}.tcount{display:inline-block;overflow:hidden}.tcount i{display:inline-block;font-style:normal}
+@keyframes trRoll{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}@keyframes trWig{0%,100%{transform:none}20%{transform:rotate(-14deg)}45%{transform:rotate(11deg)}70%{transform:rotate(-6deg)}}@keyframes trPop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.trashbtn.bump .tcount i{animation:trRoll .32s var(--ease)}.trashbtn.bump>svg{animation:trWig .5s .05s}.trashbtn.bump .tcount{animation:trFlash .9s}.trashbtn.popin{animation:trPop .28s var(--ease)}
+@keyframes trFlash{0%,40%{background:var(--exp);color:#fff}}@media (prefers-reduced-motion:reduce){.trashbtn.bump *,.trashbtn.popin{animation:none!important}}
+.empty.te{padding:70px 50px}.empty.te .ic{width:56px;height:56px;opacity:.28}
+.btn.dfill{background:linear-gradient(135deg,var(--exp),color-mix(in srgb,var(--exp) 78%,#000));color:#fff;border-color:transparent}.btn.dfill:hover{filter:brightness(1.07);color:#fff;border-color:transparent}
 .rowx:hover{background:#ffe4e6;color:var(--exp);border-color:#fecdd3}
 /* drag a row by its grip (left of Mô tả, on hover) onto another day's rows: only its date changes */
 .sheet td.c.cd:not(.edit){padding-left:16px}
@@ -905,6 +914,8 @@ const PER={
   exp:[{id:1,d:'2026-09-30',t:'living',s:'Đi chợ',a:92},{id:2,d:'2026-09-30',t:'home',s:'Tiền điện',a:646}],
   inc:[{id:3,d:'2026-09-01',t:'inc',s:'Còn lại từ tháng trước',a:1250},{id:4,d:'2026-09-05',t:'inc',s:'Lương tháng 8',a:21750},{id:5,d:'2026-09-05',t:'dep',s:'Gửi tiết kiệm',a:3000,w:'main'}]}
 };
+PER.oct.tE=[R(22,'living','Bánh mì',25),R(24,'shop','Ốp điện thoại',120),R(24,'living','Trà sữa',45)];PER.oct.tI=[R('05','inc','Thưởng',500)];
+PER.sep.tE=[{id:90,d:'2026-09-30',t:'living',s:'Cà phê',a:35}];PER.sep.tI=[];
 const sumBy=(rows,f)=>rows.reduce((a,r)=>f(r)?a+r.a:a,0);
 Object.values(PER).forEach(p=>{p.exp0=sumBy(p.exp,()=>1);p.initC={};Object.keys(CATS).forEach(c=>p.initC[c]=sumBy(p.exp,r=>r.t===c));p.inc0=p.inc.reduce((a,r)=>a+INC[r.t].s*r.a,0)});
 const PR=(n,y,r,thu,chi,k,key)=>({n,y,r,thu,chi,k,key,open:false});
@@ -933,19 +944,20 @@ const THEMES=[
  {id:'ink',n:'Mực',a:'#334155',d:'#0f172a',l:'#e2e8f0',g1:'#64748b',g2:'#1e293b',bg:'#eceef2'}];
 
 /* ---------- state ---------- */
-const S={route:'period',pk:'oct',tab:'exp',q:'',fc:null,draft:null,edit:null,focus:null,undo:[],name:'Lan',theme:'teal',col:false,rail:true,
+const S={route:'period',pk:'oct',tab:'exp',q:'',fc:null,draft:null,edit:null,focus:null,undo:[],name:'Lan',theme:'teal',col:false,rail:true,trash:false,
  periods:PERIODS,
  sav:[{d:'—',per:'(không có)',t:'base',a:1000,w:'main'},{d:'2026-07-05',per:'Kỳ lương 5/7 – 4/8',t:'dep',a:4000,w:'main'},{d:'2026-08-14',per:'Du lịch Đà Lạt',t:'wd',a:2000,w:'main'},{d:'2026-10-05',per:'Tháng 10/2026',t:'dep',a:3000,w:'car'}],
  savDraft:null,user:'luu.minh',email:null,shut:{},auth:'in'};
 const P=()=>PER[S.pk];
-const rows=()=>S.tab==='inc'?P().inc:P().exp;
+const trashRows=()=>S.tab==='inc'?P().tI:P().tE;
+const rows=()=>S.trash?trashRows():S.tab==='inc'?P().inc:P().exp;
 const sign=r=>S.tab==='inc'?INC[r.t].s*r.a:-r.a;
 const spentOf=c=>P().spent[c]+sumBy(P().exp,r=>r.t===c)-P().initC[c];
 const delta=()=>sumBy(P().exp,()=>1)-P().exp0;
 const incNet=()=>P().inc.reduce((a,r)=>a+INC[r.t].s*r.a,0)-P().inc0;
 const fundNow=()=>S.sav.reduce((a,r)=>a+(r.t==='wd'?-r.a:r.a),0);
-const snap=()=>{S.undo.push(JSON.stringify({e:P().exp,i:P().inc}));if(S.undo.length>50)S.undo.shift()};
-function undo(){const s=S.undo.pop();if(!s){toast('Không còn gì để hoàn tác');return}const o=JSON.parse(s);P().exp=o.e;P().inc=o.i;S.draft=null;S.edit=null;refresh();toast('Đã hoàn tác')}
+const snap=()=>{S.undo.push(JSON.stringify({e:P().exp,i:P().inc,te:P().tE,ti:P().tI}));if(S.undo.length>50)S.undo.shift()};
+function undo(){const s=S.undo.pop();if(!s){toast('Không còn gì để hoàn tác');return}const o=JSON.parse(s);P().exp=o.e;P().inc=o.i;P().tE=o.te;P().tI=o.ti;S.draft=null;S.edit=null;$('.tool')?.replaceWith(toolEl());refresh();toast('Đã hoàn tác')}
 
 /* ---------- helpers ---------- */
 function toast(msg,act){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${msg}</span>`+(act?`<button>${act.label}</button>`:'');if(act)$('button',t).onclick=()=>{act.fn();t.remove()};$('#toasts').append(t);setTimeout(()=>t.remove(),act?6000:2400)}
@@ -1123,6 +1135,7 @@ function periodPage(){
 function stripHTML(){const p=P(),d=delta(),thu=p.thu+incNet(),chi=p.chi+d,so=p.so-d+incNet();
  return `<div class="s3"><div class="sc main"><small>Còn lại</small><b>${fmt(so-p.res)}</b></div><div class="sc"><small>Thu</small><b class="pos">+${fmt(thu)}</b></div><div class="sc"><small>Chi</small><b class="neg">−${fmt(chi)}</b></div></div><div class="sc"><small>Số dư</small><b>${fmt(so)}</b></div>`}
 function tabBody(){
+ if(S.trash&&!trashRows().length)S.trash=false;
  if(S.tab==='goals')return `<div class="sbody">${goalsTab()}</div>`;
  if(S.tab==='stats')return `<div class="sbody">${statsTab()}</div>`;
  return `<div class="pp${S.rail?'':' nr'}"><div class="card" id="sheetcard">${toolbar()}<div class="sheetwrap" id="sheetwrap"></div></div><div class="rail" id="rail"></div></div>`;
@@ -1131,9 +1144,12 @@ function toolbar(){
  const used=[...new Set(rows().map(r=>r.t))],T=S.tab==='inc'?INC:CATS;
  return `<div class="tool"><label class="find"><input id="q" placeholder="Lọc mô tả…" value="${esc(S.q)}"></label>
  <button class="fsel${S.fc?' on':''}" data-act="fcat">${S.fc&&T[S.fc]?`<span class="bd" style="background:${T[S.fc].bg};color:${T[S.fc].c}">${catIc(T[S.fc])}</span>${T[S.fc].n}`:`<span class="mute">${S.tab==='inc'?'Tất cả loại':'Tất cả danh mục'}</span>`}<span class="dd">${ic('drop','sm')}</span></button><span style="flex:1"></span>
- ${P().open?`<button class="btn pri sm" data-act="new">${ic('add','sm')}Thêm ${S.tab==='inc'?'khoản thu':'khoản chi'}</button>`:''}
- <button class="btn sm ico${S.rail?' on':''}" id="railbtn" data-act="rail" title="Ẩn / hiện mục tiêu">${ic('target')}</button></div>`;
+ ${S.trash?(P().open&&trashRows().length?`<button class="btn sm dfill" data-act="empty">${ic('trash','sm')}Dọn thùng rác</button>`:''):P().open?`<button class="btn pri sm" data-act="new">${ic('add','sm')}Thêm ${S.tab==='inc'?'khoản thu':'khoản chi'}</button>`:''}
+ ${trashRows().length?`<button class="btn sm ico trashbtn${S.trash?' on':''}" data-act="trash" title="Thùng rác">${ic('trash')}<span class="tcount"><i>${trashRows().length}</i></span></button>`:''}</div>`;
 }
+function trashView(on){S.trash=on;S.q='';S.fc=null;S.draft=null;S.edit=null;$('.tool')?.replaceWith(toolEl());const sw=$('#sheetwrap');if(sw){sw.innerHTML=sheetHTML();sw.scrollTop=0}}
+function trashDone(){if(S.trash&&!trashRows().length){trashView(false);return true}return false}
+function toolEl(){const n=document.createElement('div');n.innerHTML=toolbar();return n.firstElementChild}
 function moveInk(){const on=$('.tab.on'),ink=$('#ink');if(on&&ink){ink.style.left=on.offsetLeft+'px';ink.style.width=on.offsetWidth+'px'}}
 function mountPeriod(){moveInk();if(S.tab==='exp'||S.tab==='inc')refresh()}
 function refresh(){
@@ -1146,7 +1162,7 @@ function refresh(){
  else if(S.focus){const el=$(`td.c[data-id="${S.focus.id}"][data-col="${S.focus.col}"]`);el&&el.focus();S.focus=null}
 }
 function sheetHTML(){
- const ro=!P().open,T=S.tab==='inc'?INC:CATS,q=S.q.toLowerCase();
+ const tr=S.trash,ro=!P().open||tr,T=S.tab==='inc'?INC:CATS,q=S.q.toLowerCase();
  const rs=rows().filter(r=>(!S.fc||r.t===S.fc)&&(!q||(r.s+' '+T[r.t].n).toLowerCase().includes(q)));
  const g={};rs.slice().reverse().forEach(r=>(g[r.d]??=[]).push(r));
  const dr=S.draft;
@@ -1154,16 +1170,18 @@ function sheetHTML(){
   // a new row opened on an insert line sits right above / below that row; otherwise at the top of its day
   if(k<0)l.unshift(dr);else l.splice(dr.at.where==='above'?k:k+1,0,dr)}
  const days=Object.keys(g).sort().reverse(),tot=rs.reduce((a,r)=>a+sign(r),0);
+ if(!days.length&&tr)return `<div class="empty te">${ic('trash')}</div>`;
  if(!days.length)return `<div class="empty">Chưa có khoản nào.${ro?'':'<br><button class="btn pri" style="margin-top:12px" data-act="new">'+ic('add')+'Thêm dòng đầu tiên</button>'}</div>`;
- let h=`<table class="sheet"><colgroup><col style="width:132px"><col><col style="width:130px"><col style="width:200px"></colgroup><thead><tr><th>Ngày</th><th>Mô tả</th><th class="r">Số tiền</th><th>${S.tab==='inc'?'Loại':'Danh mục'}</th></tr></thead><tbody>`;
+ let h=`<table class="sheet${tr?' trash':''}"><colgroup><col style="width:132px"><col><col style="width:130px"><col style="width:200px"></colgroup><thead><tr><th>Ngày</th><th>Mô tả</th><th class="r">Số tiền</th><th>${S.tab==='inc'?'Loại':'Danh mục'}</th></tr></thead><tbody>`;
  if(!ro&&!(dr&&!dr.at))h+=`<tr class="ghost" data-act="new"><td colspan="4"><div class="gh">${ic('add')}Thêm ${S.tab==='inc'?'khoản thu':'khoản chi'}</div></td></tr>`;
  days.forEach((d,di)=>{const list=g[d],dt=list.filter(r=>r!==dr).reduce((a,r)=>a+sign(r),0),dg=list[0]===dr&&!dr.at;
   list.forEach((r,i)=>{const isD=r===dr,first=di===0&&i===0&&!isD,end=i===list.length-1;
    h+=`<tr class="row${isD?' draft':''}${first?' last':''}${end?' dend':''}${r.fresh?' new':''}" data-id="${isD?'draft':r.id}" data-d="${d}" data-t="${r.t}">`;r.fresh=false;
-   if(i===0)h+=`<td class="day" rowspan="${list.length}"><div class="dayin">${dg?dateFld(d,'data-f="d" data-dpick'):`<div class="dtile${d===TODAY?' today':''}"><small>Th${+d.slice(5,7)}</small><span>${+d.slice(8)}</span></div><div class="dmeta"><span class="dw">${wd(d)}</span>${dt?`<span class="dt">${sgn(dt)}</span>`:''}${ro?'':``}</div>`}</div></td>`;
+   if(i===0)h+=`<td class="day" rowspan="${list.length}"><div class="dayin">${dg?dateFld(d,'data-f="d" data-dpick'):`<div class="dtile${d===TODAY?' today':''}"><small>Th${+d.slice(5,7)}</small><span>${+d.slice(8)}</span></div><div class="dmeta"><span class="dw">${wd(d)}</span>${dt&&!tr?`<span class="dt">${sgn(dt)}</span>`:''}${ro?'':``}</div>`}</div></td>`;
    h+=isD?draftCells(r):cells(r,ro);h+='</tr>';
   });
  });
+ if(tr)return h+'</tbody></table>';
  return h+`</tbody><tfoot><tr><td></td><td class="r tl">Tổng</td><td class="r"><b class="${tot<0?'neg':tot>0?'pos':''}">${sgn(tot)}</b></td><td></td></tr></tfoot></table><div class="insline" id="ins"><span class="plus">${ic('add')}</span></div>`;
 }
 function badge(r){const T=S.tab==='inc'?INC:CATS,c=T[r.t];return `<span class="bd" style="background:${c.bg};color:${c.c}">${catIc(c)}</span>${c.n}`}
@@ -1172,7 +1190,7 @@ function cells(r,ro){
  const desc=E==='s'?`<td class="c edit cd" data-id="${r.id}" data-col="s"><input class="cell-in fld" data-e value="${esc(r.s)}"></td>`:`<td class="c cd" tabindex="${tb}" data-id="${r.id}" data-col="s">${ro?'':`<span class="grip" draggable="true" data-grip="${r.id}" title="Kéo sang ngày khác">${ic('grip')}</span>`}${r.w?walTag(r.w):r.s?esc(r.s):`<span class="mute">${T[r.t].n}</span>`}</td>`;
  const v=sign(r),hi=S.tab==='exp'&&r.a>=LARGE;
  const amt=E==='a'?`<td class="c edit r" data-id="${r.id}" data-col="a"><input class="cell-in fld r" data-e inputmode="numeric" value="${fmt(r.a)}"></td>`:`<td class="c r" tabindex="${tb}" data-id="${r.id}" data-col="a"><b class="${v<0?'neg':'pos'}" style="${S.tab==='exp'&&!hi?'color:var(--ink)':''}">${sgn(v)}</b></td>`;
- const tag=`<td class="c" tabindex="${tb}" data-id="${r.id}" data-col="t">${badge(r)}${ro?'':`<button class="rowx" data-del="${r.id}" title="Xóa dòng (Del)">${ic('close','sm')}</button>`}</td>`;
+ const tag=`<td class="c" tabindex="${tb}" data-id="${r.id}" data-col="t">${badge(r)}${S.trash?(P().open?`<button class="rsx" data-rs="${r.id}" title="Khôi phục">${ic('undo','sm')}</button>`:''):ro?'':`<button class="rowx" data-del="${r.id}" title="Xóa dòng (Del)">${ic('close','sm')}</button>`}</td>`;
  return desc+amt+tag;
 }
 function draftCells(r){
@@ -1368,7 +1386,7 @@ function insShowAt(tr,where){const sw=$('#sheetwrap'),ins=$('#ins'),c=$('td.cd',
  ins.classList.add('on');S.ins={id:+tr.dataset.id,where,d:tr.dataset.d}}
 function insHide(){$('#ins')?.classList.remove('on');S.ins=null}
 function insTrack(e){
- if(!P().open||S.draft||S.edit||!(S.tab==='exp'||S.tab==='inc')){insHide();return}
+ if(!P().open||S.trash||S.draft||S.edit||!(S.tab==='exp'||S.tab==='inc')){insHide();return}
  if(e.target.closest('#ins'))return;
  const tr=e.target.closest('tr.row:not(.draft)');if(!tr||e.target.closest('td.day')){insHide();return}
  const r=tr.getBoundingClientRect(),y=e.clientY,where=y-r.top<8?'above':r.bottom-y<8?'below':null;
@@ -1384,8 +1402,12 @@ function saveDraft(){const dr=S.draft,a=parseInt(String(dr.a).replace(/\D/g,''),
  if(dr.at)S.draft={d:dr.d,t:dr.t,s:'',a:'',at:dr.at};else{S.draft={d:dr.d,t:dr.t,s:'',a:''};S.scrollTop=true}
  S.focusDraft='s';refresh()}
 function commitEdit(val){const e=S.edit;if(!e)return;const r=rows().find(x=>x.id===e.id);S.edit=null;if(r){snap();if(e.col==='s')r.s=val.trim();else if(e.col==='a'){const n=parseInt(String(val).replace(/\D/g,''),10);if(n>0)r.a=n}else r.t=val}S.focus={id:e.id,col:e.col};refresh()}
-function delRow(id){const rs=rows(),i=rs.findIndex(r=>r.id==id);if(i<0)return;snap();const r=rs.splice(i,1)[0];refresh();toast('Đã xóa “'+esc(r.s||CATS[r.t]?.n||'khoản')+'”',{label:'Hoàn tác',fn:undo})}
+function delRow(id){if(S.trash)return;const rs=rows(),i=rs.findIndex(r=>r.id==id);if(i<0)return;snap();const r=rs.splice(i,1)[0];const had=trashRows().length;if(r.t!=='dep'&&r.t!=='wd')trashRows().push(r);$('.tool')?.replaceWith(toolEl());if(trashRows().length>had)$('.trashbtn')?.classList.add(had?'bump':'popin','bump');refresh();if(r.t==='dep'||r.t==='wd')toast('Đã xóa “'+esc(r.s||CATS[r.t]?.n||'khoản')+'”',{label:'Hoàn tác',fn:undo})}
 function cellMove(td,dx,dy){const cols=['s','a','t'],trs=$$('tr.row[data-id]:not(.draft)');let ci=cols.indexOf(td.dataset.col),ri=trs.indexOf(td.parentElement);ci=Math.max(0,Math.min(2,ci+dx));ri=Math.max(0,Math.min(trs.length-1,ri+dy));$(`td.c[data-col="${cols[ci]}"]`,trs[ri])?.focus()}
+function restoreRow(id){closeLayer();const rs=trashRows(),i=rs.findIndex(r=>r.id==id);if(i<0)return;snap();const r=rs.splice(i,1)[0];
+ if(S.tab!=='inc'&&!CATS[r.t])r.t='living'; // its category was deleted meanwhile: back to Sinh hoạt
+ (S.tab==='inc'?P().inc:P().exp).push(r);if(!trashDone()){$('.tool')?.replaceWith(toolEl());refresh()}}
+function emptyTrash(){const n=trashRows().length;confirmDlg('Dọn thùng rác?','Xóa',()=>{trashRows().length=0;trashDone();toast('Đã dọn thùng rác')},n+(S.tab==='inc'?' khoản thu':' khoản chi')+' sẽ bị xóa vĩnh viễn.');$('[data-ok]').className='btn dfill'}
 function ctxMenu(e,id){
  const l=layer(`<div class="pop" style="left:${Math.min(e.clientX,innerWidth-230)}px;top:${Math.min(e.clientY,innerHeight-260)}px;min-width:210px"><button class="it" data-c="up">Thêm dòng phía trên</button><button class="it" data-c="down">Thêm dòng phía dưới</button><button class="it" data-c="s">Sửa mô tả<small>Enter</small></button><button class="it" data-c="a">Sửa số tiền</button><button class="it" data-c="t">Đổi danh mục</button><button class="it" data-c="x" style="color:var(--exp)">Xóa dòng<small>Del</small></button></div>`,true);
  $$('[data-c]',l).forEach(b=>b.onclick=()=>{closeLayer();const c=b.dataset.c,row=rows().find(r=>r.id==id);if(c==='up'||c==='down'){startDraftAt({id:+id,where:c==='up'?'above':'below',d:row.d});return}if(c==='x')delRow(id);else{S.edit={id:+id,col:c};refresh()}});
@@ -1422,6 +1444,7 @@ document.addEventListener('click',e=>{
   inlineEdit(i,ok=>{if(ok){const n=parseInt(i.value.replace(/\D/g,''),10);if(n>=0)S.sav.find(r=>r.t==='base').a=n}render()});return}
  if(el=t.closest('[data-sdpick]')){openDatePicker(el,S.savDraft.d,{min:'2026-10-01'},v=>{S.savDraft.d=v;render();$('[data-sf=a]')?.focus()});return}
  if(el=t.closest('[data-svt]')){S.savDraft.t=el.dataset.svt;$$('[data-svt]').forEach(b=>b.classList.toggle('on',b===el));return}
+ if(el=t.closest('[data-rs]')){restoreRow(el.dataset.rs);return}
  if(el=t.closest('[data-del]')){delRow(el.dataset.del);return}
 
  if(el=t.closest('[data-add]')){startDraft(el.dataset.add);return}
@@ -1444,6 +1467,8 @@ document.addEventListener('click',e=>{
 function act(a,el){
  if(a==='home'){S.pk='oct';S.tab='exp';go('period')}
  else if(a==='colside'){S.col=!S.col;$('#shell').classList.toggle('col',S.col);renderSide();setTimeout(moveInk,300)}
+ else if(a==='trash')trashView(!S.trash);
+ else if(a==='empty')emptyTrash();
  else if(a==='rail'){S.rail=!S.rail;$('.pp')?.classList.toggle('nr',!S.rail);$('#railbtn')?.classList.toggle('on',S.rail)}
  else if(a==='new'){if(S.route!=='period')go('period');if(S.tab!=='exp'&&S.tab!=='inc'){S.tab='exp';$('#page').innerHTML=periodPage();mountPeriod()}startDraft(TODAY)}
  else if(a==='newperiod')newPeriod();
@@ -1490,11 +1515,11 @@ document.addEventListener('mousedown',e=>{const t=e.target,w=t.closest('#sheetwr
  e.preventDefault();e.stopPropagation();S.draft=null;refresh();swallow=true;addEventListener('mouseup',()=>setTimeout(()=>swallow=false,0),{once:true})},true);
 document.addEventListener('click',e=>{if(swallow){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('mousedown',e=>{const td=e.target.closest('td.c[data-id]');
- if(!td||e.button!==0||td.classList.contains('edit')||e.target.closest('[data-del],.grip')||S.route!=='period'||!P().open)return;
+ if(!td||e.button!==0||td.classList.contains('edit')||e.target.closest('[data-del],[data-rs],.grip')||S.route!=='period'||!P().open||S.trash)return;
  e.preventDefault();const id=+td.dataset.id,col=td.dataset.col;
  if(S.edit){const inp=$('.cell-in');if(inp)commitEdit(inp.value)}
  S.edit={id,col,caret:true};S.focus=null;refresh()});
-document.addEventListener('contextmenu',e=>{const tr=e.target.closest('tr.row:not(.draft)');if(tr&&S.route==='period'&&P().open&&(S.tab==='exp'||S.tab==='inc')){e.preventDefault();ctxMenu(e,tr.dataset.id)}});
+document.addEventListener('contextmenu',e=>{const tr=e.target.closest('tr.row:not(.draft)');if(tr&&S.route==='period'&&P().open&&(S.tab==='exp'||S.tab==='inc')){e.preventDefault();if(S.trash)layer(`<div class="pop" style="left:${Math.min(e.clientX,innerWidth-230)}px;top:${Math.min(e.clientY,innerHeight-80)}px;min-width:180px"><button class="it" data-rs="${tr.dataset.id}">Khôi phục</button></div>`,true);else ctxMenu(e,tr.dataset.id)}});
 document.addEventListener('input',e=>{const t=e.target;t.classList.remove('bad');
  if(t.id==='q'){S.q=t.value;refresh()}
  else if((t.dataset.f==='a'&&S.draft)||(t.matches('.cell-in.r'))){const d=t.value.replace(/\D/g,'').slice(0,12);t.value=d?(+d).toLocaleString('vi-VN'):'';if(S.draft&&t.dataset.f==='a')S.draft.a=d}
@@ -1524,7 +1549,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();commitEdit(t.value);return}
   if(e.key==='Escape'){const id=S.edit.id,col=S.edit.col;S.edit=null;S.focus={id,col};refresh();return}
  }
- if(t.matches?.('td.c[data-id]')&&S.route==='period'){
+ if(t.matches?.('td.c[data-id]')&&S.route==='period'&&!S.trash){
   const id=+t.dataset.id,col=t.dataset.col;
   if(e.key==='ArrowRight'){cellMove(t,1,0);e.preventDefault()}else if(e.key==='ArrowLeft'){cellMove(t,-1,0);e.preventDefault()}
   else if(e.key==='ArrowDown'){cellMove(t,0,1);e.preventDefault()}else if(e.key==='ArrowUp'){cellMove(t,0,-1);e.preventDefault()}
@@ -1582,7 +1607,7 @@ if(Q.get('user')==='1')S.signed=true;
 if(Q.get('app')==='1')S.pvApp=true;
 if(PER[Q.get('pk')])S.pk=Q.get('pk');
 if(TABS.includes(Q.get('tab')))S.tab=Q.get('tab');
-S.col=Q.get('col')==='1';S.rail=Q.get('rail')!=='0';
+S.col=Q.get('col')==='1';S.rail=true;S.trash=Q.get('trash')==='1';
 if(Q.get('hover')==='1')document.body.classList.add('demo-hover');
 render();
 if(Q.get('pa'))policyDlg(Q.get('pa')==='2',Q.get('pa')==='3');
@@ -1598,6 +1623,7 @@ if(Q.get('y'))$('#page').scrollTop=+Q.get('y');
 if(S.route==='welcome'&&Q.get('dlg')==='auth')openAuthDlg(S.auth==='up'?'up':'in');
 if(Q.get('hover')==='1'){const tr=$$('tr.row')[2];tr&&insShowAt(tr,'above')}
 if(Q.get('ins')==='1'){const tr=$$('tr.row')[2];startDraftAt({id:+tr.dataset.id,where:'above',d:tr.dataset.d});S.draft.s='Gửi xe';S.draft.a='5';refresh()}
+if(Q.get('dlg')==='empty'&&S.route==='period')emptyTrash();
 if(Q.get('draft')==='1'){startDraft(TODAY);S.draft.s='Bún bò';S.draft.a='45';S.focusDraft='a';refresh()}
 if(Q.get('day')){const d=$(`.cal .d[data-day="${Q.get('day')}"]`);if(d){const r=d.getBoundingClientRect();dayPop(d.dataset.day,r.left+r.width*.6,r.top+r.height*.6)}}
 if(Q.get('edit')==='1'){const r=P().exp[P().exp.length-1];S.edit={id:r.id,col:'a'};refresh()}
