@@ -210,7 +210,7 @@ figcaption>b:first-child{display:block;font-size:13.5px;margin-bottom:2px}
 /* menu popup, toast */
 .menu{position:absolute;right:12px;top:54px;background:#fff;border-radius:12px;box-shadow:0 12px 32px #0f172a33;min-width:120px;overflow:hidden;font-size:13px;font-weight:600}
 .menu div{padding:10px 14px}.menu div+div{border-top:1px solid #f1f5f9}.menu .red{color:var(--exp)}
-.toast{position:absolute;left:12px;right:12px;bottom:84px;background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;display:flex;justify-content:space-between;box-shadow:0 8px 20px #0f172a55}
+.toast{position:absolute;left:12px;right:12px;bottom:97px;background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;display:flex;justify-content:space-between;box-shadow:0 8px 20px #0f172a55}
 .toast b{color:#5eead4}
 
 /* sheets, dialogs, fields */
