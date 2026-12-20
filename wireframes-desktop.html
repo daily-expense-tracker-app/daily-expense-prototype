@@ -449,7 +449,7 @@ table.list{width:100%;border-collapse:collapse}
 .lap .vp{box-shadow:0 0 0 1px rgba(15,23,42,.35)}
 .vp{position:relative;aspect-ratio:1440/900;overflow:hidden;border-radius:6px 6px 0 0;background:var(--bg)}
 .lap .vp{border-radius:5px}
-.vp iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--k,.4));pointer-events:none}
+.vp iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--k,.4)) translate(var(--x,0px),var(--y,0px));pointer-events:none}
 /* base: same width as the lid and continuous with it: a dark hinge line, then a slim silver deck that rounds off at the bottom */
 .lap .base{height:13px;margin:0;position:relative;background:linear-gradient(#c3c8cf,#a2a9b3 40%,#7b8491);border-top:2px solid #4b525d;border-radius:0 0 14px 14px / 0 0 11px 11px;box-shadow:0 0 0 1px #646c78,inset 0 1px 0 rgba(255,255,255,.4)}
 .lap .base:before{content:"";position:absolute;left:50%;top:0;width:14%;height:5px;transform:translateX(-50%);background:linear-gradient(#7b8491,#9aa2ad);border-radius:0 0 7px 7px}
@@ -459,6 +459,9 @@ table.list{width:100%;border-collapse:collapse}
 #dcur i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,var(--acc) 45%,transparent);transform:scale(0);opacity:0}
 #dcur.clk i{animation:dclk .5s ease-out}
 #dcur.clk svg{transform:scale(.86);transition:transform .12s}
+/* #25 logging demo: the field being filled, and the Enter key that saves */
+.fld.typing{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+#dcur.key::after{content:"Enter ↵";position:absolute;left:36px;top:36px;white-space:nowrap;background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font-size:20px;font-weight:700}
 @keyframes dclk{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.4);opacity:0}}
 .sheet tr.row.fh td:not(.day),.list tr.p.fh td{background:color-mix(in srgb,var(--acc) 6%,#fff)}
 .sheet tr.row.fh .bd{transform:scale(1.15) rotate(-6deg)}
@@ -524,20 +527,13 @@ table.list{width:100%;border-collapse:collapse}
 .stats div{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px}
 .stats .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--acc-l);color:var(--acc-d)}
 .stats small{display:block;color:var(--mute);font-size:12px}.stats b{font-size:18px}
-.win{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(15,23,42,.35);border:1px solid var(--line);transform:perspective(1400px) rotateY(-9deg) rotateX(3deg);transition:transform .5s var(--ease)}
+.win{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(15,23,42,.35);border:1px solid var(--line);transform:perspective(1400px) rotateY(-9deg) rotateX(3deg)}
 .win .wtop{display:flex;gap:6px;padding:9px 12px;background:#f8fafc;border-bottom:1px solid var(--line)}
 .win .wtop i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
 .win .vp{border-radius:0;aspect-ratio:1440/540}
-.win.full .vp{aspect-ratio:1440/650}
+.win.full .vp{aspect-ratio:1440/712}
+.win.hw{display:none}
 .win.l{transform:perspective(1400px) rotateY(9deg) rotateX(3deg)}
-.win:hover,.win.l:hover{transform:perspective(1400px) rotateY(0) rotateX(0) translateY(-6px) scale(1.02);box-shadow:0 40px 80px -24px color-mix(in srgb,var(--g2) 45%,rgba(15,23,42,.4))}
-.win{transition:transform .55s var(--ease),box-shadow .55s}
-/* hero: hover lifts the laptop and straightens the phone up and out */
-.lap{transition:transform .6s var(--ease),filter .6s}
-.show:hover .lap{transform:translateY(-6px) rotate(-.6deg);filter:drop-shadow(0 40px 50px rgba(15,23,42,.24))}
-.phn{transition:transform .6s var(--ease),box-shadow .6s}
-.show:hover .phn{transform:rotate(0) translate(-10px,-18px) scale(1.04);box-shadow:0 44px 70px -14px rgba(15,23,42,.5)}
-.phn:hover{transform:rotate(-2deg) translate(-12px,-24px) scale(1.07)!important}
 .fl{transition:box-shadow .3s}
 .fl:hover{animation-play-state:paused;box-shadow:0 18px 40px -8px color-mix(in srgb,var(--g2) 50%,transparent)}
 /* savings and stats figures, quotes */
@@ -597,8 +593,7 @@ table.list{width:100%;border-collapse:collapse}
  .mk.wide .mk-top .logo{width:34px!important;height:34px!important}
  .mk.wide .mk-top>span:not(.mk-nav){font-size:15px;line-height:1.2;white-space:nowrap;min-width:0}
  .mk.wide .mk-top small{font-size:10px}
- .mk-nav{gap:0}.mk-nav a{display:none}
- .cta.sm{padding:8px 11px;font-size:12.5px;white-space:nowrap}
+ .mk-nav{gap:0}.cta.sm{display:none}
  .mk.wide .mk-top small{font-size:9.5px}
  .mk.wide .mk-hero{margin-top:-24px;gap:16px}
  .mk.wide h1{white-space:normal;font-size:28px;line-height:1.12;text-wrap:balance}
@@ -608,13 +603,16 @@ table.list{width:100%;border-collapse:collapse}
  .cta-row{flex-direction:column;align-items:stretch;gap:12px;text-align:center}
  .cta-row .cta{width:100%;padding:14px 20px}
  .endcta{align-items:stretch;margin:-24px 0}
- .mk.wide .show{margin-top:12px;padding:0 0 24px;display:flex;justify-content:center}
+ .mk.wide .show{--ww:calc(100vw - 36px);--wy:max(0px,calc(150px - var(--ww) * .38));margin-top:12px;padding:0;min-height:320px;box-sizing:border-box}
  .mk.wide .lap{display:none}
- .mk.wide .phn{position:relative;right:auto;bottom:auto}
- .mk.wide .fl{padding:7px 11px;font-size:11px}
+ .mk.wide .win.hw{display:block;margin-top:var(--wy)}
+ .mk.wide .phn{transform:scale(.58) rotate(5deg)!important;transform-origin:right top;right:24px;top:42px;bottom:auto}
+ .mk.wide .fl{padding:7px 11px;font-size:11px;animation:none}
  .mk.wide .fl b{font-size:14px}
- .mk.wide .fl:nth-last-of-type(2){left:0!important;top:14%!important}
- .mk.wide .fl:last-of-type{left:auto!important;right:0!important;bottom:7%!important}
+ .mk.wide .ph-list,.mk.wide .ph-tap{animation:none}
+ #shell.bare #page{scrollbar-width:none}
+ .mk.wide .fl:nth-last-of-type(2){left:0!important;top:calc(var(--wy) - 14px)!important}
+ .mk.wide .fl:last-of-type{left:0!important;right:auto!important;bottom:auto!important;top:calc(var(--wy) + var(--ww) * .76 + 6px)!important}
  .mk.wide .checks li span{text-wrap:balance}
  .mk.wide .checks{display:grid;grid-auto-rows:1fr;gap:8px;width:100%}
  .mk.wide .checks li,.mk.wide .checks li.hi{display:flex;border-radius:16px;font-size:13.5px;line-height:1.3;padding:6px 14px 6px 8px;min-height:50px}
@@ -627,8 +625,9 @@ table.list{width:100%;border-collapse:collapse}
  .mk.wide .quotes.one .bub{font-size:14.5px;padding:20px 18px 18px}
  .lgcard label{gap:8px}
  .lgcard label .lt{min-height:24px}
- body .adlg{place-items:end center}
- body .adlg .lgcard{width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:92vh;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:sheetup .28s var(--ease)}
+ /* #25: the popup stays in the middle on a phone too, so the keyboard does not push a bottom sheet up */
+ body .adlg{padding:16px}
+ body .adlg .lgcard{width:100%;max-width:380px;max-height:calc(100dvh - 32px);padding:22px 20px}
 }
 /* the floating card */
 .lgcard{position:fixed;right:clamp(24px,4vw,64px);top:50%;transform:translateY(-50%);width:380px;max-height:calc(100vh - 40px);overflow:auto;z-index:5;background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:28px 28px 24px;box-shadow:0 40px 90px -24px color-mix(in srgb,var(--g2) 55%,transparent),0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:13px;animation:cardin .5s var(--ease) both}
@@ -767,6 +766,40 @@ table.list{width:100%;border-collapse:collapse}
 .about .rel{padding:12px 4px;border-bottom:1px solid var(--grid)}.about .rel:last-child{border:0}
 .rel-h{display:flex;justify-content:space-between;align-items:baseline}.rel-h b{color:var(--acc-d)}.rel-h span{color:var(--mute);font-size:12.5px}
 .rel ul{margin:6px 0 0;padding-left:20px;line-height:1.6}
+/* #25: two groups under the showcase, and bookmarks to them in the top bar */
+.grp{display:flex;flex-direction:column;gap:72px}
+.mk .gh{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;padding-bottom:14px;margin-bottom:-28px;border-bottom:1px solid var(--line)}
+.gh::before{content:"";width:5px;height:24px;border-radius:3px;background:var(--acc)}
+.mk-jump{margin-left:auto;display:flex;gap:6px}
+.mk-jump button{padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+.mk-jump button:hover{color:var(--acc-d)}
+.mk-jump button.on{background:var(--acc-l);color:var(--acc-d)}
+@media(max-width:820px){
+ .mk.wide .mk-top{flex-wrap:wrap;row-gap:8px}
+ /* #25: plain text links on phones, edge to edge at the bottom of the bar; the line under the current one fills its half */
+ .mk-jump{order:3;width:calc(100% + 36px);margin:0 -18px -10px;gap:0}
+ .mk-jump button{flex:1;font-size:13.5px;padding:3px 8px 8px;border-radius:0;border-bottom:3px solid transparent}
+ .mk-jump button.on{background:none;border-bottom-color:var(--acc)}
+ .mk.wide .grp{gap:36px}
+ .mk.wide .lead-more,.mk.wide .stats{display:none}
+ .mk.wide .gh{font-size:20px;margin-bottom:-12px;padding-bottom:10px}
+}
+/* #25: compact sign-in card: one line with a link instead of the separator and second button, no greeting */
+.lg-alt{text-align:center;font-size:13px;color:var(--mute)}
+.lg-alt button{font-weight:700;color:var(--acc-d);padding:2px 0}
+.lg-alt button:hover{text-decoration:underline}
+.lgcard .lg-pv{margin-top:0}
+/* #25: header in two equal columns on wide windows, text left, showcase right; the text block is as wide as the headline */
+.hero-txt{display:contents}
+@media(min-width:821px){
+ /* 24px between the header and Tính năng instead of the column's 110px gap */
+ .mk #g-feat{margin-top:-86px}
+ .mk.wide .mk-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:center;container-type:inline-size}
+ .mk.wide .hero-txt{display:flex;flex-direction:column;gap:20px;width:fit-content;max-width:100%;grid-column:1;grid-row:1}
+ .mk.wide .mk-hero>.show{grid-column:2;grid-row:1;margin:0;min-width:0}
+ .mk.wide .mk-hero h1{font-size:min(46px,calc((100cqw - 56px) / 29))}
+ .mk.wide .mk-hero .lead{width:0;min-width:100%;max-width:none;text-align:justify}
+}
 </style>
 </head>
 <body>
@@ -982,8 +1015,9 @@ function openPeriod(i){const p=S.periods[i];if(p.key){S.pk=p.key;S.tab='exp';S.q
 /* real user comments (one so far). In the UI they live in docs/user-comments of daily-expense-ui so the text can change without code.
    The photo is a real person's: kept out of this repo, in the git-ignored temp/ folder; the initial shows when it is missing. */
 const QUOTES=[
- {img:'temp/user-comments/nhph.jpg',n:'Nguyễn Ngọc Như Phúc',w:'Sinh viên ngành Giáo dục Tiểu Học K48 - Đại học Cần Thơ',t:'peach',q:'Trước kia mình chỉ note chi tiêu bằng ghi chú hoặc viết ra giấy khá mất thời gian và còn hay quên ghi nữa. Sau khi biết đến hệ thống, nó đã giúp mình ghi chi tiêu siêu tiện lợi luôn. Với người mới đi làm như mình thì nó vô cùng hữu ích trong việc quản lí chi tiêu luôn ấy'}];
-const shot=r=>`<div class="vp"><iframe src="wireframes-desktop.html#/${r}${r.includes('?')?'&':'?'}demo=1&theme=${S.theme}" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>`;
+ {img:'temp/user-comments/nhph.jpg',n:'Nguyễn Ngọc Như Phúc',w:'Giáo viên tiểu học',t:'peach',q:'Trước kia mình chỉ note chi tiêu bằng ghi chú hoặc viết ra giấy khá mất thời gian và còn hay quên ghi nữa. Sau khi biết đến hệ thống, nó đã giúp mình ghi chi tiêu siêu tiện lợi luôn. Với người mới đi làm như mình thì nó vô cùng hữu ích trong việc quản lí chi tiêu luôn ấy'}];
+const narrowPage=()=>S.route==='welcome'&&matchMedia('(max-width:820px)').matches;
+const shot=(r,n='',f='wireframes-desktop.html')=>`<div class="vp" data-n="${n}"><iframe src="${f}#/${r}${r.includes('?')?'&':'?'}${narrowPage()?'':'demo=1&'}theme=${S.theme}" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>`;
 function phoneMock(){const p=PER.oct,days=[...new Set(p.exp.map(r=>r.d))].sort().reverse().slice(0,4);
  return `<div class="phn" aria-hidden="true"><div class="ph-sb"><span>9:41</span><span>●●●</span></div><i class="ph-tap"></i><div class="ph-list"><div class="ph-hd"><b>${p.name}</b><small>01/10 – nay</small></div>
  <div class="ph-sum"><span>Còn lại</span><b>${fmt(p.so-p.res)}</b><div><span>Thu +${fmt(p.thu)}</span><span>Chi −${fmt(p.chi)}</span></div></div>
@@ -994,39 +1028,40 @@ function phoneMock(){const p=PER.oct,days=[...new Set(p.exp.map(r=>r.d))].sort()
 const CTA=(c='')=>`<button class="btn pri cta ${c}" data-gup>Tham gia truy cập sớm</button>`;
 const OPEN=`<a href="#/period" data-open>Mở ứng dụng</a>`;
 const SIGNIN=`<a href="#/login" data-go="login">Đăng nhập</a>`;
-const HAVE=()=>S.signed?`<span>${OPEN}</span>`:`<span>Đã có tài khoản? ${SIGNIN}</span>`;
 function mkBody(w){const p=PER.oct;return `<div class="mk${w?' wide':''}">
-<div class="mk-top"><div class="logo" style="width:38px;height:38px">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span>${w?`<span class="mk-nav">${S.signed?OPEN:SIGNIN}${CTA('sm')}</span>`:''}</div>
-<section class="mk-hero"><h1>Giải pháp ghi sổ chi tiêu <span class="grt">tiện lợi</span></h1>
-<p class="lead">Chia kỳ chi tiêu, tạo danh mục, đặt mục tiêu tài chính, quản lý quỹ tiết kiệm,... Hỗ trợ phiên bản dành cho máy tính và di động.</p>
-${w?`<div class="cta-row">${CTA()}${HAVE()}</div>`:''}
-<div class="show"><div class="lap"><div class="scr">${shot('period')}</div><div class="base"></div></div>${phoneMock()}
+<div class="mk-top"><div class="logo" style="width:38px;height:38px">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span>${w?`<span class="mk-jump"><button type="button" data-jump="g-feat">Tính năng</button><button type="button" data-jump="g-ux">Trải nghiệm người dùng</button></span><span class="mk-nav">${S.signed?OPEN:SIGNIN}</span>`:''}</div>
+<section class="mk-hero"><div class="hero-txt"><h1>Giải pháp ghi sổ chi tiêu <span class="grt">tiện lợi</span></h1>
+<p class="lead">Ứng dụng quản lý chi tiêu hiện đại dành cho giới trẻ<span class="lead-more">, hỗ trợ các tiện ích như chia kỳ chi tiêu, quản lý danh mục tài chính, quản lý quỹ tiết kiệm, thống kê,... thông qua các hoạt động ghi chép hằng ngày.</span></p>
+${w?`<div class="cta-row">${CTA()}</div>`:''}</div>
+<div class="show">${w?`<div class="win hw"><div class="wtop"><i></i><i></i><i></i></div>${shot('period','82,604,459,8,700')}</div>`:''}<div class="lap"><div class="scr">${shot('period')}</div><div class="base"></div></div>${phoneMock()}
 <div class="fl" style="left:-14px;top:38%"><i class="dot">${ic('check','sm')}</i><span><small>Còn lại kỳ này</small><b>${fmt(p.so-p.res)}</b></span></div>
 <div class="fl" style="right:190px;bottom:4px;animation-delay:-3s"><i class="dot">${ic('cal','sm')}</i><span><small>Hôm nay, ${dm(TODAY)}</small><b class="neg">−${fmt(CAL[+TODAY.slice(8)])}</b></span></div></div></section>
-<section class="rv" style="display:flex;flex-direction:column;gap:22px"><div class="txt"><span class="eyb">Sổ chi tiêu</span><h2>Lý do <span class="grt">bạn chọn</span></h2></div>
-<ul class="checks">${['Tham gia cộng đồng phát triển liên tục cải thiện','Quản lý quỹ tiền của bạn một cách thông minh và hiện đại','Phù hợp cho giới trẻ, sinh viên và người đi làm','An toàn dữ liệu, mã hóa đầu cuối'].map((t,i)=>`<li${i===0?' class="hi"':''}><i>${ic('check')}</i><span>${t}</span></li>`).join('')}</ul></section>
-<section class="two rev rv"><div class="win l full"><div class="wtop"><i></i><i></i><i></i></div>${shot('period?tab=stats')}</div>
-<div class="txt"><span class="eyb">Ghi sổ</span><h2>Kiểm soát <span class="grt">gia tốc tiêu dùng</span></h2><p class="lead">Lịch chi tiêu, biểu đồ từng ngày và tỷ trọng mỗi danh mục: thấy ngay ngày nào tiêu mạnh tay để kịp phanh lại.</p>
+<div class="grp" id="g-feat"><h2 class="gh">Tính năng</h2>
+<section class="two rev rv"><div class="win l full"><div class="wtop"><i></i><i></i><i></i></div>${shot('period','82,604,432,140,700',location.pathname.split('/').pop()+'?f=log')}</div>
+<div class="txt"><span class="eyb">Ghi sổ</span><h2>Ghi chép <span class="grt">chi tiêu</span></h2><p class="lead">Ghi chép và phân loại chi tiêu theo danh mục</p></div></section>
+<section class="two rv"><div class="txt"><span class="eyb">Tiết kiệm</span><h2>Quản lý <span class="grt">quỹ</span></h2><p class="lead">Tạo quỹ và chuyển thu nhập hằng tháng vào quỹ, đặt mục tiêu cho từng nguồn quỹ khác nhau, giúp bạn quản lý nguồn tiền linh hoạt.</p>
+<div class="stats"><div><i class="dot">${ic('bank','sm')}</i><span><small>Tổng tài sản</small><b>${fmt(p.so+fundNow())}</b></span></div><div><i class="dot">${ic('pig','sm')}</i><span><small>Quỹ tiết kiệm</small><b>${fmt(fundNow())}</b></span></div><div><i class="dot">${ic('in','sm')}</i><span><small>Gửi vào tháng 10</small><b class="pos">+3.000</b></span></div></div></div>
+<div class="win full"><div class="wtop"><i></i><i></i><i></i></div>${shot('savings','82,604,432,4,700')}</div></section>
+<section class="two rev rv"><div class="win l full"><div class="wtop"><i></i><i></i><i></i></div>${shot('period?tab=stats','848,576,412,111')}</div>
+<div class="txt"><span class="eyb">Thống kê</span><h2>Thống kê <span class="grt">tự động</span></h2><p class="lead">Thông qua các biểu đồ phản ánh mức độ tiêu dùng</p>
 <div class="stats">${(()=>{const v=Object.values(CAL),mx=Math.max(...v),d=Object.keys(CAL).find(k=>CAL[k]===mx);return `<div><i class="dot">${ic('cal','sm')}</i><span><small>Trung bình mỗi ngày</small><b>${fmt(Math.round(v.reduce((a,x)=>a+x,0)/v.length))}</b></span></div><div><i class="dot">${ic('chart','sm')}</i><span><small>Ngày chi nhiều nhất, ${String(d).padStart(2,'0')}/10</small><b class="neg">−${fmt(mx)}</b></span></div>`})()}</div></div></section>
 <section class="two rv"><div class="txt"><span class="eyb">Giao diện</span><h2>Cá nhân hóa <span class="grt">theo ý muốn</span></h2><p class="lead">Dễ dàng thay đổi màu sắc theo sở thích</p></div>
 <div class="tgrid">${THEMES.map(t=>`<button class="tt${S.theme===t.id?' on':''}" data-mth="${t.id}" style="--sw1:${t.l};--sw2:${t.a}"><i class="sd"></i><span>${t.n}</span></button>`).join('')}</div></section>
-<section class="two rv"><div class="txt"><span class="eyb">Tiết kiệm</span><h2>Nhìn quỹ của bạn <span class="grt">lớn dần</span></h2><p class="lead">Gửi vào ngay trong kỳ, rút ra khi cần. Tổng tài sản luôn được cộng sẵn.</p>
-<div class="stats"><div><i class="dot">${ic('bank','sm')}</i><span><small>Tổng tài sản</small><b>${fmt(p.so+fundNow())}</b></span></div><div><i class="dot">${ic('pig','sm')}</i><span><small>Quỹ tiết kiệm</small><b>${fmt(fundNow())}</b></span></div><div><i class="dot">${ic('in','sm')}</i><span><small>Gửi vào tháng 10</small><b class="pos">+3.000</b></span></div></div></div>
-<div class="win"><div class="wtop"><i></i><i></i><i></i></div>${shot('savings')}</div></section>
-<section class="rv" style="display:flex;flex-direction:column;gap:26px"><div class="txt"><span class="eyb">Trải nghiệm người dùng</span><h2>Cùng xem trải nghiệm của các bạn nhé</h2></div>
-<div class="quotes${QUOTES.length===1?' one':''}">${QUOTES.map(q=>{const t=THEMES.find(x=>x.id===q.t);return `<figure class="qt" style="margin:0"><div class="bub"><div class="stars">★★★★★</div><p>${esc(q.q)}</p></div><figcaption class="who"><i class="av2" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${q.img?`<img src="${q.img}" alt="" onerror="this.remove()">`:''}${esc((q.n||q.w).split(' ').pop()[0])}</i><span><b>${esc(q.n||q.w)}</b>${q.n?`<small>${esc(q.w)}</small>`:''}</span></figcaption></figure>`}).join('')}</div></section>
-${w?`<section class="rv endcta"><div class="cta-row">${CTA()}${HAVE()}</div></section>`:''}
+</div>
+<div class="grp" id="g-ux"><h2 class="gh">Trải nghiệm người dùng</h2>
+<section class="rv" style="display:flex;flex-direction:column;gap:26px"><div class="quotes${QUOTES.length===1?' one':''}">${QUOTES.map(q=>{const t=THEMES.find(x=>x.id===q.t);return `<figure class="qt" style="margin:0"><div class="bub"><div class="stars">★★★★★</div><p>${esc(q.q)}</p></div><figcaption class="who"><i class="av2" style="background:linear-gradient(135deg,${t.g1},${t.g2})">${q.img?`<img src="${q.img}" alt="" onerror="this.remove()">`:''}${esc((q.n||q.w).split(' ').pop()[0])}</i><span><b>${esc(q.n||q.w)}</b>${q.n?`<small>${esc(q.w)}</small>`:''}</span></figcaption></figure>`}).join('')}</div></section>
+</div>
+${w?`<section class="rv endcta"><div class="cta-row">${CTA()}</div></section>`:''}
 <div class="mk-foot">© 2026 Sổ chi tiêu · <a href="#/privacy" data-go="privacy">Chính sách quyền riêng tư</a></div></div>`}
 function loginPage(){return `<div class="auth">${mkBody(false)}${authCard()}</div>`}
 /* the sign-in / sign-up card: floats on /login, sits in a popup on /welcome */
 function authCard(x=''){const up=S.auth==='up';return `<form class="lgcard${up?' up':''}${x}" id="lg" onsubmit="event.preventDefault();applyTheme(S.uTheme||'teal');go('period')"><div class="lgbrand"><div class="logo">₫</div><span>Sổ chi tiêu<small>Phiên bản truy cập sớm</small></span></div>
-<h3 id="lg-t">${up?'Tạo tài khoản':'Chào mừng trở lại'}</h3>
+<h3 id="lg-t"${up?'':' hidden'}>Tạo tài khoản</h3>
 <label>Tên đăng nhập<input id="lg-u" class="in" value="${up?'':'luu.minh'}" autocomplete="${up?'off':'username'}"></label>
 <label>Mật khẩu<span class=\"pwx\"><input id="lg-p" class="in" type="password" value="${up?'':'••••••••'}" autocomplete="${up?'new-password':'current-password'}"><i class=\"pweye\">${ic('eye')}</i></span></label>
 <div class="lg-more"${up?'':' inert'}><div><label>Nhập lại mật khẩu<span class=\"pwx\"><input class="in" type="password" autocomplete="new-password"><i class=\"pweye\">${ic('eye')}</i></span></label><div class="lg-chk"><input type="checkbox" id="lg-ok"><span>Tôi đồng ý với <a href="#/privacy" data-go="privacy">Chính sách quyền riêng tư</a></span></div></div></div>
 <button class="btn pri" id="lg-go">${up?'Tạo tài khoản':'Đăng nhập'}</button>
-<div class="or" id="lg-or">${up?'Đã có tài khoản?':'Chưa có tài khoản?'}</div>
-<button type="button" class="btn alt" id="lg-sw" data-au="${up?'in':'up'}">${up?'Đăng nhập':'Tạo tài khoản mới'}</button><a class="lg-pv" href="#/privacy" data-go="privacy">Chính sách quyền riêng tư</a></form>`}
+<div class="lg-alt"><span id="lg-or">${up?'Đã có tài khoản?':'Chưa có tài khoản?'}</span> <button type="button" id="lg-sw" data-au="${up?'in':'up'}">${up?'Đăng nhập':'Đăng ký ngay'}</button></div><a class="lg-pv" href="#/privacy" data-go="privacy">Chính sách quyền riêng tư</a></form>`}
 /* /welcome: the same card in a popup over the page, so a visitor signs in or up without leaving it; after success the app opens */
 function openAuthDlg(m){S.auth=m;closeAuthDlg();document.body.insertAdjacentHTML('beforeend',`<div class="adlg" id="adlg">${authCard(' inpop').replace('<form','<form').replace('<div class="lgbrand">','<button type="button" class="adx" data-adx title="Đóng">✕</button><div class="lgbrand">')}</div>`);$('#lg-u')?.focus()}
 function closeAuthDlg(){$('#adlg')?.remove()}
@@ -1037,13 +1072,20 @@ const PV_DOC=`<article><h1>Chính sách quyền riêng tư</h1><p>Cập nhật l
 function privacyPage(){if(S.pvApp)return `<div class="pv pv-in">${PV_DOC}</div>`;return `<div class="pv"><div class="pv-top"><a class="pv-brand" href="#/welcome" data-go="welcome"><div class="logo" style="width:38px;height:38px">₫</div><span>Sổ chi tiêu</span></a><span class="pv-back">${S.signed?OPEN:'<a href="#/welcome" data-go="welcome">Về trang chủ</a>'}</span></div>${PV_DOC}</div>${window===top?`<button class="wf-ctl" data-wfsign>Xem như: ${S.signed?'đã đăng nhập':'chưa đăng nhập'}</button>`:''}`}
 /* switch the card between sign in and sign up in place (no re-render, so the previews do not reload) */
 function setAuth(){const f=$('#lg'),up=S.auth==='up';if(!f)return;f.classList.toggle('up',up);$('.lg-more',f).inert=!up;
- $('#lg-t').textContent=up?'Tạo tài khoản':'Chào mừng trở lại';$('#lg-go').textContent=up?'Tạo tài khoản':'Đăng nhập';
- $('#lg-or').textContent=up?'Đã có tài khoản?':'Chưa có tài khoản?';const sw=$('#lg-sw');sw.textContent=up?'Đăng nhập':'Tạo tài khoản mới';sw.dataset.au=up?'in':'up';
+ $('#lg-t').hidden=!up;$('#lg-go').textContent=up?'Tạo tài khoản':'Đăng nhập';
+ $('#lg-or').textContent=up?'Đã có tài khoản?':'Chưa có tài khoản?';const sw=$('#lg-sw');sw.textContent=up?'Đăng nhập':'Đăng ký ngay';sw.dataset.au=up?'in':'up';
  const u=$('#lg-u'),p=$('#lg-p');u.autocomplete=up?'off':'username';p.autocomplete=up?'new-password':'current-password';
  u.value=up?'':'luu.minh';p.value=up?'':'••••••••';
  if(up)setTimeout(()=>u.focus(),200)}
 function mountLogin(){fitShots();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{root:$('#page'),threshold:.12});$$('.rv').forEach(x=>io.observe(x))}
-function fitShots(){$$('.vp').forEach(v=>v.style.setProperty('--k',v.clientWidth/1440))}
+function fitShots(){const nar=narrowPage();
+ // #25: on narrow windows the frames are stills, zoomed on what matters: data-n = x,width,height,y[,frame width]. Also on resize: a new iframe element, because a hash-only src change does not reload and the demo loop would go on
+ $$('.vp').forEach(v=>{const n=nar&&v.dataset.n?v.dataset.n.split(',').map(Number):null;let f=$('iframe',v);
+  const s=f.getAttribute('src'),t=s.replace('demo=1&','').replace('col=1&rail=0&','').replace('theme=',(nar?(n&&n[4]?'col=1&rail=0&':''):'demo=1&')+'theme=');
+  if(t!==s){const c=f.cloneNode();c.setAttribute('src',t);f.replaceWith(c);f=c}
+  f.style.width=n&&n[4]?n[4]+'px':'';v.style.aspectRatio=n?n[1]+'/'+n[2]:'';v.style.setProperty('--x',n?-n[0]+'px':'0px');v.style.setProperty('--y',n?-n[3]+'px':'0px');v.style.setProperty('--k',v.clientWidth/(n?n[1]:1440))});
+ /* wide windows: the phone is ~19% of the hero, 214 to 340px, and the right chip keeps its distance from it */
+ const show=$('.show');if(!show)return;const z=nar?1:show.closest('.mk.wide')?Math.min(340,show.clientWidth*.26)/214:Math.min(340,Math.max(214,show.clientWidth*.19))/214;$('.phn',show).style.zoom=z;$$('.fl',show)[1].style.right=214*z-24+'px'}
 
 /* ---------- 2.0 + 4.0 ---------- */
 function periodsPage(){
@@ -1550,6 +1592,7 @@ if(window===top){const pg=$('#page'),key=()=>'wf-scroll:'+S.route;let st=0;
  const nv=performance.getEntriesByType('navigation')[0];let y=0;
  if(BARE(S.route)&&nv&&nv.type!=='navigate'){try{y=+sessionStorage.getItem(key())||0}catch(e){}}
  if(y){let n=0;const back=()=>{if(pg.scrollHeight-pg.clientHeight>=y||n++>20)pg.scrollTop=y;else setTimeout(back,100)};back()}}
+if(Q.get('y'))$('#page').scrollTop=+Q.get('y');
 if(S.route==='welcome'&&Q.get('dlg')==='auth')openAuthDlg(S.auth==='up'?'up':'in');
 if(Q.get('hover')==='1'){const tr=$$('tr.row')[2];tr&&insShowAt(tr,'above')}
 if(Q.get('ins')==='1'){const tr=$$('tr.row')[2];startDraftAt({id:+tr.dataset.id,where:'above',d:tr.dataset.d});S.draft.s='Gửi xe';S.draft.a='5';refresh()}
@@ -1585,12 +1628,28 @@ async function runDemo(steps){
  const glide=async(tx,ty,ms=900)=>{const sx=x,sy=y,n=Math.max(8,ms/40|0);for(let i=1;i<=n;i++){const t=i/n,e=t<.5?2*t*t:1-(-2*t+2)**2/2;at(sx+(tx-sx)*e,sy+(ty-sy)*e);await wait(ms/n)}};
  const mid=sel=>{const e=$(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width?[r.left+r.width/2,r.top+r.height/2,r]:null};
  at(x,y);await wait(1200);
- for(;;)for(const [a,sel,pause] of steps){const m=mid(sel);if(!m){await wait(400);continue}
+ const n0=P().exp.length;
+ for(;;)for(const [a,sel,pause] of steps){
+  // #25: take the demo's line out again, so the loop starts clean
+  if(a==='reset'){await wait(pause);S.draft=null;P().exp.length=n0;refresh();continue}
+  const m=mid(sel);if(!m){await wait(400);continue}
   if(a==='sweep'){const r=m[2];await glide(r.left+r.width*.08,m[1]);await glide(r.left+r.width*.92,m[1]+r.height*.1,2600);fire('mouseout',document.elementFromPoint(x,y),x,y);await wait(500);continue}
   await glide(m[0],m[1]);
+  // #25: type letter by letter; the frame never takes focus, so the field is marked by class
+  if(a==='type'){const el=$(sel);el.classList.add('typing');for(let i=1;i<=pause.length;i++){el.value=pause.slice(0,i);el.dispatchEvent(new Event('input',{bubbles:true}));await wait(130)}await wait(350);el.classList.remove('typing');continue}
+  // #25: Enter saves (called directly: a fake keydown would let the frame take focus); the empty next line is closed
+  if(a==='save'){c.classList.add('key');await wait(600);saveDraft();S.draft=null;refresh();c.classList.remove('key');await wait(900);continue}
   if(a==='click'){c.classList.add('clk');const el=document.elementFromPoint(x,y);fire('mousedown',el,x,y);fire('mouseup',el,x,y);fire('click',el,x,y);await wait(500);c.classList.remove('clk')}
   await wait(pause||900)}}
-if(Q.get('demo')==='1'&&window!==top)runDemo(DEMO[S.route==='period'?(S.tab==='stats'?'stats':'period'):S.route]||[]);
+// #25: ?f=log is the "Ghi chép chi tiêu" window: add an expense, fill it in, save
+DEMO.add=[['click','tr.ghost',600],['type','[data-f=s]','Đổ xăng'],['type','[data-f=a]','60'],['click','[data-pick]',700],['click','.picker [data-k=move]',700],['save','[data-pick]'],['reset','',1800]];
+if(Q.get('demo')==='1'&&window!==top)runDemo(DEMO[location.search==='?f=log'?'add':S.route==='period'?(S.tab==='stats'?'stats':'period'):S.route]||[]);
+// #25 bookmarks: jump to a group, and mark the one being read
+const bar=()=>$('.mk-top').getBoundingClientRect().bottom;
+addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;
+ $('#page').scrollBy({top:document.getElementById(b.dataset.jump).getBoundingClientRect().top-bar()-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+addEventListener('scroll',()=>{const pg=$('#page'),gs=$$('.grp'),end=pg.scrollTop+pg.clientHeight>=pg.scrollHeight-2,cur=end?gs.pop():gs.filter(g=>g.getBoundingClientRect().top<innerHeight*.4).pop(); // at the bottom the last group is the one being read
+ $$('[data-jump]').forEach(b=>b.classList.toggle('on',b.dataset.jump===cur?.id))},true);
 </script>
 </body>
 </html>
