@@ -693,7 +693,7 @@ table.list{width:100%;border-collapse:collapse}
 .pa-ck{flex-direction:row!important;align-items:center;justify-content:center;gap:9px!important;font-weight:500!important;font-size:14px!important;margin-top:4px}.pa-ck input{width:17px;height:17px;margin:0;accent-color:var(--acc-d)}.pa-ck a{color:var(--acc-d);text-underline-offset:2px}
 .pa-dlg .btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
 .pa-dlg.full .pa-sc{display:block;flex:1;min-height:0;overflow:auto;max-width:none;margin:0 -6px;padding:2px 6px 10px}.pa-dlg .pa-sc article{margin-top:8px;padding:44px 52px 40px;font-size:16px}
-.modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}.modal .acts.even .btn{flex:1 1 0;justify-content:center}/* a confirm dialog's buttons share the row evenly, as in the app (user, 2026-12-20) */
 .modal label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:5px}
 .pal{position:absolute;left:50%;top:14vh;transform:translateX(-50%);width:560px;max-width:94vw;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(15,23,42,.3);overflow:hidden;animation:pop2 .2s var(--ease) both}
 .pal input{width:100%;border:0;outline:0;padding:16px 18px;font-size:16px;border-bottom:1px solid var(--line)}
@@ -970,7 +970,7 @@ function policyDlg(upd,full){const l=layer(`<div class="modal pa-dlg${full?' ful
 function layer2(html){const l=$('#layer2');l.innerHTML='<div class="scrim light"></div>'+html;l.classList.add('on');return l}
 function closeLayer2(){const l=$('#layer2');l.classList.remove('on');l.innerHTML=''}
 function pop(anchor,html,onmount,right){const r=anchor.getBoundingClientRect();const l=layer(`<div class="pop" style="${right?`right:${innerWidth-r.right}px`:`left:${Math.min(r.left,innerWidth-280)}px`};top:${r.bottom+6}px">${html}</div>`,true);onmount&&onmount($('.pop',l));return l}
-function confirmDlg(title,ok,fn,sub){layer(`<div class="modal" style="width:380px"><h2>${title}</h2>${sub?`<div class="mute">${sub}</div>`:''}<div class="acts"><button class="btn" data-x>Hủy</button><button class="btn pri" data-ok>${ok}</button></div></div>`);$('[data-x]').onclick=closeLayer;$('[data-ok]').onclick=()=>{closeLayer();fn()};$('[data-ok]').focus()}
+function confirmDlg(title,ok,fn,sub){layer(`<div class="modal" style="width:380px"><h2>${title}</h2>${sub?`<div class="mute">${sub}</div>`:''}<div class="acts even"><button class="btn" data-x>Hủy</button><button class="btn pri" data-ok>${ok}</button></div></div>`);$('[data-x]').onclick=closeLayer;$('[data-ok]').onclick=()=>{closeLayer();fn()};$('[data-ok]').focus()}
 /* inline editor with Esc = cancel, Enter/blur = save */
 function inlineEdit(input,save){let fin=false;const done=ok=>{if(fin)return;fin=true;save(ok)};input.onkeydown=ev=>{if(ev.key==='Enter')done(true);if(ev.key==='Escape'){ev.stopPropagation();done(false)}};input.onblur=()=>done(true)}
 
@@ -1496,7 +1496,7 @@ function catDialog(k){
  <div class="pk sw">${PAL.map((p,n)=>`<button type="button" data-c="${n}" class="${n===col?'on':''}" style="background:${p[0]}"></button>`).join('')}</div>
  <div class="pk emo">${EM.map(e=>`<button type="button" data-e="${e}" class="${e===ico?'on':''}">${ic(CI[e])}</button>`).join('')}</div>
  <label class="amtbox${c.t?'':' empty'}" id="ct"><span>Số tiền</span><input inputmode="numeric" id="cv" value="${c.t?(+c.t).toLocaleString('vi-VN'):''}"></label>
- <div class="acts">${k?'<button type="button" class="btn danger" data-del style="flex:0 0 34%">Xóa</button>':''}<button class="btn pri" style="flex:1">Lưu</button></div></form>`);
+ <div class="acts">${k?'<button type="button" class="btn danger" data-del style="flex:1">Xóa</button>':''}<button class="btn pri" style="flex:1">Lưu</button></div></form>`);
  const paint=()=>{const p=PAL[col],pv=$('#pv');pv.style.background=p[2];pv.style.color=p[1];pv.innerHTML=catIc({i:ico,m:null})};
  paint();$('#cn').focus();$('[data-x]').onclick=closeLayer;
  const dl=$('[data-del]');if(dl)dl.onclick=()=>{closeLayer();document.querySelector(`[data-delcat="${k}"]`)?.click()};

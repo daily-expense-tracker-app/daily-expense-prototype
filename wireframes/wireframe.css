@@ -71,7 +71,7 @@ figcaption>b:first-child{display:block;font-size:13.5px;margin-bottom:2px}
 .btn.del{border-color:var(--exp);color:var(--exp)}
 .btn.off{opacity:.45;box-shadow:none}
 .btn-row{display:flex;gap:8px;margin-top:12px}.btn-row .btn{flex:1}
-.dialog .btn-row .btn{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 8px}.dialog .btn-row .btn:first-child{flex:0 0 34%}
+.dialog .btn-row .btn{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 8px}
 .btn-col{display:flex;flex-direction:column;gap:8px}
 .text-danger{display:block;text-align:center;margin:12px auto 2px;color:var(--exp);font-weight:600;font-size:13px}
 .grad-teal{background:linear-gradient(135deg,#2dd4bf,#0d9488 55%,#0f766e);color:#fff}
